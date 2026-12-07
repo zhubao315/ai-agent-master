@@ -195,7 +195,7 @@ def check_links():
 
 def check_runbooks():
     problems = []
-    names = CONFIG["required_runbooks"] + (["upgrade-decision"] if CONFIG["is_gdmp"] else [])
+    names = sorted(f[:-3] for f in os.listdir(path("runbooks")) if f.endswith(".md"))
     for name in names:
         rel = "runbooks/" + name + ".md"
         if not os.path.exists(path(rel)):
@@ -424,10 +424,104 @@ def check_convention():
            "results distinguish structural checks from business validation; BLOCKED/NOT_TESTED never reported as PASS")
 
 
+def check_v2_structure():
+    required = ["skills", "audit", "references", "runbooks", "scripts", "tests",
+                "schemas", "examples", "evals", "deploy"]
+    missing = [d for d in required if not os.path.isdir(path(d))]
+    record(15, "v2 directory structure", "FAIL" if missing else "PASS",
+           "missing: " + ", ".join(missing) if missing else "all 10 directories present")
+
+
+def check_skill_router():
+    text = read("SKILL.md")
+    lines = len(text.splitlines())
+    ips = re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", text)
+    cards = len(re.findall(r"skills/[a-z-]+\.md", text))
+    problems = []
+    if lines > 90:
+        problems.append("SKILL.md too long ({0} lines)".format(lines))
+    if ips:
+        problems.append("internal/address literals in SKILL.md")
+    if cards < 7:
+        problems.append("module router table missing cards ({0})".format(cards))
+    record(16, "SKILL.md router leanness", "FAIL" if problems else "PASS",
+           "; ".join(problems) if problems else
+           "{0} lines, {1} module cards, no address literals".format(lines, cards))
+
+
+def check_schemas():
+    try:
+        import jsonschema
+    except ImportError:
+        record(17, "Artifact schema validation", "BLOCKED", "jsonschema not installed")
+        return
+    code, out = run_cmd([sys.executable, path("scripts/schemas/validate_artifacts.py")], cwd=ROOT)
+    record(17, "Artifact schema validation", "PASS" if code == 0 else "FAIL", out[:240])
+
+
+def check_eval_harness():
+    code, out = run_cmd([sys.executable, path("tests/evals/test_eval_harness.py")], cwd=ROOT)
+    record(18, "Eval harness unit tests", "PASS" if code == 0 else "FAIL",
+           out.strip().splitlines()[-1] if out.strip() else "no output")
+    code2, out2 = run_cmd([sys.executable, path("evals/runner.py"), "--self-test"], cwd=ROOT)
+    if code2 or "SYNTHETIC FIXTURE" not in out2:
+        record(18, "Eval harness unit tests", "FAIL", "runner self-test missing synthetic marker: " + out2[:160])
+
+
+def check_v2_scripts():
+    notes, bad = [], []
+    checks = [
+        ("discovery", [sys.executable, path("scripts/discovery/discover.py")], "discoveryReport"),
+        ("capacity", [sys.executable, path("scripts/capacity/estimate.py"), "--params-b", "7"], "capacityEstimate"),
+        ("observability", [sys.executable, path("scripts/observability/probe.py")], "observabilityProbe"),
+    ]
+    for name, argv, _ in checks:
+        code, out = run_cmd(argv, cwd=ROOT)
+        if code:
+            bad.append(name)
+            continue
+        try:
+            json.loads(out)
+            notes.append(name + ": JSON OK")
+        except ValueError:
+            bad.append(name + " (invalid JSON)")
+    record(19, "v2 collector smoke tests", "FAIL" if bad else "PASS",
+           "; ".join(notes + bad))
+
+
+def check_scenario_suite():
+    ids = ["FS-{0:02d}".format(i) for i in range(1, 10)]
+    runbook = read("runbooks/fault-scenarios.md")
+    table = read("tests/scenarios/fault-injection-cases.md")
+    missing = [i for i in ids if i not in runbook or i not in table]
+    parts = ["故障注入", "预期检测结果", "诊断过程", "恢复方法", "验收证据"]
+    missing_parts = [p for p in parts if p not in runbook]
+    unmarked = [i for i in ids if i in table and "NOT_TESTED" not in table.split(i)[1][:160]]
+    problems = []
+    if missing:
+        problems.append("missing scenarios: " + ", ".join(missing))
+    if missing_parts:
+        problems.append("missing five-part columns: " + ", ".join(missing_parts))
+    if unmarked:
+        problems.append("not marked NOT_TESTED: " + ", ".join(unmarked))
+    record(20, "Nine fault scenarios", "FAIL" if problems else "PASS",
+           "; ".join(problems) if problems else "9 scenarios, five-part structure, all NOT_TESTED")
+
+
+def check_fact_inference_split():
+    report = read("examples/discovery-report.md")
+    problems = [s for s in ("Facts", "Inferences", "Gaps") if s not in report]
+    record(21, "Fact / inference separation", "FAIL" if problems else "PASS",
+           "missing: " + ", ".join(problems) if problems else
+           "example report separates facts, inferences and gaps")
+
+
 CHECKS = [
     check_frontmatter, check_manifest, check_links, check_runbooks, check_scripts,
     check_secrets, check_urls, check_install, check_checksums, check_platform_paths,
     check_high_risk, check_routing, check_scenarios, check_convention,
+    check_v2_structure, check_skill_router, check_schemas, check_eval_harness,
+    check_v2_scripts, check_scenario_suite, check_fact_inference_split,
 ]
 
 

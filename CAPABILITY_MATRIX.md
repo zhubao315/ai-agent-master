@@ -82,3 +82,17 @@
 - **风险门禁**：真实调用属变更/成本行为，须审批；不得输出 token/个人数据。
 - **自动化测试**：指标口径一致性（静态）；`/api/invoke` BLOCKED；四项统计 NOT_TESTED。
 - **验收条件**：五项指标有数据、口径、状态与前后对比；`agent_invocation` 升级为 VERIFIED 后方可宣称真实任务完成。
+
+---
+
+## v2.0 新增模块索引
+
+| 模块 | 适用场景 | 证据要求 | 参考 | Runbook / 脚本 | 风险门禁 | 自动化测试 | 验收条件 |
+|---|---|---|---|---|---|---|---|
+| Infrastructure Discovery | 接手未知环境、升级前 | OS/CPU/内存/磁盘/网络/容器/GPU/模型/API/Runtime/MCP/DB/缓存/MQ/外部连通性；事实与推测分离 | `references/infrastructure-discovery.md` | `scripts/discovery/discover.py` | 只读；端点探测需审批 | 冒烟 JSON + 报告三段检查（#15/#19/#21） | facts/inferences/gaps 齐全且状态如实 |
+| GPU & Capacity | 装载/并发/上下文/扩容 | 参数量、bits、layers、kv_heads、head_dim、context、concurrency、显存 | `references/gpu-capacity-engineering.md` | `scripts/capacity/estimate.py`、`examples/capacity-report.md` | R7 禁止现机新负载 | 输出结构与置信度检查（#19） | W/KV/Free/N_max + 三档 + 假设 + 置信度 |
+| ModelOps | 部署/量化/引擎/健康/路由/切换/版本/基准 | 模型目录、网关、后端、显存；上游存活实测 | `references/modelops.md` | `runbooks/modelops.md` | MEDIUM~HIGH，审批+备份 | 章节检查 + 引用检查（#3/#4） | 真实调用与基准通过；旧配置可回退 |
+| AgentOps | Runtime/工具/MCP/RAG/Memory/多 Agent/任务/权限/评测 | Skillshub 往返 VERIFIED；调用 BLOCKED；RAG NOT_APPLICABLE | `references/agentops.md` | `runbooks/agentops.md` | 安装 MEDIUM；绕过权限禁止 | 章节检查 + 场景表（#4/#20） | 安装读回一致；无虚构能力 |
+| AI Observability | 巡检/取证/SLO 数据源/成本 | 三探针、日志四级 ID、usage；OTel/Prom/Grafana 先探测 | `references/observability.md` | `scripts/observability/probe.py`、`examples/observability-architecture.md` | 日志外发/新端口需审批 | 探测脚本冒烟（#19） | 信号清单 + 缺口 PENDING；不画已部署图 |
+| SRE & Reliability | SLO/错误预算/MTTR/分级/事件/复盘/演练 | SLI 口径来自文档；现场数据与演练记录 PENDING | `references/reliability-engineering.md` | `runbooks/incident-response.md`、`postmortem.md`、`fault-scenarios.md` | 演练 HIGH，审批+备份 | 九场景检查（#20） | 有证据与改进项；无数据不写达标 |
+| Agent Evaluation | 成功率/工具成功率/幻觉/时延/成本/接管/回归 | 真实结构化结果；当前全部 NOT_TESTED | `references/agent-evaluation.md`、`evals/metrics.md` | `evals/cases.json`、`evals/runner.py` | 真实调用需审批 | 评分器单测（#18） | 真实结果到位后才计算；合成数据仅验逻辑 |

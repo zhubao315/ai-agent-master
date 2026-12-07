@@ -1,4 +1,4 @@
-name: skill validation (ai-agent-master)
+name: skill validation (ai-agent-master v2)
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -11,14 +11,23 @@ jobs:
         with: { python-version: '3.11' }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: Install validator dependency
-        run: pip install pyyaml
-      - name: Unified validation framework (14 checks)
+      - name: Install validator dependencies
+        run: pip install pyyaml jsonschema
+      - name: Unified validation framework (21 checks)
         run: python3 scripts/validate-skill/validate.py
       - name: Compatibility matrix
         run: python3 tests/compatibility/test_compatibility.py
       - name: Structure quick check (legacy entrypoint)
         run: python3 tests/structure/test_structure.py
+      - name: Artifact schema validation
+        run: python3 scripts/schemas/validate_artifacts.py
+      - name: Eval harness (synthetic units only)
+        run: python3 tests/evals/test_eval_harness.py
+      - name: Collector smoke tests
+        run: |
+          python3 scripts/discovery/discover.py > /dev/null
+          python3 scripts/capacity/estimate.py --params-b 7 --context 4096 > /dev/null
+          python3 scripts/observability/probe.py > /dev/null
       - name: ShellCheck (non-blocking if unavailable)
         run: |
           if command -v shellcheck >/dev/null 2>&1; then
@@ -36,4 +45,4 @@ jobs:
           node bin/install.js --check-only
           OPENCODE_SKILLS_DIR="$(pwd)/.ci-skills" node bin/install.js --dry-run
       - name: Secret scan summary
-        run: python3 scripts/validate-skill/validate.py --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print([x for x in d if x["id"] in (6,7)])'
+        run: python3 scripts/validate-skill/validate.py --json | python3 -c 'import json,sys; d=json.load(sys.stdin); print([x for x in d if x["id"] in (6,7,20)])'

@@ -161,8 +161,16 @@ validation_framework:
   entrypoint: "python3 scripts/validate-skill/validate.py"
   results: [PASS, FAIL, BLOCKED, NOT_TESTED, NOT_APPLICABLE]
   convention: "static structure PASS is not business validation PASS"
-  checks: 14
+  checks: 21
   report: tests/VALIDATION_REPORT.md
+  v2_checks:
+    - "15 v2 directory structure"
+    - "16 SKILL.md router leanness"
+    - "17 artifact schema validation"
+    - "18 eval harness unit tests"
+    - "19 v2 collector smoke tests"
+    - "20 nine fault scenarios (NOT_TESTED)"
+    - "21 fact / inference separation"
 
 release_governance:
   versioning: Semantic Versioning

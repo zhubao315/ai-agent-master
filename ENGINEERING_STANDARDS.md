@@ -125,6 +125,13 @@ FDE = **Facts / Decisions / Evidence**。上下文必须包含：
 | 12 | Agent 路由/技能触发 | 环境相关（当前 BLOCKED） |
 | 13 | 真实场景验收 | 人工/授权环境（NOT_TESTED） |
 | 14 | 结构检查与业务验证区分 | 报告约定 |
+| 15 | v2 十目录结构完整性 | 静态 |
+| 16 | SKILL.md 路由精简（≤90 行、无地址字面量、≥7 模块卡） | 静态 |
+| 17 | 产物 Schema 校验（jsonschema 缺失 → BLOCKED） | 静态 |
+| 18 | 评测评分器单元测试（合成数据，仅验证逻辑） | 静态 |
+| 19 | v2 采集脚本冒烟（discovery/capacity/observability 输出 JSON） | 静态 + 本地执行 |
+| 20 | 九故障场景五段式与 NOT_TESTED 标记 | 静态 |
+| 21 | 发现报告事实/推测分离 | 静态 |
 
 约定：**静态结构 PASS 不等于业务功能验证 PASS**；环境相关检查无法执行时必须输出 BLOCKED/NOT_TESTED，不得写作 PASS。
 
