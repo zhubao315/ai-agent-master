@@ -1,6 +1,7 @@
 # 安装技能（Skillshub 原生 SKILL.md）
 
 > 证据：`audit/skill-runtime-audit.md`、`audit/platform-audit.md`、`README.md`、`content/docs/user-guide/features/tools/_index.md`。生产默认只读，安装属写入操作，须审批后在测试环境往返验证通过再上生产。
+> 高风险操作门禁：安装/覆盖/删除私有技能须审批，先备份旧 content 与 contentHash，先 dry-run 预演；未经审批不得执行。
 
 ## 1 适用版本
 - Product **0.9.3**（主镜像 `ai-agent:20261121.1795273330-amd64`）；平台原生 Skillshub 支持标准 Agent Skills 的 `SKILL.md`（含 `name` + `description` YAML frontmatter）。

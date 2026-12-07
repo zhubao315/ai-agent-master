@@ -3,6 +3,7 @@
 > **证据状态**：已验证（Skillshub API 真实往返测试、运行时路径实测，2026-11-24，见 `audit/skill-runtime-audit.md`）｜代码推导（随包文档 `features/skillshub`、`features/tools`、`architecture/system`）｜待确认（Agent 是否能在会话/Workspace 中实际调用已安装技能；技能内脚本执行边界）｜不适用（源码级 Runtime 走读）。
 >
 > 生产只读。安装/卸载技能须审批；写操作先 diff/dry-run，再确认。
+> 高风险操作门禁：技能上传/删除须审批，先备份旧 content 与 contentHash，先 dry-run 预演。
 
 ## 1. Skillshub 原生能力（已验证）
 

@@ -47,6 +47,7 @@ function main() {
   if (process.argv.includes('--check-only')) { console.log('ai-agent-master: package OK'); return; }
   const dests = targets().map(safeDir).filter(Boolean);
   if (!dests.length) throw new Error('no safe skills directory resolved');
+  // 高风险操作门禁：卸载须审批；--dry-run 先预演；已安装内容先备份或记录 contentHash。
   if (process.argv.includes('--uninstall')) {
     for (const d of dests) {
       const t = path.join(d, 'ai-agent-master');
