@@ -1,53 +1,65 @@
-# 可靠性工程（SLI / SLO / 错误预算 / 故障演练）
+# SRE 与可靠性治理（v2）
 
-> **证据状态**：`CODE_DERIVED`（SLO 门槛与探针合同来自随包容量/部署文档）｜`ASSUMED`（错误预算与演练频率为本技能建议，非平台承诺）｜`PENDING`（现场真实 SLI 数据、平台 SLA、告警通道）｜`NOT_APPLICABLE`（声称平台已通过演练或已满足 SLA）。
-> 生产只读；演练属于 HIGH 变更，须审批 + 维护窗口 + 备份 + 回退点。
+> **证据状态**：`CODE_DERIVED`（SLO 门槛与探针合同来自随包容量/部署文档）｜`ASSUMED`（错误预算策略、MTTR 口径、SEV 分级为本技能建议）｜`PENDING`（现场 SLI 数据、正式 SLA、演练记录）｜`NOT_APPLICABLE`（声称已通过演练或已满足 SLA）。
+> 生产默认只读；演练与恢复属 HIGH 变更，须审批 + 备份 + 窗口 + 回退点。
 
-## 1 适用场景
+## 1 SLI / SLO
 
-- 为升级、模型切换、参数调优设定可验收的量化门槛。
-- 评估是否触发扩容/降级（阈值见 `references/resource-assessment.md` §5）。
-- 规划恢复演练与故障注入（仅在授权测试实例）。
+| SLI | 口径 | 门槛（CODE_DERIVED） | 数据源 | 状态 |
+|---|---|---|---|---|
+| 健康可用率 | 三探针成功数 / 总探测数 | 200/true | `/api/health`、`/health`、`/healthcheck` | CODE_DERIVED |
+| 浏览延迟 | 每域 100 并发 P95 | ≤500 ms | 压测/网关日志 | CODE_DERIVED |
+| 管理接口延迟 | 200 并发只读 P95 | ≤800 ms | 同上 | CODE_DERIVED |
+| 对话首包 | 流式 TTFT P95 | ≤3 s（模型目标 <2 s） | `durationMs` / 模型日志 | CODE_DERIVED |
+| 模型路由成功率 | 目标路数 30 min 成功率 | >99% | GPUStack usage | CODE_DERIVED |
+| 任务成功率 | 成功任务 / 总任务 | 无现网数据 | `evals/cases.json` | NOT_TESTED |
 
-## 2 SLI 候选与口径（须现场采集后定型）
+- SLO 必须写明窗口（如 30d）、计算口径与排除项；未取得现场数据前所有"达标"结论为 NOT_TESTED。
+- 先由 `scripts/observability/probe.py` 确认信号是否存在，再定义 SLI；没有数据源的 SLI 标 PENDING。
 
-| SLI | 口径 | 门槛（CODE_DERIVED，随包文档目标） | 状态 |
+## 2 错误预算
+
+- `预算 = 1 − SLO`；`已消耗率 = 坏事件数 / 预算总量`；`燃烧率 = 当前窗口坏率 / (1−SLO)`。
+- 建议策略（ASSUMED，须平台 owner 确认）：燃烧率 >2 持续 1h 冻结高风险变更；>14 立即回滚最近变更。
+- 预算耗尽时只做可靠性整改与只读观察；不得用"再加机器"替代根因分析。
+- 无 SLI 数据时预算数值为 PENDING，不得填造。
+
+## 3 MTTR 与故障分级
+
+- MTTR = 平均（发现时间 + 诊断时间 + 修复时间 + 验证时间），按事件记录计算；无记录为 PENDING。
+- 分级（ASSUMED）：SEV1 生产不可用/数据风险；SEV2 核心功能降级；SEV3 局部影响有绕行；SEV4 轻微/咨询。
+- 分级决定上报路径与复盘要求：SEV1/SEV2 必须复盘，SEV3 可选，SEV4 记录即可。
+
+## 4 Incident Management
+
+1. 发现（探针/告警/用户报告）→ 2. 分级 → 3. 只读取证固化 → 4. 缓解（审批 + dry-run + 回退点）→ 5. 恢复验证（真实调用）→ 6. 复盘与改进。
+- 取证：状态快照、探针、资源水位、错误分布、四级 ID；不输出凭据。
+- 事件期间禁止升级、禁止停用事件加固单元、禁止未审批的重启/切换。
+
+## 5 故障复盘
+
+- 使用 `runbooks/postmortem.md`：时间线、影响面、根因（含贡献因素）、检测gap、MTTR、改进项（owner + 截止日 + 验证方式）。
+- 无指责原则；复盘结论必须回到证据账本与 SLI 口径；未关闭改进项进入迭代路线图。
+
+## 6 容灾演练与备份恢复验证
+
+| 演练 | 依据 | 门禁 | 当前状态 |
 |---|---|---|---|
-| 健康可用率 | 三探针成功数 / 总探测数 | 探针 200/true | CODE_DERIVED |
-| 浏览延迟 | 每域 100 并发 P95 | ≤500ms | CODE_DERIVED |
-| 管理接口延迟 | 200 并发只读 P95 | ≤800ms | CODE_DERIVED |
-| 对话首包 | 流式 TTFT P95 | ≤3s（模型目标 P95 <2s） | CODE_DERIVED |
-| 文档体验 | 首屏 <5s；转换内存 <85% 配额 | — | CODE_DERIVED |
-| 模型路由成功率 | 目标路数 30 分钟成功率 | >99% | CODE_DERIVED |
-| 任务成功率 | 成功任务 / 总任务 | 无现网数据 | PENDING（见 `agent-evaluation.md`） |
+| 三探针 + 业务冒烟 | `runbooks/health-check.md` | LOW | 可执行（需授权环境） |
+| Sandbox 双引擎重启两轮（MainPID/ifindex 不变） | `runbooks/restart.md` | MEDIUM | NOT_TESTED |
+| 备份恢复（无业务写入实例，`restore` 替换不合并） | `references/backup-restore.md` | HIGH | NOT_TESTED |
+| 升级回滚（两服务各自回退） | `runbooks/upgrade.md`、`rollback.md` | HIGH | NOT_TESTED |
+| 故障注入（限流/上游失败） | `runbooks/fault-scenarios.md` | HIGH，仅测试实例 | NOT_TESTED |
 
-> 错误预算 = 1 − SLO，按滚动窗口计算。预算耗尽时冻结高风险变更、先做可靠性整改（ASSUMED，须平台 owner 确认）。
+- 备份恢复验证：先核对备份 `manifest.json` 逐文件 sha256 → 在无写入实例恢复 → 核对项目/配置/模型/Workspace/字体 → 记录 RTO。
+- 演练记录必须含审批单、时间、基线、观测值、偏差、恢复耗时、结论；缺失即未演练。
 
-## 3 标准 Runbook 与演练
+## 7 可靠性改进闭环
 
-| 演练 | 依据 | 门禁 |
-|---|---|---|
-| 三探针 + 业务冒烟 | `runbooks/health-check.md` | LOW，只读 |
-| Sandbox 双引擎独立重启两轮（验证 MainPID 与 `docker0` ifindex 不变） | `runbooks/restart.md` | MEDIUM，审批 + 备份；仅测试实例 |
-| 备份恢复演练（无业务写入实例，`restore` 替换不合并） | `references/backup-restore.md` | HIGH，审批 + 窗口 |
-| 升级回滚演练（两服务各自单独回退） | `runbooks/upgrade.md`、`runbooks/rollback.md` | HIGH，审批 + 全量备份 |
-| 故障注入（限流/过载/上游失败） | `references/performance-optimization.md` §4 | HIGH，仅测试实例，禁止在本机新增推理负载（R7） |
+- 改进项来源：复盘、错误预算燃烧、评测回归、场景测试缺口。
+- 每项写：问题 → 证据 → 措施 → owner → 截止 → 验收指标 → 状态；不接受"加强监控"之类无验收标准的条目。
 
-演练必须记录：时间、目标实例、审批单、前置基线、观测值、偏差、恢复耗时、结论与遗留项。未记录即视为未演练。
+## 8 禁止项
 
-## 4 风险门禁
-
-- 无 SLI 数据不得声称"满足 SLA"；无演练记录不得声称"具备恢复能力"。
-- 事件加固单元 `ai-agent-incident-containment-20261115.service` 不得停用（见 `references/security-guide.md`）。
-- `/data` 80% 水位与 GPU 高占用是已知约束（R5/R7），演练前复查。
-
-## 5 自动化测试与验收
-
-| 测试 | 状态 |
-|---|---|
-| SLI 口径与证据来源引用完整性 | 静态检查 |
-| 探针命令可执行性 | NOT_TESTED（需授权） |
-| 错误预算计算脚本 | NOT_APPLICABLE（未取得 SLO 契约，不虚构） |
-| 演练记录完整性 | 静态检查模板存在；实际演练 NOT_TESTED |
-
-**验收条件**：每个 SLI 有口径、数据源、门槛与证据状态；高风险演练有审批/备份/回退点；结论只写"已验证的门限"与"未验证项"，不写推测值。
+- 无数据不得声称满足 SLA；无记录不得声称具备恢复能力。
+- 不得把静态结构 PASS 写成可靠性验证 PASS；不得虚构演练时间或 RTO。
