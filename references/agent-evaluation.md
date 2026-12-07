@@ -1,48 +1,42 @@
-# Agent 评测（任务成功率 / 工具调用 / 延迟 / 成本 / 人工接管）
+# Agent 评测体系（v2）
 
-> **证据状态**：`PENDING`（尚无真实评测数据与可调用的验收会话，`manifest.yaml` 的 `agent_invocation` 为 BLOCKED）｜`CODE_DERIVED`（日志字段、工具/MCP 配置、用量统计口径来自随包文档）。
-> 本文件定义**评测框架与数据口径**，不提供任何"已达标"结论；禁止据此宣称智能体已按技能完成真实任务。
+> **证据状态**：`CODE_DERIVED`（日志字段、usage 统计口径）｜`PENDING`（真实调用结果与验收集执行）｜`NOT_TESTED`（全部指标当前无实测数据）。
+> 纪律：合成样例只用于校验评分器，不得当作真实评测结果；`agent_invocation` 仍 BLOCKED。
 
-## 1 适用场景
+## 1 指标定义
 
-- 技能安装后的真实调用验收（当前受阻，见 `install-verification.md`）。
-- 模型切换、工具策略变更、提示词/技能更新前后的量化对比。
-- 容量规划中的"每任务成本"与"人工接管率"输入。
-
-## 2 指标定义与数据来源（未采集前均为 PENDING）
-
-| 指标 | 定义 | 数据来源 | 状态 |
+| 指标 | 公式 | 数据源 | 当前状态 |
 |---|---|---|---|
-| 任务成功率 | 验收集内达成目标的任务数 / 总任务数 | 需建立验收集与判定规则 | PENDING |
-| 工具调用成功率 | 工具调用返回成功 / 总调用 | 结构化日志 `event/outcome`、`requestId` 串联 | CODE_DERIVED 字段，数值 PENDING |
-| 延迟 | TTFT、端到端 `durationMs`、P95/P99 | 结构化日志 `durationMs`；模型 TTFT 目标见可靠性文档 | CODE_DERIVED 字段，数值 PENDING |
-| 成本 | 每次任务的 prompt/completion/缓存 token 与调用次数 | GPUStack `/v2/usage/summary`、`model_usages`（不记内容） | CODE_DERIVED 字段，数值 PENDING |
-| 人工接管率 | 需人工介入的任务 / 总任务 | 需定义"接管"事件与记录位置 | PENDING |
+| Task Success Rate | 达成目标的任务数 / 总任务数 | 验收集判定规则 + 会话结果 | NOT_TESTED |
+| Tool Call Success Rate | `outcome=success` 工具调用数 / 总调用数 | 结构化日志 `event/outcome` | NOT_TESTED |
+| Hallucination Rate | 含无证据断言的回答数 / 总回答数 | 人工/规则审阅 + 引用证据 | NOT_TESTED |
+| Task Completion Time | 端到端秒数（P50/P95） | `durationMs`、四级 ID | NOT_TESTED |
+| Token Cost | Σ(prompt+completion+cached tokens) × 单价 | GPUStack usage；单价来自商务台账（PENDING） | NOT_TESTED |
+| Human Intervention Rate | 需人工接管的任务数 / 总任务数 | 需先定义"接管"事件 | NOT_TESTED |
 
-> 注意：`POST /api/invoke` 使用 `ait_` Bearer Token；当前实测返回 HTTP 400（模型上游 `:18087` 不可达），属于环境受阻，不是技能缺陷。恢复后须重跑并留存响应证据，才能改变状态。
+辅助：TTFT、TPOT、重试次数、工具调用步数、`MAX_AGENT_STEPS=512` 触顶率。
 
-## 3 标准 Runbook
+## 2 评测流程
 
-1. 准备：在授权测试环境确认模型可用（`/api/health` + 模型管理页"测试模型"），建立最小验收集（明确目标与判定条件）。
-2. 执行：每任务保留 `requestId/invocationId/sessionId/turnId`；工具调用记录 outcome；不输出 token/密钥/个人数据。
-3. 汇总：先算成功率与分布，再看失败样本；按模型/工具/技能分组。
-4. 对比：与变更前基线同场景对比；差异附前提与置信度。
-5. 记录：写入 runbook §12 操作记录表，附证据状态。
+1. **基准测试**：固定验收集与提示词，记录模型/工具/技能版本与环境基线；每次变更前后各跑一轮。
+2. **回归测试**：版本对比时同一用例集必须可重放；差异需附统计口径与置信度。
+3. **结果记录**：每用例写 `evals/results*.json`（`status` 用五态；未执行写 NOT_TESTED）。
+4. **评分**：`python3 evals/runner.py --results <file>`；离线、确定性、无网络。
+5. **验收**：只有 PASS/FAIL 的真实结果才进入发布说明；BLOCKED/NOT_TESTED 不得写"通过"。
+
+## 3 版本对比
+
+- 对比维度：任务成功率、工具成功率、幻觉率、P95 完成时间、单任务 token 成本、人工接管率。
+- 判定：任一核心指标下降且超出预设容差（ASSUMED，需 owner 确认）→ 触发回归调查，不得自动发布。
+- 样本量与置信区间必须记录；小样本只报观察值，不报统计结论。
 
 ## 4 风险门禁
 
-- 未取得真实调用证据前，任何"任务成功率 100%""工具调用正常"表述均禁止。
-- 评测触发真实模型调用与工具调用，属变更/成本行为：须审批，且不得在本机新增推理负载（R7）。
-- 验收集与日志属敏感资产，不写入公开文档；只登记指标口径与结论状态。
+- 评测触发真实模型/工具调用与成本：须审批；不得输出 Token/个人数据。
+- 在模型上游不可达时保持 BLOCKED，不把 400 记为 FAIL（环境受阻 ≠ 能力失败）。
+- 不得用合成结果充当真实数据；`evals/cases.json` 中所有用例状态初始为 NOT_TESTED。
 
-## 5 自动化测试与验收
+## 5 与工程标准衔接
 
-| 测试 | 状态 |
-|---|---|
-| 评测指标字段在文档中一致 | 静态检查 |
-| 真实 `/api/invoke` 调用 | BLOCKED（模型上游不可达） |
-| 工具调用成功率统计 | NOT_TESTED |
-| 成本/token 统计 | NOT_TESTED |
-| 人工接管率统计 | NOT_TESTED（无事件定义） |
-
-**验收条件**：五项指标均有数据、口径、证据状态与前后对比；`agent_invocation` 由 BLOCKED 升级为 VERIFIED 后，才允许宣称"智能体已按技能完成真实任务"。否则报告受阻。
+- 评测结果进入证据账本（`manifest.yaml#evidence_ledger`）；指标口径经 CI 静态检查。
+- 结构检查 PASS 不等于评测通过；场景测试缺口进入可靠性改进闭环（`references/reliability-engineering.md`）。

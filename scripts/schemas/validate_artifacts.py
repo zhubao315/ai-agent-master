@@ -36,9 +36,14 @@ def main():
         doc = json.load(open(fp, encoding="utf-8"))
         definition = doc.get("schema_def") if isinstance(doc, dict) else None
         if definition and definition in schema["$defs"]:
-            errors = list(validator.evolve(
+            sub = validator.evolve(
                 schema={"$ref": "#/$defs/" + definition, "$defs": schema["$defs"]}
-            ).iter_errors(doc))
+            )
+            items = doc.get("cases", [doc]) if "cases" in doc else [doc]
+            errors = []
+            for item in items:
+                clean = {k: v for k, v in item.items() if k != "schema_def"}
+                errors.extend(list(sub.iter_errors(clean)))
         else:
             errors = list(validator.iter_errors(doc))
         for err in errors:
