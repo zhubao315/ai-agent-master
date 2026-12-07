@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 1.0.0
+skill_version: 1.1.0
 standards: ENGINEERING_STANDARDS.md
 
 # 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）

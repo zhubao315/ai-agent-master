@@ -343,19 +343,29 @@ def check_install():
 
 
 def check_checksums():
+    notes, states = [], []
     if not os.path.exists(path("dist/SHA256SUMS")):
         record(9, "SHA256 integrity", "FAIL", "dist/SHA256SUMS missing")
         return
     code, out = run_cmd(["sha256sum", "-c", "SHA256SUMS"], cwd=path("dist"))
-    listed = len([l for l in read("dist/SHA256SUMS").splitlines() if l.strip()])
-    actual = len([f for f in os.listdir(path("dist")) if os.path.isfile(path("dist/" + f)) and f != "SHA256SUMS"])
-    if code:
-        record(9, "SHA256 integrity", "FAIL", out[:300])
-    elif listed < actual:
-        record(9, "SHA256 integrity", "BLOCKED",
-               "{0}/{1} dist files covered; coverage incomplete".format(listed, actual))
+    states.append("FAIL" if code else "PASS")
+    notes.append("dist: " + (out[:200] if code else "release assets OK"))
+    if os.path.exists(path("SHA256SUMS")):
+        code, out = run_cmd(["sha256sum", "-c", "SHA256SUMS"], cwd=ROOT)
+        states.append("FAIL" if code else "PASS")
+        listed = len([l for l in read("SHA256SUMS").splitlines() if l.strip()])
+        tracked = run_cmd(["git", "ls-files"], cwd=ROOT)
+        expected = [f for f in (tracked[1].splitlines() if tracked[0] == 0 else []) if f != "SHA256SUMS"]
+        if not code and listed < len(expected):
+            states[-1] = "BLOCKED"
+            notes.append("root: {0}/{1} tracked files covered".format(listed, len(expected)))
+        else:
+            notes.append("root: " + (out[:200] if code else "{0} files verified".format(listed)))
     else:
-        record(9, "SHA256 integrity", "PASS", "{0} files verified".format(listed))
+        states.append("BLOCKED")
+        notes.append("root SHA256SUMS missing (full-package coverage not verified)")
+    status = "FAIL" if "FAIL" in states else "BLOCKED" if "BLOCKED" in states else "PASS"
+    record(9, "SHA256 integrity", status, "; ".join(notes))
 
 
 def check_platform_paths():

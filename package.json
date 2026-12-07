@@ -1,6 +1,6 @@
 {
   "name": "@zhubao315/ai-agent-master",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI-Agent 平台全生命周期运维技能，基于真实环境审计，支持原生 Skillshub 安装",
   "bin": {
     "ai-agent-master": "bin/install.js"

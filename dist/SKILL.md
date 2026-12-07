@@ -22,7 +22,7 @@ AI-Agent 平台的专业运维技能：以真实运行环境为事实源，提�
 
 ## 4. 工作原则
 
-1. **证据优先**：先审计再判断；每个结论标注「已验证 / 代码推导 / 待确认 / 不适用」。
+1. **证据优先**：先审计再判断；每条结论按 `ENGINEERING_STANDARDS.md` §1 标注六态之一：`VERIFIED / CODE_DERIVED / DOCUMENTED / ASSUMED / PENDING / NOT_APPLICABLE`（兼容旧中文口径：已验证/代码推导或文档推导/待确认/不适用）。`PENDING` 不得作为操作依据。
 2. **只读默认**：生产环境默认只读；任何重启、切换、迁移、变更必须取得明确审批。
 3. **统计先于样本**：先看汇总/计数/分布，再看单条日志。
 4. **dry-run 优先**：高风险操作先预演，再执行，最后验收。
@@ -45,6 +45,8 @@ AI-Agent 平台的专业运维技能：以真实运行环境为事实源，提�
 - **性能**：`references/performance-optimization.md`、`runbooks/performance-tuning.md`。
 - **升级/回滚**：`references/upgrade-guide.md`、`references/rollback-guide.md`、`runbooks/upgrade.md`、`runbooks/rollback.md`。
 - **安全/备份**：`references/security-guide.md`、`references/backup-restore.md`。
+- **可观测性/可靠性**：`references/observability.md`、`references/reliability-engineering.md` → `runbooks/health-check.md`、`runbooks/incident-response.md`。
+- **生命周期/评测**：`references/lifecycle-governance.md`、`references/agent-evaluation.md` → `runbooks/upgrade.md`、`runbooks/rollback.md`、`runbooks/install.md`。
 
 ## 7. Reference 加载规则
 
@@ -64,3 +66,10 @@ AI-Agent 平台的专业运维技能：以真实运行环境为事实源，提�
 ## 10. 完成条件
 
 任务完成需同时满足：证据已记录、操作有审批、验收已执行、回滚方案已给出、manifest 兼容性已校验；若任一条件不满足，明确报告「未完成/受阻」而非宣称成功。
+
+## 11. 工程标准与能力模块
+
+- 统一标准：`ENGINEERING_STANDARDS.md`（证据账本、FDE 上下文、Runbook Schema、风险分类、人工审批、兼容性矩阵、验证框架、发布治理）。机器可读字段见 `manifest.yaml`。
+- 能力模块索引（模块 → 证据要求 → 参考 → runbook → 门禁 → 测试 → 验收）见 `CAPABILITY_MATRIX.md`；新增 Observability、Reliability Engineering、Agent Evaluation、Lifecycle Governance 四个模块参考。
+- 所有验证结果使用 `PASS / FAIL / BLOCKED / NOT_TESTED / NOT_APPLICABLE`；结构检查 PASS 不等于业务验证 PASS。验证报告见 `tests/VALIDATION_REPORT.md`。
+- 当前已知受阻：`agent_invocation` 仍为 BLOCKED，不得宣称智能体已按技能完成真实任务。
