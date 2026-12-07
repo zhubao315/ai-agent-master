@@ -1,75 +1,57 @@
 ---
 name: ai-agent-master
-description: AI-Agent 平台（https://219.142.87.233:9090/ 文档站，产品实例 38060/8060）专属全生命周期运维技能。当任务涉及该平台的架构识别、资源与 GPU 评估、部署、模型与推理运维、Agent Runtime 与工具调用诊断、RAG 核查、性能优化、健康检查、故障排查、版本升级、回滚、备份恢复或安全审计时使用。所有结论必须基于真实运行环境证据，禁止编造服务、命令或版本；生产变更默认只读并需审批。
+description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent 平台的环境发现、容量规划、ModelOps、AgentOps、可观测性、SRE 可靠性、Agent 评测、故障诊断、升级回滚与交付报告。结论必须可追溯到证据；生产默认只读、变更需审批；禁止编造服务、版本或测试结果。
 ---
 
 # ai-agent-master
 
-## 1. 技能定位
+## 1. 定位
 
-AI-Agent 平台的专业运维技能：以真实运行环境为事实源，提供资源评估、部署、故障诊断、性能优化、升级回滚与安全审计的工作流指导。它不替代平台自带功能，也不假定未经验证的架构。
+以真实运行环境为事实源的 AI Agent 平台工程与运维技能。既能回答运维问题，也能在授权下完成：环境发现 → 资源分析 → 方案设计 → 操作预演 → 执行验证 → 交付报告。不替代平台功能，不假定未经验证的架构。
 
-## 2. 适用范围
+## 2. 范围与边界
 
-- 文档站：`https://219.142.87.233:9090/`（Hugo + oink，仅文档，**不是产品后台**）。
-- 产品实例：`https://219.142.87.233:38060/`（公网）、`https://192.168.1.3:8060/`（内网）。
-- 已验证平台版本：**Product 0.9.3**（主镜像 `20261121.1795273330`，ONLYOFFICE `9.4.0-session.16-r5-fonts3`）。
-- 不适用场景：GDMP 无代码平台（请用 gdmp-master）；未取得证据的其他产品版本。
+- 目标端点从 `manifest.yaml` 读取并按授权环境注入；文档站（如 9090）不是产品后台。
+- 已验证平台版本：见 `manifest.yaml#compatibility`；其它版本一律 PENDING，禁止高风险操作。
+- 不适用：GDMP 无代码平台（属 `gdmp-master`）；未取得证据的组件与能力。
 
 ## 3. 触发条件
 
-用户提到：ai-agent 的部署/升级/回滚/健康检查/沙箱/GPU/显存/模型/推理/Agent 工具调用/MCP/字体/双网改写/事件加固/资源评估/容量规划/故障诊断/备份恢复/版本兼容。
+架构识别、资源/GPU/容量、模型部署与路由、Agent/工具/MCP/RAG、可观测性、SLO/故障、评测、部署升级回滚、备份恢复、安全审计、交付报告。
 
 ## 4. 工作原则
 
-1. **证据优先**：先审计再判断；每条结论按 `ENGINEERING_STANDARDS.md` §1 标注六态之一：`VERIFIED / CODE_DERIVED / DOCUMENTED / ASSUMED / PENDING / NOT_APPLICABLE`（兼容旧中文口径：已验证/代码推导或文档推导/待确认/不适用）。`PENDING` 不得作为操作依据。
-2. **只读默认**：生产环境默认只读；任何重启、切换、迁移、变更必须取得明确审批。
-3. **统计先于样本**：先看汇总/计数/分布，再看单条日志。
-4. **dry-run 优先**：高风险操作先预演，再执行，最后验收。
-5. **不编造**：无源码仓库时不得声称完成源码级审计；无 Runtime 证据时不得声称 Skill 已被 AI 执行。
-6. **最小权限**：不读取/输出密钥、Token、密码及个人数据；凭据只从环境变量读取。
+1. **证据优先**：结论按 `ENGINEERING_STANDARDS.md` §1 标注 `VERIFIED / CODE_DERIVED / DOCUMENTED / ASSUMED / PENDING / NOT_APPLICABLE`；PENDING 不得作为操作依据。
+2. **事实与推测分离**：发现报告必须分列采集事实与推断，推断附依据与置信度。
+3. **只读默认**：生产只读；写入须审批；先备份、先 dry-run，再执行、再验收。
+4. **统计先于样本**：先看汇总/计数/分布，再看单条日志或单请求。
+5. **不编造**：无源码不做源码级审计；无调用证据不宣称智能体已执行；无真实条件不写 PASS。
+6. **最小权限**：凭据只从环境变量读取，不进入 argv、日志或文档。
 
-## 5. 环境识别步骤
+## 5. 模块路由（按需加载一张卡 + 对应参考/runbook）
 
-1. 读取 `manifest.yaml` 的 `compatibility.verified_version`，与实例实际版本比较（`/api/health`、容器镜像标签、`installed-state.json`）。
-2. 版本不兼容 → 停止高风险操作，提示当前兼容版本与升级入口。
-3. 按 `references/environment-baseline.md` 采集资源（GPU 用 `nvidia-smi`，容器用 docker CLI，服务用 systemctl）。
-4. 按 `references/services-and-dependencies.md` 确认服务边界；发现新服务/新依赖时先更新参考文档再行动。
+| 模块 | 路由卡 | 主要知识 | 执行入口 |
+|---|---|---|---|
+| Infrastructure Discovery | `skills/infrastructure-discovery.md` | `references/infrastructure-discovery.md` | `scripts/discovery/discover.py` |
+| GPU & Capacity | `skills/gpu-capacity.md` | `references/gpu-capacity-engineering.md` | `scripts/capacity/estimate.py` |
+| ModelOps | `skills/modelops.md` | `references/modelops.md` | `runbooks/modelops.md` |
+| AgentOps | `skills/agentops.md` | `references/agentops.md` | `runbooks/agentops.md` |
+| AI Observability | `skills/ai-observability.md` | `references/observability.md` | `scripts/observability/probe.py` |
+| SRE & Reliability | `skills/sre-reliability.md` | `references/reliability-engineering.md` | `runbooks/incident-response.md`、`runbooks/postmortem.md` |
+| Agent Evaluation | `skills/agent-evaluation.md` | `references/agent-evaluation.md`、`evals/metrics.md` | `evals/cases.json`、`evals/runner.py` |
 
-## 6. 工作流程
+通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`。
 
-- **评估**：`references/resource-assessment.md` → 输出最小/推荐/生产规格与置信度。
-- **部署**：`runbooks/install.md` → `runbooks/deploy.md` → `runbooks/health-check.md`。
-- **模型/推理**：`references/model-management.md`、`references/inference-operations.md`、`runbooks/model-deploy.md`。
-- **Agent/工具**：`references/agent-runtime.md`、`runbooks/incident-response.md`。
-- **性能**：`references/performance-optimization.md`、`runbooks/performance-tuning.md`。
-- **升级/回滚**：`references/upgrade-guide.md`、`references/rollback-guide.md`、`runbooks/upgrade.md`、`runbooks/rollback.md`。
-- **安全/备份**：`references/security-guide.md`、`references/backup-restore.md`。
-- **可观测性/可靠性**：`references/observability.md`、`references/reliability-engineering.md` → `runbooks/health-check.md`、`runbooks/incident-response.md`。
-- **生命周期/评测**：`references/lifecycle-governance.md`、`references/agent-evaluation.md` → `runbooks/upgrade.md`、`runbooks/rollback.md`、`runbooks/install.md`。
+## 6. 加载规则
 
-## 7. Reference 加载规则
+入口只保留判断与路由。一次任务最多加载 2–3 份 reference；具体操作再加载 runbook。发现类任务先跑只读脚本，再读参考。所有产物结构见 `schemas/artifacts.schema.json`，脱敏样例见 `examples/`。
 
-入口文件只保留判断逻辑。只有任务确实需要时才读取对应 `references/*.md`；一次任务最多加载 2–3 份。涉及具体操作再加载 `runbooks/*.md`。所有 reference 必须标注证据状态；标注「待确认」的段落不得作为操作依据。
+## 7. 输出与完成条件
 
-## 8. 安全约束
+输出包含：环境事实（含状态）、事实/推测分离、风险等级、前提与审批、可执行命令（来自 runbook）、验收标准、回滚方案、遗留不确定性。容量估算必须列假设与置信度。
+完成条件：证据已记录、操作有审批、验收已执行、回滚方案已给出、兼容性已校验；任一不满足则报告「未完成/受阻」。
 
-- 禁止浏览器直连服务器文件系统、禁止在文档/脚本中硬编码凭据、禁止绕过平台权限。
-- 禁止未经备份执行不可逆迁移；数据库迁移与应用回滚分别制定方案。
-- 平台「自定义工具管理」在本实例被事件加固禁用（`CUSTOM_TOOL_MANAGEMENT_DISABLED`），不得依赖该接口。
-- 事件加固单元 `ai-agent-incident-containment-20261115.service` 处于 active，不要擅自停用。
+## 8. 标准与已知限制
 
-## 9. 输出标准
-
-结论包含：环境事实（含证据状态）、风险等级、操作前提、具体命令（来自 runbook）、验收标准、回滚方案、遗留的不确定性。资源与容量估算必须列明前提、假设与置信度。
-
-## 10. 完成条件
-
-任务完成需同时满足：证据已记录、操作有审批、验收已执行、回滚方案已给出、manifest 兼容性已校验；若任一条件不满足，明确报告「未完成/受阻」而非宣称成功。
-
-## 11. 工程标准与能力模块
-
-- 统一标准：`ENGINEERING_STANDARDS.md`（证据账本、FDE 上下文、Runbook Schema、风险分类、人工审批、兼容性矩阵、验证框架、发布治理）。机器可读字段见 `manifest.yaml`。
-- 能力模块索引（模块 → 证据要求 → 参考 → runbook → 门禁 → 测试 → 验收）见 `CAPABILITY_MATRIX.md`；新增 Observability、Reliability Engineering、Agent Evaluation、Lifecycle Governance 四个模块参考。
-- 所有验证结果使用 `PASS / FAIL / BLOCKED / NOT_TESTED / NOT_APPLICABLE`；结构检查 PASS 不等于业务验证 PASS。验证报告见 `tests/VALIDATION_REPORT.md`。
-- 当前已知受阻：`agent_invocation` 仍为 BLOCKED，不得宣称智能体已按技能完成真实任务。
+`ENGINEERING_STANDARDS.md` 为唯一口径；`CAPABILITY_MATRIX.md` 为模块索引；验证状态见 `tests/VALIDATION_REPORT.md`（PASS/FAIL/BLOCKED/NOT_TESTED/NOT_APPLICABLE，结构 PASS ≠ 业务 PASS）。
+已知受阻：`agent_invocation` 仍为 BLOCKED；RAG/向量库为 NOT_APPLICABLE；无产品源码仓库，不做源码级审计。

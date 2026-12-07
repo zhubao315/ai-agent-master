@@ -1,6 +1,26 @@
 name: ai-agent-master
 skill_version: 1.1.0
 standards: ENGINEERING_STANDARDS.md
+skills_index: skills/
+schema: schemas/artifacts.schema.json
+
+v2:
+  structure: [skills, audit, references, runbooks, scripts, tests, schemas, examples, evals, deploy]
+  modules:
+    - infrastructure-discovery
+    - gpu-capacity-engineering
+    - modelops
+    - agentops
+    - ai-observability
+    - sre-reliability
+    - agent-evaluation
+  discovery_script: scripts/discovery/discover.py
+  capacity_script: scripts/capacity/estimate.py
+  observability_probe: scripts/observability/probe.py
+  eval_suite: evals/cases.json
+  scenario_suite: tests/scenarios/fault-injection-cases.md
+  examples: [examples/discovery-report.md, examples/capacity-report.md, examples/observability-architecture.md]
+  skill_entry_is_router: true
 
 # 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）
 evidence_statuses:

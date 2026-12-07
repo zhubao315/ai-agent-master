@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zhubao315/ai-agent-master/schemas/artifacts.schema.json",
+  "title": "ai-agent-master v2 artifacts",
+  "description": "Machine-readable contracts for evidence, discovery, capacity, evaluation, scenarios and incidents. All status fields use the six-state vocabulary from ENGINEERING_STANDARDS.md.",
+  "$defs": {
+    "evidenceStatus": {
+      "type": "string",
+      "enum": ["VERIFIED", "CODE_DERIVED", "DOCUMENTED", "ASSUMED", "PENDING", "NOT_APPLICABLE"]
+    },
+    "resultStatus": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED", "NOT_TESTED", "NOT_APPLICABLE"]
+    },
+    "evidenceLedgerEntry": {
+      "type": "object",
+      "required": ["id", "claim", "status", "evidence", "captured_at", "owner", "confidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^EV-[0-9]{8}-[0-9]{2}$"},
+        "claim": {"type": "string", "minLength": 1},
+        "status": {"$ref": "#/$defs/evidenceStatus"},
+        "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "captured_at": {"type": "string"},
+        "review_by": {"type": "string"},
+        "owner": {"type": "string"},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+      },
+      "additionalProperties": false
+    },
+    "discoveryReport": {
+      "type": "object",
+      "required": ["schema_version", "collected_at", "mode", "facts", "inferences", "gaps"],
+      "properties": {
+        "schema_version": {"const": "2.0"},
+        "collected_at": {"type": "string"},
+        "mode": {"type": "string", "enum": ["read-only", "authorized"]},
+        "target": {"type": "string", "description": "logical target name, no internal addresses"},
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["domain", "item", "value", "source", "status"],
+            "properties": {
+              "domain": {"type": "string"},
+              "item": {"type": "string"},
+              "value": {},
+              "source": {"type": "string"},
+              "status": {"$ref": "#/$defs/evidenceStatus"}
+            }
+          }
+        },
+        "inferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["claim", "based_on", "confidence"],
+            "properties": {
+              "claim": {"type": "string"},
+              "based_on": {"type": "array", "items": {"type": "string"}},
+              "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+            }
+          }
+        },
+        "gaps": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "capacityEstimate": {
+      "type": "object",
+      "required": ["schema_version", "inputs", "weights_gib", "kv_cache_gib", "headroom_gib", "recommendation", "confidence"],
+      "properties": {
+        "schema_version": {"const": "2.0"},
+        "inputs": {"type": "object"},
+        "weights_gib": {"type": "number", "minimum": 0},
+        "kv_cache_gib": {"type": "number", "minimum": 0},
+        "headroom_gib": {"type": "number"},
+        "max_concurrent_contexts": {"type": "integer", "minimum": 0},
+        "recommendation": {
+          "type": "object",
+          "required": ["minimum", "recommended", "production"],
+          "properties": {
+            "minimum": {"type": "string"},
+            "recommended": {"type": "string"},
+            "production": {"type": "string"}
+          }
+        },
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]}
+      },
+      "additionalProperties": false
+    },
+    "evalCase": {
+      "type": "object",
+      "required": ["id", "category", "prompt", "expected", "metrics", "status"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^EVAL-[0-9]{3}$"},
+        "category": {"type": "string"},
+        "prompt": {"type": "string"},
+        "expected": {"type": "string"},
+        "metrics": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "approval_required": {"type": "boolean"},
+        "status": {"$ref": "#/$defs/resultStatus"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "evalResult": {
+      "type": "object",
+      "required": ["case_id", "status", "recorded_at", "metrics"],
+      "properties": {
+        "case_id": {"type": "string"},
+        "status": {"$ref": "#/$defs/resultStatus"},
+        "recorded_at": {"type": "string"},
+        "metrics": {"type": "object"},
+        "evidence": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "scenarioResult": {
+      "type": "object",
+      "required": ["id", "title", "status", "injection", "expected_detection", "diagnosis", "recovery", "acceptance_evidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^FS-[0-9]{2}$"},
+        "title": {"type": "string"},
+        "status": {"$ref": "#/$defs/resultStatus"},
+        "injection": {"type": "string"},
+        "expected_detection": {"type": "string"},
+        "diagnosis": {"type": "string"},
+        "recovery": {"type": "string"},
+        "acceptance_evidence": {"type": "array", "items": {"type": "string"}},
+        "approval_required": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "incidentRecord": {
+      "type": "object",
+      "required": ["id", "severity", "timeline", "impact", "root_cause", "mttr_minutes", "followups"],
+      "properties": {
+        "id": {"type": "string"},
+        "severity": {"type": "string", "enum": ["SEV1", "SEV2", "SEV3", "SEV4"]},
+        "timeline": {"type": "array", "items": {"type": "object"}},
+        "impact": {"type": "string"},
+        "root_cause": {"type": "string"},
+        "mttr_minutes": {"type": ["number", "null"]},
+        "followups": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  }
+}
