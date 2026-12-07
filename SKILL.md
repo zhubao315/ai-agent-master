@@ -45,6 +45,8 @@ AI-Agent 平台的专业运维技能：以真实运行环境为事实源，提�
 - **性能**：`references/performance-optimization.md`、`runbooks/performance-tuning.md`。
 - **升级/回滚**：`references/upgrade-guide.md`、`references/rollback-guide.md`、`runbooks/upgrade.md`、`runbooks/rollback.md`。
 - **安全/备份**：`references/security-guide.md`、`references/backup-restore.md`。
+- **可观测性/可靠性**：`references/observability.md`、`references/reliability-engineering.md` → `runbooks/health-check.md`、`runbooks/incident-response.md`。
+- **生命周期/评测**：`references/lifecycle-governance.md`、`references/agent-evaluation.md` → `runbooks/upgrade.md`、`runbooks/rollback.md`、`runbooks/install.md`。
 
 ## 7. Reference 加载规则
 
