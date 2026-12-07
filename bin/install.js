@@ -34,12 +34,13 @@ function check() {
   if (!/^---\n[\s\S]*?\n---\n/.test(txt) || !/name:\s*ai-agent-master/.test(txt)) throw new Error('frontmatter invalid');
   return true;
 }
+const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.installed', '.ci-skills', '.ci-knowledge']);
 function copyDir(a, b) {
   fs.mkdirSync(b, { recursive: true });
   for (const e of fs.readdirSync(a, { withFileTypes: true })) {
     const s = path.join(a, e.name), d = path.join(b, e.name);
-    if (e.isDirectory()) copyDir(s, d);
-    else if (!e.name.startsWith('.install')) fs.copyFileSync(s, d);
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) copyDir(s, d); }
+    else if (!e.name.startsWith('.install') && !e.name.endsWith('.pyc')) fs.copyFileSync(s, d);
   }
 }
 function main() {
