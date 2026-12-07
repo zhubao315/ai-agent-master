@@ -1,0 +1,155 @@
+name: ai-agent-master
+skill_version: 1.1.0
+standards: ENGINEERING_STANDARDS.md
+
+# 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）
+evidence_statuses:
+  - VERIFIED
+  - CODE_DERIVED
+  - DOCUMENTED
+  - ASSUMED
+  - PENDING
+  - NOT_APPLICABLE
+evidence_status_aliases:
+  已验证: VERIFIED
+  代码推导: CODE_DERIVED
+  文档推导: DOCUMENTED
+  待确认: PENDING
+  不适用: NOT_APPLICABLE
+
+target:
+  platform: ai-agent
+  doc_site: https://219.142.87.233:9090/
+  product_endpoints:
+    - https://219.142.87.233:38060/
+    - https://192.168.1.3:8060/
+
+compatibility:
+  supported_versions: "0.9.3（其它版本待验证）"
+  verified_version: "0.9.3"
+  verified_build: "20261121.1795273330"
+  verified_onlyoffice: "9.4.0-session.16-r5-fonts3"
+
+source:
+  repository: https://github.com/zhubao315/ai-agent-master.git
+  repository_scope: documentation-only（无产品后端源码）
+  audited_doc_commit: c0100f468091be5d8ed7e90a46a9be014eefd374
+  skill_revision: managed-by-git-tag
+
+runtime:
+  native_skill_format: "SKILL.md (YAML frontmatter: name, description)"
+  install_api: POST /api/skillshub/private/upload
+  read_api: GET /api/skillshub/private/{skillName}
+  delete_api: DELETE /api/skillshub/private/{skillName}
+  install_root: /data/ai-agent-next/runtime/skillshub/users/<user>/myskills/<skillName>
+
+validation:
+  status: partially_verified
+  verified_at: "2026-11-24"
+  roundtrip_probe: "format-probe-20261124 uploaded/read/deleted OK on 2026-11-24"
+  install: "PASS - native Skillshub upload, content byte-identical on read-back"
+  discovery: "PASS - listed in /api/skillshub/private (25 items)"
+  workspace_load: "PASS - installed via POST /api/v2/workspaces initialSkills; /skills/status showed synced + matching contentHash; temp workspace deleted"
+  agent_invocation: "BLOCKED - POST /api/invoke returned HTTP 400: model upstream unreachable (192.168.1.3:18087 connection refused); not a skill defect"
+  remaining: "Re-run /api/invoke after the configured model service is restored; do not mark as verified before that."
+
+constraints:
+  production_readonly_by_default: true
+  credentials_from_env_only: true
+  no_secret_storage: true
+
+fde_context:
+  facts:
+    - "Product 0.9.3 verified via runtime audit (audit/platform-audit.md)"
+    - "Doc site 9090 is Hugo, not the product backend (audit/platform-audit.md)"
+    - "Native Skillshub SKILL.md roundtrip verified (audit/skill-runtime-audit.md)"
+  decisions:
+    - "Production is read-only by default; changes require approval (ENGINEERING_STANDARDS.md §5)"
+    - "GDMP is a separate skill package; do not absorb its responsibilities"
+    - "No source-level audit claim: product backend repository is absent"
+  evidence_boundary:
+    - "No product backend source: no source-level Diff/CI claim"
+    - "No vector DB/RAG service found: RAG operations NOT_APPLICABLE"
+    - "agent_invocation: BLOCKED - real invocation not yet verified; see validation.remaining"
+
+evidence_ledger:
+  - id: EV-20261124-01
+    claim: "9090 is a Hugo doc site, product endpoints are 38060/8060"
+    status: VERIFIED
+    evidence: ["audit/platform-audit.md:10-12"]
+    captured_at: "2026-11-24"
+    review_by: "on endpoint change"
+    owner: platform-ops
+    confidence: high
+  - id: EV-20261124-02
+    claim: "Platform accepts standard SKILL.md frontmatter via Skillshub API"
+    status: VERIFIED
+    evidence: ["audit/skill-runtime-audit.md:14-20"]
+    captured_at: "2026-11-24"
+    review_by: "on platform version change"
+    owner: skill-owner
+    confidence: high
+  - id: EV-20261124-03
+    claim: "Agent actually invokes installed skill in a live session"
+    status: PENDING
+    evidence: ["install-verification.md:18-21", "manifest.yaml:53"]
+    captured_at: "2026-11-24"
+    review_by: "after model upstream restored"
+    owner: platform-ops
+    confidence: low
+  - id: EV-20261124-04
+    claim: "Vector database and RAG services exist in the running instance"
+    status: NOT_APPLICABLE
+    evidence: ["audit/architecture.md:11", "references/rag-operations.md:5-11"]
+    captured_at: "2026-11-24"
+    review_by: "on new service discovery"
+    owner: platform-ops
+    confidence: high
+
+risk_classification:
+  scale: [HIGH, MEDIUM, LOW]
+  high: "irreversible / production availability or data / security boundary (upgrade, rollback, volume deletion, containment unit)"
+  medium: "reversible config or single-service change (install skill, restart, model switch, env tuning)"
+  low: "read-only collection and diagnosis"
+  register: audit/risk-register.md
+
+approval_policy:
+  production_default: read-only
+  require_approval_for: [HIGH, MEDIUM]
+  artifacts: [change-ticket, backup, dry-run, rollback-point, acceptance-record]
+  record_location: "runbooks/* §12 操作记录"
+  automation_may_escalate_privilege: false
+
+compatibility_matrix:
+  - skill_version: "1.0.0"
+    platform_version: "0.9.3"
+    status: VERIFIED
+    evidence: "audit/platform-audit.md:27-31; install-verification.md"
+    notes: "install/discovery/workspace load verified; agent invocation BLOCKED"
+  - skill_version: "1.1.0"
+    platform_version: "0.9.3"
+    status: VERIFIED
+    evidence: "same runtime baseline as 1.0.0; engineering standards and validation added"
+    notes: "agent invocation still BLOCKED; no new product capability claimed"
+  - skill_version: "any"
+    platform_version: "other"
+    status: PENDING
+    evidence: "no evidence collected"
+    notes: "high-risk operations prohibited before verification"
+
+validation_framework:
+  entrypoint: "python3 scripts/validate-skill/validate.py"
+  results: [PASS, FAIL, BLOCKED, NOT_TESTED, NOT_APPLICABLE]
+  convention: "static structure PASS is not business validation PASS"
+  checks: 14
+  report: tests/VALIDATION_REPORT.md
+
+release_governance:
+  versioning: Semantic Versioning
+  changelog: CHANGELOG.md
+  release_notes: RELEASE_NOTES.md
+  checksums: dist/SHA256SUMS
+  historical_tag: skill-v1.0.0
+  ci: .github/workflows/test.yml
+  pre_release_security_audit: RELEASE_NOTES.md#安全审计
+  rollback: "runbooks/rollback.md + runbooks/install.md (private skill delete)"

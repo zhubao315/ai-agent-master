@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 (2026-12-07)
+
+- MAJOR：SKILL.md 收敛为路由入口（57 行），新增 `skills/` 七张模块卡；技术知识按需加载。
+- 新增七个专业模块：Infrastructure Discovery、GPU & AI Capacity Engineering、ModelOps、AgentOps、AI Observability、SRE & Reliability、Agent Evaluation。
+- 新增 `schemas/`（产物契约）、`examples/`（脱敏报告与架构）、`evals/`（12 条测试集 + 离线评分器）。
+- 新增只读采集器：`scripts/discovery/discover.py`、`scripts/capacity/estimate.py`、`scripts/observability/probe.py`；事实与推测分离。
+- 新增 `runbooks/modelops.md`、`agentops.md`、`fault-scenarios.md`（9 场景五段式，全部 NOT_TESTED）、`postmortem.md`。
+- 验证框架由 14 项扩展到 21 项；CI 增加 schema、评测、采集器冒烟与场景完整性门禁。
+- 新增 `releases/v1.1.0/` 归档；tag `skill-v1.0.0`、`skill-v1.1.0` 不改写。
+- 已知限制不变：`agent_invocation` BLOCKED；RAG/向量库 NOT_APPLICABLE；无产品源码仓库；场景全部 NOT_TESTED。
+
 ## 1.1.0 (2026-12-07)
 
 - 新增 `ENGINEERING_STANDARDS.md`：六态证据账本、FDE 上下文、Runbook Schema、风险分类、人工审批、兼容性矩阵、验证框架、发布治理。

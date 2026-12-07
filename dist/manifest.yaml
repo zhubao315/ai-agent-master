@@ -1,6 +1,26 @@
 name: ai-agent-master
-skill_version: 1.1.0
+skill_version: 2.0.0
 standards: ENGINEERING_STANDARDS.md
+skills_index: skills/
+schema: schemas/artifacts.schema.json
+
+v2:
+  structure: [skills, audit, references, runbooks, scripts, tests, schemas, examples, evals, deploy]
+  modules:
+    - infrastructure-discovery
+    - gpu-capacity-engineering
+    - modelops
+    - agentops
+    - ai-observability
+    - sre-reliability
+    - agent-evaluation
+  discovery_script: scripts/discovery/discover.py
+  capacity_script: scripts/capacity/estimate.py
+  observability_probe: scripts/observability/probe.py
+  eval_suite: evals/cases.json
+  scenario_suite: tests/scenarios/fault-injection-cases.md
+  examples: [examples/discovery-report.md, examples/capacity-report.md, examples/observability-architecture.md]
+  skill_entry_is_router: true
 
 # 六态证据口径（唯一标准见 ENGINEERING_STANDARDS.md §1）
 evidence_statuses:
@@ -131,6 +151,11 @@ compatibility_matrix:
     status: VERIFIED
     evidence: "same runtime baseline as 1.0.0; engineering standards and validation added"
     notes: "agent invocation still BLOCKED; no new product capability claimed"
+  - skill_version: "2.0.0"
+    platform_version: "0.9.3"
+    status: VERIFIED
+    evidence: "same runtime baseline; module router, discovery/capacity/eval tooling added"
+    notes: "MAJOR version due to structure change; no new product capability claimed; all fault scenarios NOT_TESTED"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING
@@ -141,8 +166,16 @@ validation_framework:
   entrypoint: "python3 scripts/validate-skill/validate.py"
   results: [PASS, FAIL, BLOCKED, NOT_TESTED, NOT_APPLICABLE]
   convention: "static structure PASS is not business validation PASS"
-  checks: 14
+  checks: 21
   report: tests/VALIDATION_REPORT.md
+  v2_checks:
+    - "15 v2 directory structure"
+    - "16 SKILL.md router leanness"
+    - "17 artifact schema validation"
+    - "18 eval harness unit tests"
+    - "19 v2 collector smoke tests"
+    - "20 nine fault scenarios (NOT_TESTED)"
+    - "21 fact / inference separation"
 
 release_governance:
   versioning: Semantic Versioning

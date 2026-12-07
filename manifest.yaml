@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 1.1.0
+skill_version: 2.0.0
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -151,6 +151,11 @@ compatibility_matrix:
     status: VERIFIED
     evidence: "same runtime baseline as 1.0.0; engineering standards and validation added"
     notes: "agent invocation still BLOCKED; no new product capability claimed"
+  - skill_version: "2.0.0"
+    platform_version: "0.9.3"
+    status: VERIFIED
+    evidence: "same runtime baseline; module router, discovery/capacity/eval tooling added"
+    notes: "MAJOR version due to structure change; no new product capability claimed; all fault scenarios NOT_TESTED"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING
