@@ -136,7 +136,7 @@ Capacity total:           93 PASS
 - `kunlunxin-native` 只是候选占位，不代表支持。
 - 自动数据更新只有 governance + diff，未接 scheduled crawl + automatic PR。
 - 无产品后端源码；无 RAG/向量库验证。
-- Pages 已创建；主分支 `main` 未快进；本 release 通过 `release/v2.1.0` + tag 发布。
+- Pages 已创建；主分支 `main` 已从旧 `skill-v2.0.0` **fast-forward** 到本 release；本 release 同时通过 `release/v2.1.0` + `skill-v2.1.0` tag 发布。
 
 ## 7. 下一阶段规划
 
