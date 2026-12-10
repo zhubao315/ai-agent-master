@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Master · LLM Capacity Planner</title>
+  <meta name="description" content="AI Agent Platform Engineering & Operations Expert. Local LLM capacity planning, heterogeneous accelerator selection, inference engine compatibility, AgentOps, observability, reliability and evaluation.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="./">AI Agent Master</a>
+      <div class="nav-links">
+        <a href="#capabilities">能力</a>
+        <a href="#capacity">容量规划</a>
+        <a href="#quickstart">安装</a>
+        <a href="https://github.com/zhubao315/ai-agent-master">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">v2.1.0 · Skill Release</p>
+        <h1>Build, Deploy, Operate and Scale AI Agents.</h1>
+        <p class="lead">面向 AI Agent 全生命周期的工程化技能体系。从环境发现、AgentOps、ModelOps、可观测性和 SRE，到本地大模型容量规划、国产异构算力、推理引擎选型、成本与 Benchmark。</p>
+        <div class="actions">
+          <a class="button primary" href="#quickstart">一条命令安装</a>
+          <a class="button" href="https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v2.1.0">GitHub Release</a>
+        </div>
+        <div class="badges" aria-label="版本和许可证">
+          <span>Apache-2.0</span><span>CI: 21 checks + 93 capacity tests</span><span>FAIL=0</span>
+        </div>
+      </div>
+      <div class="terminal" aria-label="示例终端">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>capacity planning</span></div>
+        <pre><code>python3 scripts/llm_capacity_planner.py \
+  production-assessment \
+  --model llama-3.1-70b \
+  --hardware h200-sxm \
+  --requests 50 \
+  --input 4096 --output 1024 \
+  --precision BF16 --kv-dtype FP8</code></pre>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="capabilities" class="section">
+      <p class="eyebrow">Core Capabilities</p>
+      <h2>一个技能入口，按需加载专业能力</h2>
+      <div class="cards">
+        <article><h3>Infrastructure Discovery</h3><p>只读采集环境、服务、GPU、Runtime、模型与依赖；事实、推断和缺口分离。</p></article>
+        <article><h3>GPU & Capacity Engineering</h3><p>显存、KV Cache、并发、长上下文、MoE、量化、集群和容量安全余量。</p></article>
+        <article><h3>LLM Capacity Planner</h3><p>本地大模型、国产算力、引擎兼容性、BOM/拓扑、测试生产、成本/TCO 和 Benchmark。</p></article>
+        <article><h3>ModelOps</h3><p>模型部署、量化、推理、路由、健康、版本、基准和故障切换。</p></article>
+        <article><h3>AgentOps</h3><p>Runtime、工具、MCP、RAG 核查、多 Agent、任务治理、权限与评测。</p></article>
+        <article><h3>AI Observability</h3><p>Metrics、Logs、Traces、SLO 数据源、错误分布、成本和告警。</p></article>
+        <article><h3>SRE & Reliability</h3><p>SLI/SLO、错误预算、故障演练、恢复、复盘和事件处置。</p></article>
+        <article><h3>Agent Evaluation</h3><p>任务成功率、工具成功率、幻觉、延迟、成本、接管率和回归。</p></article>
+      </div>
+    </section>
+
+    <section id="capacity" class="section alt">
+      <p class="eyebrow">LLM Capacity Planner</p>
+      <h2>从模型和负载，推导可落地的基础设施方案</h2>
+      <div class="pipeline" aria-label="容量评估流程">
+        <span>模型识别</span><span>硬件选型</span><span>推理引擎</span><span>兼容性</span><span>显存/KV</span><span>并发</span><span>性能</span><span>集群</span><span>成本</span><span>Benchmark</span>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>真实问题示例</h3>
+          <ul>
+            <li>50 个并发请求，70B 模型，BF16/FP8，输入 4K、输出 1K，推荐 H200 + vLLM 方案。</li>
+            <li>比较 NVIDIA H200 / 昇腾 / 昆仑芯 / 寒武纪 / 海光 / 沐曦 / 摩尔线程。</li>
+            <li>1000 并发混合负载：32B + 14B + Embedding + Reranker + Agent。</li>
+            <li>评估单卡、单机、8 卡整机、TP/PP/DP、N+1 和测试生产分离。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>诚实边界</h3>
+          <ul>
+            <li>理论估算 ≠ Benchmark；官方/社区支持 ≠ 实机验证。</li>
+            <li>50 并发 ≠ 50 QPS ≠ 50 在线用户。</li>
+            <li>未量产、unknown、D 级、archived ≠ production ready。</li>
+            <li>无真实询价不输出采购价；无实测不承诺 TTFT/TPOT/SLA。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="commands">
+        <code>validate-ecosystem</code>
+        <code>select-engine</code>
+        <code>domestic-comparison</code>
+        <code>production-assessment</code>
+        <code>test-prod</code>
+        <code>cost</code>
+        <code>benchmark-plan</code>
+        <code>data-governance</code>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <p class="eyebrow">Quick Start</p>
+      <h2>安装、验证、调用、升级、卸载</h2>
+      <div class="code-block"><pre><code>npm install -g github:zhubao315/ai-agent-master#skill-v2.1.0
+ai-agent-master                 # install / upgrade
+ai-agent-master --check-only    # verify
+ai-agent-master --dry-run       # preview
+
+npx github:zhubao315/ai-agent-master#skill-v2.1.0</code></pre></div>
+      <div class="code-block"><pre><code>python3 scripts/llm_capacity_planner.py validate-data --format json
+python3 scripts/llm_capacity_planner.py validate-ecosystem --format json
+python3 scripts/llm_capacity_planner.py select-engine \
+  --model llama-3.1-70b --accelerator h200-sxm \
+  --workload general_api --quantization FP8
+
+# rollback
+npm install -g github:zhubao315/ai-agent-master#skill-v2.0.0</code></pre></div>
+      <div class="docs-links">
+        <a href="https://github.com/zhubao315/ai-agent-master#readme">README</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v2.1.0/RELEASE-NOTES-V2.1.0.md">Release Notes</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v2.1.0/runbooks/llm-capacity-assessment.md">容量 Runbook</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v2.1.0/tests/capacity-evaluation/reports/FINAL-ACCEPTANCE-REPORT.md">测试证据</a>
+      </div>
+    </section>
+
+    <section class="section alt" id="tests">
+      <p class="eyebrow">Test & Quality</p>
+      <h2>三轮 + Red Team + Regression，结构 PASS ≠ 业务 PASS</h2>
+      <div class="stats">
+        <div><strong>42</strong><span>core capacity</span></div>
+        <div><strong>83</strong><span>three-round + regression</span></div>
+        <div><strong>10</strong><span>Red Team</span></div>
+        <div><strong>21</strong><span>remote checks</span></div>
+      </div>
+      <p class="muted">Reports: Round 01 / Round 02 / Round 03 / Final Acceptance / Red Team. FAIL=0; BLOCKED and NOT_TESTED are preserved, not rewritten as PASS. Real Benchmark, pricing, production readiness and agent invocation remain explicitly pending where evidence is absent.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/zhubao315/ai-agent-master">zhubao315/ai-agent-master</a>
+    <span>AI Agent Master v2.1.0 · Apache-2.0</span>
+  </footer>
+</body>
+</html>
