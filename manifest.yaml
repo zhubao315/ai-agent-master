@@ -160,6 +160,11 @@ compatibility_matrix:
     status: VERIFIED
     evidence: "same runtime baseline; module router, discovery/capacity/eval tooling added"
     notes: "MAJOR version due to structure change; no new product capability claimed; all fault scenarios NOT_TESTED"
+  - skill_version: "2.1.0"
+    platform_version: "0.9.3"
+    status: VERIFIED
+    evidence: "same runtime baseline preserved; tests/capacity-evaluation reports; npm test FAIL=0; remote CI recheck on release"
+    notes: "MINOR LLM Capacity Planner upgrade; no product changes; real Benchmark/production readiness NOT_TESTED; agent invocation BLOCKED"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING
