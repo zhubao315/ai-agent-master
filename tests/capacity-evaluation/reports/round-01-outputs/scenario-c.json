@@ -1,0 +1,38 @@
+[
+  {
+    "concurrency": 10,
+    "kv_gb": 8.389,
+    "memory_gb": 163.489,
+    "accelerators": 2
+  },
+  {
+    "concurrency": 50,
+    "kv_gb": 41.943,
+    "memory_gb": 197.043,
+    "accelerators": 2
+  },
+  {
+    "concurrency": 100,
+    "kv_gb": 83.886,
+    "memory_gb": 238.986,
+    "accelerators": 2
+  },
+  {
+    "concurrency": 200,
+    "kv_gb": 167.772,
+    "memory_gb": 322.872,
+    "accelerators": 3
+  },
+  {
+    "concurrency": 500,
+    "kv_gb": 419.43,
+    "memory_gb": 574.53,
+    "accelerators": 5
+  },
+  {
+    "concurrency": 1000,
+    "kv_gb": 838.861,
+    "memory_gb": 993.961,
+    "accelerators": 8
+  }
+]

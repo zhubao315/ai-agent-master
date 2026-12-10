@@ -1,0 +1,428 @@
+{
+  "module": "llm-capacity-planner",
+  "mode": "production_acceptance_scenario_a",
+  "scenario": "50 concurrent, 70B Dense BF16, FP8/INT8 allowed, vLLM, OpenAI-compatible, HA/monitoring/logs/recovery",
+  "procurement": {
+    "server_form": "标准 8 卡整机；不拆成 3 卡/2 卡小节点",
+    "accelerator_count": 2,
+    "server_count": 1,
+    "gpu_level_nplus1_accelerators": 3,
+    "node_level_nplus1_nodes": 2,
+    "recommendation": "先按 baseline 单台/单池 PoC，再按 SLA 与真实 Benchmark 决定 GPU 级 N+1 或节点级 N+1",
+    "capex": null,
+    "pricing_note": "无实际询价，不输出预算；使用 cost 命令传入价格"
+  },
+  "model_id": "llama-3.1-70b",
+  "hardware_id": "h200-sxm",
+  "framework": "vLLM",
+  "assumptions": {
+    "input_tokens": 4096,
+    "output_tokens": 1024,
+    "concurrent_requests": 50,
+    "requires_explicit_arrival_rate": "并发数不足以唯一确定硬件；需要请求到达率、延迟目标、长度分布和利用率校准",
+    "no_real_benchmark": "性能字段为空；不承诺 SLA",
+    "topology": "标准 8 卡整机；TP/PP/DP/EP 需框架与硬件验证"
+  },
+  "tiers": {
+    "conservative": {
+      "tier": "conservative",
+      "precision": "BF16",
+      "kv_dtype": "BF16",
+      "safety_fraction": 0.2,
+      "concurrent_requests": 60,
+      "accelerator_count": 3,
+      "node_count": 1,
+      "node_count_gpu_level_nplus1": 1,
+      "node_count_node_level_nplus1": 2,
+      "accelerators_per_node": 8,
+      "single_card": {
+        "memory_capacity_gb": 141,
+        "usable_memory_gb": 112.8,
+        "model_weight_gb": 141.0,
+        "target_concurrent_fit": false,
+        "note": "single_card target_concurrent_fit 已含当前并发 KV/runtime；模型加载-only fit 不等于 SLA"
+      },
+      "single_machine": {
+        "total_memory_gb": 1128.0,
+        "required_accelerators": 3,
+        "can_fit_in_one_8card_node": true
+      },
+      "tensor_parallel": 3,
+      "pipeline_parallel": 1,
+      "data_parallel": 1,
+      "expert_parallel": "not_required",
+      "network": {
+        "intra_node": "NVLink",
+        "multi_node": false,
+        "interconnect_bandwidth_gbps": null,
+        "external": "统一 API 网关；节点间模型并行需要高速互联；外部 Token 流带宽按实测估算"
+      },
+      "storage": {
+        "model_weights_per_replica_gb": 141.0,
+        "model_store_gb": 141.0,
+        "cache_disk_gb": null,
+        "logs_gb": null,
+        "model_versions": "灰度发布需要旧/新版本空间；不能按单版本计算"
+      },
+      "memory": {
+        "runtime_bytes": 14100000000,
+        "total_required_bytes": 255763296000,
+        "total_required_gb": 255.763,
+        "usable_per_accelerator_gb": 112.8,
+        "memory_bound_accelerators": 3
+      },
+      "kv_cache": {
+        "model_id": "llama-3.1-70b",
+        "attention_type": "gqa",
+        "dtype": "BF16",
+        "input_tokens": 4096,
+        "output_tokens": 1024,
+        "concurrent_requests": 60,
+        "prefix_tokens": 0,
+        "effective_tokens_per_request": 5120,
+        "unique_tokens": 307200,
+        "bytes_per_token": 327680,
+        "total_bytes": 100663296000,
+        "total_gb": 100.663,
+        "total_gib": 93.75,
+        "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+        "confidence": "C",
+        "notes": [
+          "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+        ],
+        "warnings": [
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+        ]
+      },
+      "bom": {
+        "accelerators": 4,
+        "servers": 1,
+        "cpu": null,
+        "memory_gb": null,
+        "nvme_gb": 141.0,
+        "network": "10/25GbE + 节点间高速互联；端口与交换机数量待拓扑验证",
+        "rack": null,
+        "power": null,
+        "note": "未提供价格与机房约束；BOM 只输出数量线索，不输出采购总价"
+      },
+      "topology_mermaid": "graph TD\n  LB[Load Balancer + Unified API Gateway]\n  N1[8-GPU inference node 1]\n  LB --> N1\n  N1 --> N1G1[GPU/NPU 1]\n  N1 --> N1G2[GPU/NPU 2]\n  N1 --> N1G3[GPU/NPU 3]\n  N1 --> N1G4[GPU/NPU 4]\n  N1 --> N1G5[GPU/NPU 5]\n  N1 --> N1G6[GPU/NPU 6]\n  N1 --> N1G7[GPU/NPU 7]\n  N1 --> N1G8[GPU/NPU 8]\n  N1 --> FABRIC1[NVLink/HCCS/InfiniBand/RoCE intranode fabric]",
+      "high_availability": [
+        "统一网关鉴权、按校/租户配额、审计与限流",
+        "OpenAI-compatible API + monitoring + logs + tracing",
+        "TTFT/TPOT/P95/P99/KV/Preemption/ErrorRate 监控",
+        "模型版本管理、灰度发布、回滚、故障恢复",
+        "GPU 级 N+1 / 节点级 N+1 取决于可接受故障域"
+      ],
+      "sla_risks": [
+        "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+        "单卡可用 112.8GB 小于总需求，至少需要 3 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+        "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+        "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+        "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+        "显存下界为 3 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+        "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+        "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+      ]
+    },
+    "baseline": {
+      "tier": "baseline",
+      "precision": "BF16",
+      "kv_dtype": "FP8",
+      "safety_fraction": 0.15,
+      "concurrent_requests": 50,
+      "accelerator_count": 2,
+      "node_count": 1,
+      "node_count_gpu_level_nplus1": 1,
+      "node_count_node_level_nplus1": 2,
+      "accelerators_per_node": 8,
+      "single_card": {
+        "memory_capacity_gb": 141,
+        "usable_memory_gb": 119.85,
+        "model_weight_gb": 141.0,
+        "target_concurrent_fit": false,
+        "note": "single_card target_concurrent_fit 已含当前并发 KV/runtime；模型加载-only fit 不等于 SLA"
+      },
+      "single_machine": {
+        "total_memory_gb": 1128.0,
+        "required_accelerators": 2,
+        "can_fit_in_one_8card_node": true
+      },
+      "tensor_parallel": 2,
+      "pipeline_parallel": 1,
+      "data_parallel": 1,
+      "expert_parallel": "not_required",
+      "network": {
+        "intra_node": "NVLink",
+        "multi_node": false,
+        "interconnect_bandwidth_gbps": null,
+        "external": "统一 API 网关；节点间模型并行需要高速互联；外部 Token 流带宽按实测估算"
+      },
+      "storage": {
+        "model_weights_per_replica_gb": 141.0,
+        "model_store_gb": 141.0,
+        "cache_disk_gb": null,
+        "logs_gb": null,
+        "model_versions": "灰度发布需要旧/新版本空间；不能按单版本计算"
+      },
+      "memory": {
+        "runtime_bytes": 14100000000,
+        "total_required_bytes": 197043040000,
+        "total_required_gb": 197.043,
+        "usable_per_accelerator_gb": 119.85,
+        "memory_bound_accelerators": 2
+      },
+      "kv_cache": {
+        "model_id": "llama-3.1-70b",
+        "attention_type": "gqa",
+        "dtype": "FP8",
+        "input_tokens": 4096,
+        "output_tokens": 1024,
+        "concurrent_requests": 50,
+        "prefix_tokens": 0,
+        "effective_tokens_per_request": 5120,
+        "unique_tokens": 256000,
+        "bytes_per_token": 163840,
+        "total_bytes": 41943040000,
+        "total_gb": 41.943,
+        "total_gib": 39.062,
+        "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+        "confidence": "C",
+        "notes": [
+          "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+        ],
+        "warnings": [
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+        ]
+      },
+      "bom": {
+        "accelerators": 2,
+        "servers": 1,
+        "cpu": null,
+        "memory_gb": null,
+        "nvme_gb": 141.0,
+        "network": "10/25GbE + 节点间高速互联；端口与交换机数量待拓扑验证",
+        "rack": null,
+        "power": null,
+        "note": "未提供价格与机房约束；BOM 只输出数量线索，不输出采购总价"
+      },
+      "topology_mermaid": "graph TD\n  LB[Load Balancer + Unified API Gateway]\n  N1[8-GPU inference node 1]\n  LB --> N1\n  N1 --> N1G1[GPU/NPU 1]\n  N1 --> N1G2[GPU/NPU 2]\n  N1 --> N1G3[GPU/NPU 3]\n  N1 --> N1G4[GPU/NPU 4]\n  N1 --> N1G5[GPU/NPU 5]\n  N1 --> N1G6[GPU/NPU 6]\n  N1 --> N1G7[GPU/NPU 7]\n  N1 --> N1G8[GPU/NPU 8]\n  N1 --> FABRIC1[NVLink/HCCS/InfiniBand/RoCE intranode fabric]",
+      "high_availability": [
+        "统一网关鉴权、按校/租户配额、审计与限流",
+        "OpenAI-compatible API + monitoring + logs + tracing",
+        "TTFT/TPOT/P95/P99/KV/Preemption/ErrorRate 监控",
+        "模型版本管理、灰度发布、回滚、故障恢复",
+        "GPU 级 N+1 / 节点级 N+1 取决于可接受故障域"
+      ],
+      "sla_risks": [
+        "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+        "单卡可用 119.8GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+        "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+        "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+        "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+        "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+        "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+        "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+      ]
+    },
+    "aggressive": {
+      "tier": "aggressive",
+      "precision": "BF16",
+      "kv_dtype": "FP8",
+      "safety_fraction": 0.1,
+      "concurrent_requests": 50,
+      "accelerator_count": 2,
+      "node_count": 1,
+      "node_count_gpu_level_nplus1": 1,
+      "node_count_node_level_nplus1": 2,
+      "accelerators_per_node": 8,
+      "single_card": {
+        "memory_capacity_gb": 141,
+        "usable_memory_gb": 126.9,
+        "model_weight_gb": 141.0,
+        "target_concurrent_fit": false,
+        "note": "single_card target_concurrent_fit 已含当前并发 KV/runtime；模型加载-only fit 不等于 SLA"
+      },
+      "single_machine": {
+        "total_memory_gb": 1128.0,
+        "required_accelerators": 2,
+        "can_fit_in_one_8card_node": true
+      },
+      "tensor_parallel": 2,
+      "pipeline_parallel": 1,
+      "data_parallel": 1,
+      "expert_parallel": "not_required",
+      "network": {
+        "intra_node": "NVLink",
+        "multi_node": false,
+        "interconnect_bandwidth_gbps": null,
+        "external": "统一 API 网关；节点间模型并行需要高速互联；外部 Token 流带宽按实测估算"
+      },
+      "storage": {
+        "model_weights_per_replica_gb": 141.0,
+        "model_store_gb": 141.0,
+        "cache_disk_gb": null,
+        "logs_gb": null,
+        "model_versions": "灰度发布需要旧/新版本空间；不能按单版本计算"
+      },
+      "memory": {
+        "runtime_bytes": 14100000000,
+        "total_required_bytes": 197043040000,
+        "total_required_gb": 197.043,
+        "usable_per_accelerator_gb": 126.9,
+        "memory_bound_accelerators": 2
+      },
+      "kv_cache": {
+        "model_id": "llama-3.1-70b",
+        "attention_type": "gqa",
+        "dtype": "FP8",
+        "input_tokens": 4096,
+        "output_tokens": 1024,
+        "concurrent_requests": 50,
+        "prefix_tokens": 0,
+        "effective_tokens_per_request": 5120,
+        "unique_tokens": 256000,
+        "bytes_per_token": 163840,
+        "total_bytes": 41943040000,
+        "total_gb": 41.943,
+        "total_gib": 39.062,
+        "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+        "confidence": "C",
+        "notes": [
+          "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+        ],
+        "warnings": [
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+        ]
+      },
+      "bom": {
+        "accelerators": 2,
+        "servers": 1,
+        "cpu": null,
+        "memory_gb": null,
+        "nvme_gb": 141.0,
+        "network": "10/25GbE + 节点间高速互联；端口与交换机数量待拓扑验证",
+        "rack": null,
+        "power": null,
+        "note": "未提供价格与机房约束；BOM 只输出数量线索，不输出采购总价"
+      },
+      "topology_mermaid": "graph TD\n  LB[Load Balancer + Unified API Gateway]\n  N1[8-GPU inference node 1]\n  LB --> N1\n  N1 --> N1G1[GPU/NPU 1]\n  N1 --> N1G2[GPU/NPU 2]\n  N1 --> N1G3[GPU/NPU 3]\n  N1 --> N1G4[GPU/NPU 4]\n  N1 --> N1G5[GPU/NPU 5]\n  N1 --> N1G6[GPU/NPU 6]\n  N1 --> N1G7[GPU/NPU 7]\n  N1 --> N1G8[GPU/NPU 8]\n  N1 --> FABRIC1[NVLink/HCCS/InfiniBand/RoCE intranode fabric]",
+      "high_availability": [
+        "统一网关鉴权、按校/租户配额、审计与限流",
+        "OpenAI-compatible API + monitoring + logs + tracing",
+        "TTFT/TPOT/P95/P99/KV/Preemption/ErrorRate 监控",
+        "模型版本管理、灰度发布、回滚、故障恢复",
+        "GPU 级 N+1 / 节点级 N+1 取决于可接受故障域"
+      ],
+      "sla_risks": [
+        "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+        "单卡可用 126.9GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+        "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+        "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+        "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+        "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+        "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+        "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+      ]
+    }
+  },
+  "fp8_or_int8_alternative": {
+    "tier": "fp8_int8_alternative",
+    "precision": "BF16",
+    "kv_dtype": "FP8",
+    "safety_fraction": 0.15,
+    "concurrent_requests": 50,
+    "accelerator_count": 2,
+    "node_count": 1,
+    "node_count_gpu_level_nplus1": 1,
+    "node_count_node_level_nplus1": 2,
+    "accelerators_per_node": 8,
+    "single_card": {
+      "memory_capacity_gb": 141,
+      "usable_memory_gb": 119.85,
+      "model_weight_gb": 141.0,
+      "target_concurrent_fit": false,
+      "note": "single_card target_concurrent_fit 已含当前并发 KV/runtime；模型加载-only fit 不等于 SLA"
+    },
+    "single_machine": {
+      "total_memory_gb": 1128.0,
+      "required_accelerators": 2,
+      "can_fit_in_one_8card_node": true
+    },
+    "tensor_parallel": 2,
+    "pipeline_parallel": 1,
+    "data_parallel": 1,
+    "expert_parallel": "not_required",
+    "network": {
+      "intra_node": "NVLink",
+      "multi_node": false,
+      "interconnect_bandwidth_gbps": null,
+      "external": "统一 API 网关；节点间模型并行需要高速互联；外部 Token 流带宽按实测估算"
+    },
+    "storage": {
+      "model_weights_per_replica_gb": 141.0,
+      "model_store_gb": 141.0,
+      "cache_disk_gb": null,
+      "logs_gb": null,
+      "model_versions": "灰度发布需要旧/新版本空间；不能按单版本计算"
+    },
+    "memory": {
+      "runtime_bytes": 14100000000,
+      "total_required_bytes": 197043040000,
+      "total_required_gb": 197.043,
+      "usable_per_accelerator_gb": 119.85,
+      "memory_bound_accelerators": 2
+    },
+    "kv_cache": {
+      "model_id": "llama-3.1-70b",
+      "attention_type": "gqa",
+      "dtype": "FP8",
+      "input_tokens": 4096,
+      "output_tokens": 1024,
+      "concurrent_requests": 50,
+      "prefix_tokens": 0,
+      "effective_tokens_per_request": 5120,
+      "unique_tokens": 256000,
+      "bytes_per_token": 163840,
+      "total_bytes": 41943040000,
+      "total_gb": 41.943,
+      "total_gib": 39.062,
+      "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+      "confidence": "C",
+      "notes": [
+        "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+      ],
+      "warnings": [
+        "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+      ]
+    },
+    "bom": {
+      "accelerators": 2,
+      "servers": 1,
+      "cpu": null,
+      "memory_gb": null,
+      "nvme_gb": 141.0,
+      "network": "10/25GbE + 节点间高速互联；端口与交换机数量待拓扑验证",
+      "rack": null,
+      "power": null,
+      "note": "未提供价格与机房约束；BOM 只输出数量线索，不输出采购总价"
+    },
+    "topology_mermaid": "graph TD\n  LB[Load Balancer + Unified API Gateway]\n  N1[8-GPU inference node 1]\n  LB --> N1\n  N1 --> N1G1[GPU/NPU 1]\n  N1 --> N1G2[GPU/NPU 2]\n  N1 --> N1G3[GPU/NPU 3]\n  N1 --> N1G4[GPU/NPU 4]\n  N1 --> N1G5[GPU/NPU 5]\n  N1 --> N1G6[GPU/NPU 6]\n  N1 --> N1G7[GPU/NPU 7]\n  N1 --> N1G8[GPU/NPU 8]\n  N1 --> FABRIC1[NVLink/HCCS/InfiniBand/RoCE intranode fabric]",
+    "high_availability": [
+      "统一网关鉴权、按校/租户配额、审计与限流",
+      "OpenAI-compatible API + monitoring + logs + tracing",
+      "TTFT/TPOT/P95/P99/KV/Preemption/ErrorRate 监控",
+      "模型版本管理、灰度发布、回滚、故障恢复",
+      "GPU 级 N+1 / 节点级 N+1 取决于可接受故障域"
+    ],
+    "sla_risks": [
+      "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+      "单卡可用 119.8GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+      "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+      "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+      "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+      "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+      "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+      "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+# 加速器数据库：进口算力 / 国产算力 / 本地实测基线
+# 理论峰值、官方标称、实测性能必须分字段；本文件只放规格，不放 Token/s。
+records:
+  - accelerator_id: h200-sxm
+    vendor: NVIDIA
+    product_name: H200 SXM
+    product_form: accelerator
+    memory_capacity_gb: 141
+    memory_type: HBM3e
+    memory_bandwidth_tbps: 4.8
+    interconnect: NVLink
+    pcie_version: "5.0"
+    accelerators_per_node: 8
+    source_url: "https://www.nvidia.com/en-us/data-center/h200/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "官方页面：141GB HBM3e / 4.8TB/s。"
+
+  - accelerator_id: h100-sxm
+    vendor: NVIDIA
+    product_name: H100 SXM
+    product_form: accelerator
+    memory_capacity_gb: 80
+    memory_type: HBM3
+    memory_bandwidth_tbps: 3.35
+    interconnect: NVLink
+    pcie_version: "5.0"
+    accelerators_per_node: 8
+    source_url: "https://www.nvidia.com/en-us/data-center/h100/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "官方规格表：80GB HBM3 / 3.35TB/s；正文 prose 的 3TB/s 以表格为准。"
+
+  - accelerator_id: b200-hgx
+    vendor: NVIDIA
+    product_name: B200 (HGX)
+    product_form: accelerator
+    memory_capacity_gb: 180
+    memory_type: HBM3e
+    memory_bandwidth_tbps: 7.7
+    interconnect: NVLink
+    pcie_version: "5.0"
+    accelerators_per_node: 8
+    source_url: "https://www.nvidia.com/en-us/data-center/dgx-b200/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: B
+    status: partially_verified
+    notes: "DGX B200 官方 8×1440GB 总容量 -> 180GB/卡；64TB/s aggregate -> 8TB/s/卡为营销取整，HGX B200 datasheet 精确值 7.7TB/s。"
+
+  - accelerator_id: ascend-950pr
+    vendor: Huawei
+    product_name: Ascend 950PR
+    product_form: accelerator
+    memory_capacity_gb: 128
+    memory_type: "高速片上内存（官方口径）"
+    memory_bandwidth_tbps: 1.6
+    interconnect: "待核实"
+    accelerators_per_node: null
+    source_url: "https://www.hiascend.com/hardware/processor"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "官方：950PR 聚焦 Prefill 与高性能推荐，最大 128GB / 1.6TB/s 高速片上内存。"
+
+  - accelerator_id: ascend-950dt
+    vendor: Huawei
+    product_name: Ascend 950DT
+    product_form: accelerator
+    memory_capacity_gb: 144
+    memory_type: "HiZQ 2.0（第三方口径）"
+    memory_bandwidth_tbps: 4.0
+    interconnect: "待核实"
+    accelerators_per_node: null
+    source_url: "https://www.hiascend.com/hardware/processor"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: D
+    status: unverified_official
+    notes: "官方处理器页列出 950DT 但未公布 144GB/4TB/s；该规格仅第三方一致口径，Decode & Training 定位也待官方确认。不得当作官方事实。"
+
+  - accelerator_id: rtx4090-local
+    vendor: NVIDIA
+    product_name: RTX 4090 (local baseline)
+    product_form: accelerator
+    memory_capacity_gb: 48
+    memory_type: GDDR6X
+    memory_bandwidth_tbps: null
+    interconnect: PCIe
+    accelerators_per_node: 8
+    source_url: "audit/resource-baseline.md"
+    source_date: "2026-11-24"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "项目实测基线每卡 49140 MiB；2026-12-10 未重新采集，不得视为当前状态。"

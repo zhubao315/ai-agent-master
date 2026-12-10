@@ -1,5 +1,41 @@
 # Changelog
 
+## 2.1.0 (2026-12-10)
+
+### Added
+
+- 正式集成 `LLM Capacity Planner`：本地大模型容量评估、权重与 KV Cache、并发换算、Dense/MoE、长上下文、量化、TP/PP/DP/EP、BOM/拓扑、测试生产、成本/TCO、Benchmark 与数据治理。
+- `scripts/llm_capacity/` + `scripts/llm_capacity_planner.py`：确定性 CLI；缺失/冲突输入不伪装确定性；无实测不输出 SLA/价格/兼容性。
+- `references/llm-capacity/`：模型、硬件、加速器、引擎、兼容性、来源、公式、场景、Benchmark、设计与数据状态。
+- 国产异构算力数据库：57 accelerator records；单芯片/板卡/服务器/超节点/CPU 底座；华为昇腾、寒武纪、昆仑芯、平头哥、海光、沐曦、摩尔线程、壁仞、燧原、天数智芯、算能、景嘉微等候选。
+- 推理引擎数据库：vLLM、SGLang、TensorRT-LLM、LMDeploy、MindIE、vLLM-Ascend、SGLang Ascend、MagicMind、llama.cpp、Ollama、MLX-LM、MLC-LLM、Triton 等；TGI 记录归档不推荐。
+- `EngineSelector` / `AcceleratorSelector`：硬门槛优先 + 加权评分；official / vendor / community / experimental / planned / unsupported / unknown；`real_machine_verified` 与 `production_ready_candidate` 分离。
+- 企业级场景：50 并发 / 70B BF16；多模型；国产替代；测试生产；成本；Benchmark；三轮 + Red Team + regression 测试证据。
+- Runbooks：`llm-capacity-assessment`、`llm-engine-selection`、`llm-production-acceptance`、`llm-benchmark-testing`。
+- SKILL / CAPABILITY_MATRIX 路由更新；CI 增加容量三轮、回归与数据治理门禁。
+
+### Improved
+
+- 保留 remote v2.0.0 的 Infrastructure Discovery、GPU Capacity、ModelOps、AgentOps、Observability、SRE、Evaluation、21-check validation、schema、installer 与 release governance。
+- 不破坏既有 `scripts/capacity/estimate.py`；新 `scripts/llm_capacity_planner.py` 作为更深入的本地大模型容量评估入口。
+- 版本号、manifest、package、dist、checksums、docs 对齐 2.1.0。
+
+### Fixed
+
+- 不把理论显存下界写成 SLA。
+- 不把 MoE active_parameters 误当 total_parameters。
+- GQA/MQA/MLA/hybrid/CED 分流；未知结构拒绝精确 KV。
+- 量化权重 vs KV 量化区分；量化元数据显式标 estimated。
+- 未知硬件、版本、量化、性能、价格、兼容性保持 PENDING/UNKNOWN。
+
+### Known Limitations
+
+- `agent_invocation` BLOCKED。
+- Benchmark catalog 无真实数据；真实 H200/B200/Ascend/国产 NPU Benchmark NOT_TESTED。
+- 国产硬件多数规格 confidence=D；不宣称实机或 production_ready。
+- 自动数据更新只有 governance/diff 基础，未接定时抓取 + 自动 PR。
+- BOM 费用参数化；无真实询价不输出报价。
+
 ## 2.0.0 (2026-12-07)
 
 - MAJOR：SKILL.md 收敛为路由入口（57 行），新增 `skills/` 七张模块卡；技术知识按需加载。

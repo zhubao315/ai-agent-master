@@ -1,0 +1,38 @@
+# 标准压测模板（仅定义方案，不在生产环境执行；R7）
+concurrency_ladder: [10, 20, 50, 100, 200, 500, 1000]
+workload:
+  input_tokens: 4096
+  output_tokens: 1024
+  request_distribution: "固定并发 / 固定速率 / 突发 / 长稳 / 混合长度"
+  duration_minutes: 30
+tools:
+  - id: vllm-bench-cli
+    source: "https://docs.vllm.ai/en/latest/benchmarking/cli/"
+    status: official
+  - id: guidellm
+    source: "https://github.com/vllm-project/guidellm"
+    status: official_recommended
+  - id: aiperf
+    source: "https://github.com/ai-dynamo/aiperf"
+    status: official
+  - id: genai-perf
+    source: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html"
+    status: deprecated
+metrics:
+  request_throughput: "req/s"
+  output_token_throughput: "tok/s"
+  input_token_throughput: "tok/s"
+  ttft: "请求发出 -> 首个流式输出"
+  tpot: "(E2E - TTFT) / (output_tokens - 1)，vLLM CLI 口径"
+  itl: "连续流式输出间隔；AIPerf 无原生 TPOT，用 ITL 或 1/ITL"
+  e2e_latency: "请求开始到结束"
+  percentiles: [50, 95, 99]
+  kv_cache_usage: "KV Cache 使用率"
+  preemption_count: "preemption 次数"
+  accelerator_utilization: "GPU/NPU 利用率"
+  power_watts: "功耗"
+  error_rate: "错误率"
+reporting_rules:
+  - "不同工具的指标名不统一，比较时写测量点与公式，不只看名字"
+  - "同硬件/同模型/同精度/同框架/同输入输出的基准才可横向比较"
+  - "未实机测试的平台一律标注理论估算，不得写 Token/s 实测值"

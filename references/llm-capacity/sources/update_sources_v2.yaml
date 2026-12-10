@@ -1,0 +1,61 @@
+# V1.2 生态数据来源（last_verified=2026-12-10）
+records:
+  - id: tgi_archived
+    source_url: "https://github.com/huggingface/text-generation-inference"
+    source_date: "2026-03-21"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: deprecated
+    claims:
+      - "TGI 于 2025-12-11 进入维护模式，2026-03-21 仓库归档只读"
+      - "官方推荐迁移到 vLLM、SGLang、llama.cpp 或 MLX"
+
+  - id: vllm_installation
+    source_url: "https://docs.vllm.ai/en/stable/getting_started/installation/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "vLLM 主项目支持 CUDA、AMD ROCm、Intel XPU、CPU；Apple Silicon 通过 vLLM-Metal 插件"
+      - "第三方硬件通过 Hardware Plugins 扩展，不等同主项目原生支持"
+
+  - id: sglang_hardware
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/overview"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "SGLang 平台页覆盖 NVIDIA、AMD、Ascend、CPU、TPU、XPU、Moore Threads、Cambricon MLU"
+
+  - id: sglang_ascend_install
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified_version_sensitive
+    claims:
+      - "CANN 9.2.0 / HDK 26.2.0 / TorchNPU 2.13.0 / Triton 3.6.0 / sgl-kernel-npu 2026.11.0.post17 必须按版本表组合"
+      - "950PR/DT 必须安装带 950 标识的 kernel 包"
+      - "DeepSeek-V4.1 on Ascend910 需要 5 个特定 sgl-kernel-npu 算子"
+
+  - id: mindie_motor_release
+    source_url: "https://mindie-motor.readthedocs.io/zh-cn/latest/release_note_motor/"
+    source_date: "2026-10-15"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "MindIE Motor 3.2.0 配套 MindCluster 26.2.0、vLLM v0.30.0、vLLM-Ascend releases/v0.30.0"
+      - "3.2.0 新增 SGLang 推理引擎后端适配与 PD 分离部署"
+
+  - id: huawei_ascend_processor
+    source_url: "https://www.hiascend.com/hardware/processor"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "官方页列出 950PR 与 950DT；950PR 明确 128GB / 1.6TB/s 与 Prefill 定位"
+      - "950DT 未在该页公布 144GB / 4TB/s 规格"

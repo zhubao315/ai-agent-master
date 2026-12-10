@@ -1,0 +1,984 @@
+# 国产异构算力全景数据库（V1.2）
+# 纪律：未核实规格一律留空/null 并标 confidence=D、status=unknown 或 needs_verification；不得编造。
+# device_type: accelerator | board | server | supernode | cpu_host | edge_npu | system
+# primary_workload: training | inference | training_inference | general_gpu | graphics | edge_ai | video_analytics | scientific_compute | cpu_host | supernode
+records:
+  # ---------------- NVIDIA / AMD（基线对照） ----------------
+  - id: h200-sxm
+    vendor: NVIDIA
+    product_name: H200 SXM
+    series: Hopper
+    architecture: Hopper
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference, scientific_compute]
+    memory_capacity_gb: 141
+    memory_type: HBM3e
+    memory_bandwidth_gbps: 4800
+    interconnect_type: NVLink
+    pcie_version: "5.0"
+    runtime: CUDA
+    framework_support: [vLLM, SGLang, TensorRT-LLM]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.nvidia.com/en-us/data-center/h200/"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+
+  - id: h100-sxm
+    vendor: NVIDIA
+    product_name: H100 SXM
+    series: Hopper
+    architecture: Hopper
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    memory_capacity_gb: 80
+    memory_type: HBM3
+    memory_bandwidth_gbps: 3350
+    interconnect_type: NVLink
+    pcie_version: "5.0"
+    runtime: CUDA
+    framework_support: [vLLM, SGLang, TensorRT-LLM]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.nvidia.com/en-us/data-center/h100/"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+
+  - id: b200-hgx
+    vendor: NVIDIA
+    product_name: B200 (HGX)
+    series: Blackwell
+    architecture: Blackwell
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    memory_capacity_gb: 180
+    memory_type: HBM3e
+    memory_bandwidth_gbps: 7700
+    interconnect_type: NVLink
+    pcie_version: "5.0"
+    runtime: CUDA
+    framework_support: [vLLM, TensorRT-LLM, SGLang]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.nvidia.com/en-us/data-center/dgx-b200/"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: partially_verified
+    notes: "容量官方；7.7TB/s 来自 HGX B200 datasheet，8TB/s 为营销取整。"
+
+  - id: mi300x
+    vendor: AMD
+    product_name: Instinct MI300X
+    series: Instinct
+    architecture: CDNA3
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    runtime: ROCm
+    framework_support: [vLLM, SGLang]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.amd.com/en/products/accelerators/instinct.html"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "SGLang 有 AMD ROCm 官方页；具体版本矩阵见引擎文档。"
+
+  # ---------------- 华为昇腾 ----------------
+  - id: ascend-310
+    vendor: Huawei
+    product_name: Ascend 310
+    series: Ascend 300
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [edge_ai, video_analytics, inference]
+    runtime: CANN
+    framework_support: [MindIE, MindSpore]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: ascend-310p
+    vendor: Huawei
+    product_name: Ascend 310P
+    series: Ascend 300
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, video_analytics]
+    runtime: CANN
+    framework_support: [MindIE]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: ascend-910
+    vendor: Huawei
+    product_name: Ascend 910
+    series: Ascend 900
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: training
+    supported_workloads: [training, training_inference]
+    runtime: CANN
+    framework_support: [MindSpore, MindIE]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: ascend-910b
+    vendor: Huawei
+    product_name: Ascend 910B
+    series: Ascend 900
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: CANN
+    framework_support: [MindIE, vLLM-Ascend, SGLang]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://docs.vllm.ai/projects/ascend/en/main/user_guide/"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - id: ascend-910c
+    vendor: Huawei
+    product_name: Ascend 910C
+    series: Ascend 900
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: CANN
+    framework_support: [MindIE, vLLM-Ascend, SGLang]
+    production_status: shipping
+    availability_status: available
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/quick_start"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "SGLang 文档明确 Ascend910 (ascend910_93, 架构 2201)，DeepSeek-V4.1 需特定 sgl-kernel-npu 算子。"
+
+  - id: ascend-950pr
+    vendor: Huawei
+    product_name: Ascend 950PR
+    series: Ascend 950
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    memory_capacity_gb: 128
+    memory_type: "高速片上内存（官方口径）"
+    memory_bandwidth_gbps: 1600
+    runtime: CANN
+    framework_support: [MindIE, vLLM-Ascend, SGLang]
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "官方口径：聚焦 Prefill 与高性能推荐；量产/交付状态需单独核实。"
+
+  - id: ascend-950dt
+    vendor: Huawei
+    product_name: Ascend 950DT
+    series: Ascend 950
+    architecture: Ascend
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    memory_capacity_gb: 144
+    memory_type: "HiZQ 2.0（第三方口径）"
+    memory_bandwidth_gbps: 4000
+    runtime: CANN
+    framework_support: [MindIE, vLLM-Ascend, SGLang]
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: unverified_official
+    notes: "官方页面列出型号但未公布 144GB/4TB/s；第三方一致口径，Decode 定位待官方确认。"
+
+  - id: atlas-300i
+    vendor: Huawei
+    product_name: Atlas 300I
+    series: Atlas 300
+    architecture: Ascend
+    device_type: board
+    product_form: board
+    primary_workload: inference
+    supported_workloads: [inference, video_analytics]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-300i-pro
+    vendor: Huawei
+    product_name: Atlas 300I Pro
+    series: Atlas 300
+    architecture: Ascend
+    device_type: board
+    product_form: board
+    primary_workload: inference
+    supported_workloads: [inference, video_analytics]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-300i-duo
+    vendor: Huawei
+    product_name: Atlas 300I Duo
+    series: Atlas 300
+    architecture: Ascend
+    device_type: board
+    product_form: board
+    primary_workload: inference
+    supported_workloads: [inference, video_analytics]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-300v
+    vendor: Huawei
+    product_name: Atlas 300V
+    series: Atlas 300
+    architecture: Ascend
+    device_type: board
+    product_form: board
+    primary_workload: video_analytics
+    supported_workloads: [video_analytics, inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-300t
+    vendor: Huawei
+    product_name: Atlas 300T
+    series: Atlas 300
+    architecture: Ascend
+    device_type: board
+    product_form: board
+    primary_workload: training
+    supported_workloads: [training]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-350
+    vendor: Huawei
+    product_name: Atlas 350
+    series: Atlas 300
+    architecture: Ascend
+    device_type: board
+    product_form: board
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-200i-a2
+    vendor: Huawei
+    product_name: Atlas 200I A2
+    series: Atlas 200
+    architecture: Ascend
+    device_type: edge_npu
+    product_form: module
+    primary_workload: edge_ai
+    supported_workloads: [edge_ai, video_analytics]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-500-a2
+    vendor: Huawei
+    product_name: Atlas 500 A2
+    series: Atlas 500
+    architecture: Ascend
+    device_type: system
+    product_form: edge_server
+    primary_workload: edge_ai
+    supported_workloads: [edge_ai, video_analytics]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-800t
+    vendor: Huawei
+    product_name: Atlas 800T
+    series: Atlas 800
+    architecture: Ascend
+    device_type: server
+    product_form: server
+    primary_workload: training
+    supported_workloads: [training, training_inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-800i
+    vendor: Huawei
+    product_name: Atlas 800I
+    series: Atlas 800
+    architecture: Ascend
+    device_type: server
+    product_form: server
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-850
+    vendor: Huawei
+    product_name: Atlas 850
+    series: Atlas 850
+    architecture: Ascend
+    device_type: server
+    product_form: server
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-850e
+    vendor: Huawei
+    product_name: Atlas 850E
+    series: Atlas 850
+    architecture: Ascend
+    device_type: server
+    product_form: server
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-900-a3-superpod
+    vendor: Huawei
+    product_name: Atlas 900 A3 SuperPoD
+    series: Atlas 900
+    architecture: Ascend
+    device_type: supernode
+    product_form: supernode
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: CANN
+    production_status: shipping
+    source_url: "https://www.hiascend.com/hardware/processor"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: atlas-950-superpod
+    vendor: Huawei
+    product_name: Atlas 950 SuperPoD
+    series: Atlas 950
+    architecture: Ascend
+    device_type: supernode
+    product_form: supernode
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: CANN
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.huawei.com/cn/news/2026/7/atlas-950-superpod"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "官方新闻确认 1024 卡、1 EFLOPS FP8、256TB 统一编址；不等于单卡 950DT 规格。"
+
+  # ---------------- 寒武纪 ----------------
+  - id: cambricon-mlu220
+    vendor: Cambricon
+    product_name: 思元 220 / MLU220-M.2
+    series: MLU220
+    architecture: MLU
+    device_type: edge_npu
+    product_form: module
+    primary_workload: edge_ai
+    supported_workloads: [edge_ai, inference]
+    runtime: MLU SDK
+    framework_support: [MagicMind]
+    production_status: shipping
+    source_url: "https://www.cambricon.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: cambricon-mlu370
+    vendor: Cambricon
+    product_name: 思元 370 系列
+    series: MLU370
+    architecture: MLU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    runtime: CNToolkit
+    framework_support: [MagicMind]
+    production_status: shipping
+    source_url: "https://www.cambricon.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: cambricon-mlu690
+    vendor: Cambricon
+    product_name: 思元 690
+    series: MLU690
+    architecture: MLU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: CNToolkit
+    framework_support: [MagicMind]
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.cambricon.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+
+  # ---------------- 昆仑芯 / 平头哥 / 海光 ----------------
+  - id: kunlunxin-r100
+    vendor: Kunlunxin
+    product_name: R100
+    series: R
+    architecture: XPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: XPU 原生软件栈
+    production_status: shipping
+    source_url: "https://www.kunlunxin.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: kunlunxin-p800
+    vendor: Kunlunxin
+    product_name: P800
+    series: P
+    architecture: XPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: XPU 原生软件栈
+    production_status: shipping
+    source_url: "https://www.kunlunxin.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: kunlunxin-m100
+    vendor: Kunlunxin
+    product_name: M100
+    series: M
+    architecture: XPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: XPU 原生软件栈
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.kunlunxin.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+
+  - id: t-head-810e
+    vendor: T-Head
+    product_name: 真武 810E
+    series: 真武
+    architecture: PPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    runtime: PPU 原生软件栈
+    production_status: shipping
+    source_url: "https://www.t-head.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: t-head-m890
+    vendor: T-Head
+    product_name: 真武 M890
+    series: 真武
+    architecture: PPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: PPU 原生软件栈
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.t-head.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+
+  - id: t-head-al128
+    vendor: T-Head
+    product_name: 磐久 AL128 超节点
+    series: 磐久
+    architecture: PPU
+    device_type: supernode
+    product_form: supernode
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: PPU 原生软件栈
+    production_status: planned
+    availability_status: needs_verification
+    source_url: "https://www.t-head.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+
+  - id: hygon-z100
+    vendor: Hygon
+    product_name: 深算一号 Z100/K100
+    series: 深算
+    architecture: DCU
+    device_type: accelerator
+    product_form: card
+    primary_workload: general_gpu
+    supported_workloads: [general_gpu, training_inference, scientific_compute]
+    runtime: Hygon Runtime
+    production_status: shipping
+    source_url: "https://www.hygon.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "不得因 CUDA 迁移接口相似就认定完整 CUDA 兼容。"
+
+  - id: hygon-k200
+    vendor: Hygon
+    product_name: 深算二号 K200
+    series: 深算
+    architecture: DCU
+    device_type: accelerator
+    product_form: card
+    primary_workload: general_gpu
+    supported_workloads: [general_gpu, training_inference]
+    runtime: Hygon Runtime
+    production_status: shipping
+    source_url: "https://www.hygon.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: hygon-bw1100
+    vendor: Hygon
+    product_name: 深算三号 BW1100
+    series: 深算
+    architecture: DCU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: Hygon Runtime
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.hygon.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+
+  - id: hygon-cpu-7000
+    vendor: Hygon
+    product_name: 海光 7000 系列 CPU
+    series: 海光 CPU
+    architecture: x86
+    device_type: cpu_host
+    product_form: cpu
+    primary_workload: cpu_host
+    supported_workloads: [cpu_host]
+    production_status: shipping
+    source_url: "https://www.hygon.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "CPU 计算底座，不得计入 GPU/NPU 加速卡数量。"
+
+  # ---------------- 沐曦 / 摩尔线程 / 壁仞 / 燧原 / 天数 ----------------
+  - id: metax-n100
+    vendor: MetaX
+    product_name: 曦思 N100
+    series: 曦思 N
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: MXMACA
+    production_status: shipping
+    source_url: "https://www.metax-tech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: metax-c500
+    vendor: MetaX
+    product_name: 曦云 C500
+    series: 曦云 C
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: MXMACA
+    production_status: shipping
+    source_url: "https://www.metax-tech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: metax-c600
+    vendor: MetaX
+    product_name: 曦云 C600
+    series: 曦云 C
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: MXMACA
+    production_status: announced
+    availability_status: needs_verification
+    source_url: "https://www.metax-tech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+
+  - id: moore-s70
+    vendor: Moore Threads
+    product_name: MTT S70
+    series: S
+    architecture: MUSA
+    device_type: accelerator
+    product_form: card
+    primary_workload: graphics
+    supported_workloads: [graphics, general_gpu, inference]
+    runtime: MUSA
+    framework_support: [SGLang]
+    production_status: shipping
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "SGLang 有 Moore Threads GPUs 平台页；具体型号矩阵需核实。"
+
+  - id: moore-s5000
+    vendor: Moore Threads
+    product_name: MTT S5000
+    series: S
+    architecture: MUSA
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference, graphics]
+    runtime: MUSA
+    framework_support: [SGLang]
+    production_status: shipping
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - id: biren-br166
+    vendor: Biren
+    product_name: 壁砺 166 系列
+    series: 壁砺 166
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference, training_inference]
+    runtime: 原生软件栈
+    production_status: shipping
+    source_url: "https://www.birentech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: enflame-suiyuan-1
+    vendor: Enflame
+    product_name: 邃思 1.0
+    series: 邃思
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training_inference
+    supported_workloads: [training, inference]
+    runtime: 原生软件栈
+    production_status: shipping
+    source_url: "https://www.enflame-tech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: enflame-l600
+    vendor: Enflame
+    product_name: L600
+    series: 云燧
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: 原生软件栈
+    production_status: shipping
+    source_url: "https://www.enflame-tech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: iluvatar-tiangai
+    vendor: Iluvatar CoreX
+    product_name: 天垓系列
+    series: 天垓
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: training
+    supported_workloads: [training, training_inference]
+    runtime: 原生软件栈
+    production_status: shipping
+    source_url: "https://www.iluvatar.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: iluvatar-zhikai100
+    vendor: Iluvatar CoreX
+    product_name: 智铠 100
+    series: 智铠
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    runtime: 原生软件栈
+    production_status: shipping
+    source_url: "https://www.iluvatar.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  # ---------------- 算能 / 景嘉微 / 其他 ----------------
+  - id: sophgo-bm1684
+    vendor: Sophgo
+    product_name: BM1684
+    series: BM
+    architecture: TPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [edge_ai, video_analytics, inference]
+    runtime: Sophon SDK / TPU-MLIR
+    production_status: shipping
+    source_url: "https://www.sophgo.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: sophgo-bm1690
+    vendor: Sophgo
+    product_name: BM1690
+    series: BM
+    architecture: TPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference, training_inference]
+    runtime: Sophon SDK / TPU-MLIR
+    production_status: shipping
+    source_url: "https://www.sophgo.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: jingjiawei-jm
+    vendor: Jingjia Micro
+    product_name: JM 系列
+    series: JM
+    architecture: GPU
+    device_type: accelerator
+    product_form: card
+    primary_workload: graphics
+    supported_workloads: [graphics, general_gpu]
+    runtime: 原生图形及计算软件栈
+    production_status: shipping
+    source_url: "https://www.jjw.com.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "图形 GPU 不得默认归入高性能 LLM 推理设备。"
+
+  - id: dorado-df1000
+    vendor: 东方算芯
+    product_name: 巅峯 DF1000
+    series: 巅峯
+    architecture: unknown
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    production_status: unknown
+    availability_status: needs_verification
+    source_url: ""
+    last_verified: "2026-12-10"
+    confidence: D
+    status: unknown
+
+  - id: rockchip-rk
+    vendor: Rockchip
+    product_name: RK 系列 NPU
+    series: RK
+    architecture: NPU
+    device_type: edge_npu
+    product_form: soc
+    primary_workload: edge_ai
+    supported_workloads: [edge_ai]
+    runtime: RKNN Toolkit
+    production_status: shipping
+    source_url: "https://www.rock-chips.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: loongson-cpu
+    vendor: Loongson
+    product_name: 龙芯 CPU
+    series: 龙芯
+    architecture: LoongArch
+    device_type: cpu_host
+    product_form: cpu
+    primary_workload: cpu_host
+    supported_workloads: [cpu_host]
+    production_status: shipping
+    source_url: "https://www.loongson.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "CPU 计算底座，不计入 GPU/NPU 加速卡。"
+
+  - id: phytium-cpu
+    vendor: Phytium
+    product_name: 飞腾 CPU
+    series: 飞腾
+    architecture: ARM
+    device_type: cpu_host
+    product_form: cpu
+    primary_workload: cpu_host
+    supported_workloads: [cpu_host]
+    production_status: shipping
+    source_url: "https://www.phytium.com.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: kunpeng-cpu
+    vendor: Huawei
+    product_name: 鲲鹏 CPU
+    series: 鲲鹏
+    architecture: ARM
+    device_type: cpu_host
+    product_form: cpu
+    primary_workload: cpu_host
+    supported_workloads: [cpu_host]
+    production_status: shipping
+    source_url: "https://www.huawei.com/cn/servers/kunpeng"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - id: quasar-polaris-h
+    vendor: 曲速科技
+    product_name: Polaris-H / TGU
+    series: Polaris
+    architecture: unknown
+    device_type: accelerator
+    product_form: card
+    primary_workload: inference
+    supported_workloads: [inference]
+    production_status: unknown
+    availability_status: needs_verification
+    source_url: ""
+    last_verified: "2026-12-10"
+    confidence: D
+    status: unknown

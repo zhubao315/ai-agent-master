@@ -1,0 +1,42 @@
+{
+  "INT8": {
+    "model_id": "llama-3.1-70b",
+    "architecture": "dense",
+    "precision": "INT8",
+    "total_parameters": 70500000000,
+    "active_parameters": null,
+    "bits_per_parameter": 8,
+    "weight_bytes": 70500000000,
+    "overhead_bytes": 4406250000,
+    "total_bytes": 74906250000,
+    "total_gb": 74.906,
+    "total_gib": 69.762,
+    "formula": "ceil(total_parameters * 8 / 8) + metadata",
+    "confidence": "B",
+    "notes": [
+      "计入量化元数据估算：550781250 groups × (4+4) bytes + 0 bytes",
+      "量化元数据为 estimated，不是实测值",
+      "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+    ]
+  },
+  "INT4": {
+    "model_id": "llama-3.1-70b",
+    "architecture": "dense",
+    "precision": "INT4",
+    "total_parameters": 70500000000,
+    "active_parameters": null,
+    "bits_per_parameter": 4,
+    "weight_bytes": 35250000000,
+    "overhead_bytes": 4406250000,
+    "total_bytes": 39656250000,
+    "total_gb": 39.656,
+    "total_gib": 36.933,
+    "formula": "ceil(total_parameters * 4 / 8) + metadata",
+    "confidence": "B",
+    "notes": [
+      "计入量化元数据估算：550781250 groups × (4+4) bytes + 0 bytes",
+      "量化元数据为 estimated，不是实测值",
+      "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+    ]
+  }
+}

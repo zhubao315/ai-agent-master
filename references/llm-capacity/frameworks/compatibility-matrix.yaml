@@ -1,0 +1,70 @@
+# 推理框架兼容矩阵（最小可用集）
+# 兼容矩阵只记录“官方/社区支持口径”，不声称某个模型已在本仓库实机验证。
+records:
+  - framework_id: vllm-cuda
+    vendor: vLLM
+    runtime: CUDA / ROCm
+    model_support: "Dense/MoE/GQA/MQA；MLA 需按版本核实"
+    quantization_support: "FP8/INT8/AWQ/GPTQ/GGUF 等按版本与模型核实"
+    multi_card: true
+    multi_node: true
+    prefix_caching: true
+    continuous_batching: true
+    official_support: true
+    source_url: "https://docs.vllm.ai/en/stable/configuration/optimization/"
+    source_date: "2026-11-25"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified_version_sensitive
+    notes: "V1 默认 chunked prefill；gpu_memory_utilization 默认值随平台/版本变化，以启动日志为准。"
+
+  - framework_id: vllm-ascend
+    vendor: vLLM Ascend
+    runtime: CANN
+    model_support: "按 vllm-ascend 发布说明逐模型核实"
+    quantization_support: "按适配版本核实"
+    multi_card: "待核实"
+    multi_node: "待核实"
+    prefix_caching: "待核实"
+    continuous_batching: "待核实"
+    official_support: true
+    source_url: "https://github.com/vllm-project/vllm-ascend"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "vLLM 主项目与 vLLM-Ascend 适配项目不是同一支持范围；不得凭框架名推断模型可用。"
+
+  - framework_id: mindie
+    vendor: Huawei
+    runtime: CANN
+    model_support: "按 Ascend 官方模型清单核实"
+    quantization_support: "按版本核实"
+    multi_card: true
+    multi_node: "待核实"
+    prefix_caching: "待核实"
+    continuous_batching: "待核实"
+    official_support: true
+    source_url: "https://www.hiascend.com/hardware/processor"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "昇腾官方推理栈；具体模型算子覆盖需逐项核验。"
+
+  - framework_id: tensorrt-llm
+    vendor: NVIDIA
+    runtime: CUDA
+    model_support: "按 NVIDIA 官方支持矩阵核实"
+    quantization_support: "FP8/INT8/INT4 按模型核实"
+    multi_card: true
+    multi_node: true
+    prefix_caching: true
+    continuous_batching: true
+    official_support: true
+    source_url: "https://docs.nvidia.com/deeplearning/tensorrt-llm/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "NVIDIA 官方推理栈；性能数据必须来自同版本同模型实测。"

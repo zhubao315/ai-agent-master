@@ -1,0 +1,630 @@
+{
+  "test_environment": {
+    "purposes": [
+      "开发调试",
+      "模型验证",
+      "功能测试",
+      "性能压测",
+      "故障演练"
+    ],
+    "baseline": {
+      "accelerators": 2,
+      "nodes": 1,
+      "memory_gb": 163.489,
+      "result": {
+        "module": "llm-capacity-planner",
+        "version": "2.1.0",
+        "confidence": "C",
+        "confidence_scale": "A=官方/官方实测, B=可复现第三方实测, C=理论估算, D=未验证",
+        "requirements": {
+          "model_id": "llama-3.1-70b",
+          "hardware_id": "h200-sxm",
+          "precision": "BF16",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 10,
+          "prefix_tokens": 0,
+          "runtime_overhead_ratio": 0.1,
+          "safety_fraction": 0.1
+        },
+        "weights": {
+          "model_id": "llama-3.1-70b",
+          "architecture": "dense",
+          "precision": "BF16",
+          "total_parameters": 70500000000,
+          "active_parameters": null,
+          "bits_per_parameter": 16,
+          "weight_bytes": 141000000000,
+          "overhead_bytes": 0,
+          "total_bytes": 141000000000,
+          "total_gb": 141.0,
+          "total_gib": 131.316,
+          "formula": "ceil(total_parameters * 16 / 8) + metadata",
+          "confidence": "B",
+          "notes": [
+            "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+          ]
+        },
+        "kv_cache": {
+          "model_id": "llama-3.1-70b",
+          "attention_type": "gqa",
+          "dtype": "FP8",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 10,
+          "prefix_tokens": 0,
+          "effective_tokens_per_request": 5120,
+          "unique_tokens": 51200,
+          "bytes_per_token": 163840,
+          "total_bytes": 8388608000,
+          "total_gb": 8.389,
+          "total_gib": 7.812,
+          "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+          "confidence": "C",
+          "notes": [
+            "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+          ],
+          "warnings": [
+            "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+          ]
+        },
+        "memory": {
+          "runtime_bytes": 14100000000,
+          "total_required_bytes": 163488608000,
+          "total_required_gb": 163.489,
+          "usable_per_accelerator_gb": 126.9,
+          "memory_bound_accelerators": 2
+        },
+        "concurrency": {
+          "active_requests": 10,
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "request_rate_qps": null,
+          "model_request_rate_qps": null,
+          "input_token_rate": null,
+          "output_token_rate": null,
+          "formula": "调用方直接指定 simultaneous active requests",
+          "warnings": [
+            "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户"
+          ]
+        },
+        "throughput": {
+          "decode_bound_accelerators": null,
+          "prefill_bound_accelerators": null,
+          "combined_lower_bound": 2,
+          "final_accelerators": null
+        },
+        "bom": {
+          "accelerators": {
+            "count_lower_bound": 2,
+            "count_with_throughput_and_sla": null,
+            "model_id": "llama-3.1-70b",
+            "hardware_id": "h200-sxm",
+            "precision": "BF16",
+            "kv_dtype": "FP8",
+            "tensor_parallel": null,
+            "pipeline_parallel": null,
+            "data_parallel": null,
+            "note": "TP/PP/DP 需按推理框架与拓扑约束单独验证，计算器不做拓扑可行性承诺"
+          },
+          "servers": {
+            "count": null,
+            "accelerators_per_node": 8
+          },
+          "cpu": null,
+          "system_memory_gb": null,
+          "local_nvme": null,
+          "network": {
+            "intra_node": "NVLink",
+            "interconnect_bandwidth_gbps": null,
+            "external": "待按拓扑与流量测算，不使用未经核验的带宽数字"
+          },
+          "power": {
+            "accelerator_watts": null,
+            "rack_power": null
+          },
+          "storage": {
+            "model_weights_gb": 141.0,
+            "note": "权重存储不含数据集、日志、备份与多版本副本"
+          },
+          "cost": {
+            "capex": null,
+            "annual_opex": null,
+            "tco_3y": null,
+            "note": "价格必须来自实际询价或用户输入"
+          }
+        },
+        "sources": {
+          "model": "https://huggingface.co/unsloth/Meta-Llama-3.1-70B/blob/main/config.json",
+          "hardware": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        "notes": [],
+        "warnings": [
+          "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+          "单卡可用 126.9GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+          "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+          "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+          "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+          "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+          "缺少 accelerators_per_node，无法计算服务器节点数",
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+          "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+        ]
+      }
+    },
+    "peak": {
+      "accelerators": 2,
+      "nodes": 1,
+      "memory_gb": 197.043,
+      "result": {
+        "module": "llm-capacity-planner",
+        "version": "2.1.0",
+        "confidence": "C",
+        "confidence_scale": "A=官方/官方实测, B=可复现第三方实测, C=理论估算, D=未验证",
+        "requirements": {
+          "model_id": "llama-3.1-70b",
+          "hardware_id": "h200-sxm",
+          "precision": "BF16",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 50,
+          "prefix_tokens": 0,
+          "runtime_overhead_ratio": 0.1,
+          "safety_fraction": 0.1
+        },
+        "weights": {
+          "model_id": "llama-3.1-70b",
+          "architecture": "dense",
+          "precision": "BF16",
+          "total_parameters": 70500000000,
+          "active_parameters": null,
+          "bits_per_parameter": 16,
+          "weight_bytes": 141000000000,
+          "overhead_bytes": 0,
+          "total_bytes": 141000000000,
+          "total_gb": 141.0,
+          "total_gib": 131.316,
+          "formula": "ceil(total_parameters * 16 / 8) + metadata",
+          "confidence": "B",
+          "notes": [
+            "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+          ]
+        },
+        "kv_cache": {
+          "model_id": "llama-3.1-70b",
+          "attention_type": "gqa",
+          "dtype": "FP8",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 50,
+          "prefix_tokens": 0,
+          "effective_tokens_per_request": 5120,
+          "unique_tokens": 256000,
+          "bytes_per_token": 163840,
+          "total_bytes": 41943040000,
+          "total_gb": 41.943,
+          "total_gib": 39.062,
+          "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+          "confidence": "C",
+          "notes": [
+            "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+          ],
+          "warnings": [
+            "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+          ]
+        },
+        "memory": {
+          "runtime_bytes": 14100000000,
+          "total_required_bytes": 197043040000,
+          "total_required_gb": 197.043,
+          "usable_per_accelerator_gb": 126.9,
+          "memory_bound_accelerators": 2
+        },
+        "concurrency": {
+          "active_requests": 50,
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "request_rate_qps": null,
+          "model_request_rate_qps": null,
+          "input_token_rate": null,
+          "output_token_rate": null,
+          "formula": "调用方直接指定 simultaneous active requests",
+          "warnings": [
+            "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户"
+          ]
+        },
+        "throughput": {
+          "decode_bound_accelerators": null,
+          "prefill_bound_accelerators": null,
+          "combined_lower_bound": 2,
+          "final_accelerators": null
+        },
+        "bom": {
+          "accelerators": {
+            "count_lower_bound": 2,
+            "count_with_throughput_and_sla": null,
+            "model_id": "llama-3.1-70b",
+            "hardware_id": "h200-sxm",
+            "precision": "BF16",
+            "kv_dtype": "FP8",
+            "tensor_parallel": null,
+            "pipeline_parallel": null,
+            "data_parallel": null,
+            "note": "TP/PP/DP 需按推理框架与拓扑约束单独验证，计算器不做拓扑可行性承诺"
+          },
+          "servers": {
+            "count": null,
+            "accelerators_per_node": 8
+          },
+          "cpu": null,
+          "system_memory_gb": null,
+          "local_nvme": null,
+          "network": {
+            "intra_node": "NVLink",
+            "interconnect_bandwidth_gbps": null,
+            "external": "待按拓扑与流量测算，不使用未经核验的带宽数字"
+          },
+          "power": {
+            "accelerator_watts": null,
+            "rack_power": null
+          },
+          "storage": {
+            "model_weights_gb": 141.0,
+            "note": "权重存储不含数据集、日志、备份与多版本副本"
+          },
+          "cost": {
+            "capex": null,
+            "annual_opex": null,
+            "tco_3y": null,
+            "note": "价格必须来自实际询价或用户输入"
+          }
+        },
+        "sources": {
+          "model": "https://huggingface.co/unsloth/Meta-Llama-3.1-70B/blob/main/config.json",
+          "hardware": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        "notes": [],
+        "warnings": [
+          "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+          "单卡可用 126.9GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+          "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+          "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+          "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+          "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+          "缺少 accelerators_per_node，无法计算服务器节点数",
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+          "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+        ]
+      }
+    },
+    "cpu": null,
+    "memory_gb": null,
+    "nvme_gb": 141.0,
+    "network": "测试可用 10GbE；压测需验证不影响生产链路",
+    "logs_and_monitoring": "TTFT/TPOT/P95/P99/KV/Preemption/ErrorRate",
+    "isolation": "网络、账号、数据、模型版本与 GPU 与生产分离"
+  },
+  "production": {
+    "purposes": [
+      "正式推理",
+      "高可用",
+      "扩容",
+      "故障恢复",
+      "版本管理",
+      "灰度发布"
+    ],
+    "baseline": {
+      "accelerators": 2,
+      "nodes": 1,
+      "memory_gb": 197.043,
+      "result": {
+        "module": "llm-capacity-planner",
+        "version": "2.1.0",
+        "confidence": "C",
+        "confidence_scale": "A=官方/官方实测, B=可复现第三方实测, C=理论估算, D=未验证",
+        "requirements": {
+          "model_id": "llama-3.1-70b",
+          "hardware_id": "h200-sxm",
+          "precision": "BF16",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 50,
+          "prefix_tokens": 0,
+          "runtime_overhead_ratio": 0.1,
+          "safety_fraction": 0.2
+        },
+        "weights": {
+          "model_id": "llama-3.1-70b",
+          "architecture": "dense",
+          "precision": "BF16",
+          "total_parameters": 70500000000,
+          "active_parameters": null,
+          "bits_per_parameter": 16,
+          "weight_bytes": 141000000000,
+          "overhead_bytes": 0,
+          "total_bytes": 141000000000,
+          "total_gb": 141.0,
+          "total_gib": 131.316,
+          "formula": "ceil(total_parameters * 16 / 8) + metadata",
+          "confidence": "B",
+          "notes": [
+            "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+          ]
+        },
+        "kv_cache": {
+          "model_id": "llama-3.1-70b",
+          "attention_type": "gqa",
+          "dtype": "FP8",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 50,
+          "prefix_tokens": 0,
+          "effective_tokens_per_request": 5120,
+          "unique_tokens": 256000,
+          "bytes_per_token": 163840,
+          "total_bytes": 41943040000,
+          "total_gb": 41.943,
+          "total_gib": 39.062,
+          "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+          "confidence": "C",
+          "notes": [
+            "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+          ],
+          "warnings": [
+            "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+          ]
+        },
+        "memory": {
+          "runtime_bytes": 14100000000,
+          "total_required_bytes": 197043040000,
+          "total_required_gb": 197.043,
+          "usable_per_accelerator_gb": 112.8,
+          "memory_bound_accelerators": 2
+        },
+        "concurrency": {
+          "active_requests": 50,
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "request_rate_qps": null,
+          "model_request_rate_qps": null,
+          "input_token_rate": null,
+          "output_token_rate": null,
+          "formula": "调用方直接指定 simultaneous active requests",
+          "warnings": [
+            "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户"
+          ]
+        },
+        "throughput": {
+          "decode_bound_accelerators": null,
+          "prefill_bound_accelerators": null,
+          "combined_lower_bound": 2,
+          "final_accelerators": null
+        },
+        "bom": {
+          "accelerators": {
+            "count_lower_bound": 2,
+            "count_with_throughput_and_sla": null,
+            "model_id": "llama-3.1-70b",
+            "hardware_id": "h200-sxm",
+            "precision": "BF16",
+            "kv_dtype": "FP8",
+            "tensor_parallel": null,
+            "pipeline_parallel": null,
+            "data_parallel": null,
+            "note": "TP/PP/DP 需按推理框架与拓扑约束单独验证，计算器不做拓扑可行性承诺"
+          },
+          "servers": {
+            "count": null,
+            "accelerators_per_node": 8
+          },
+          "cpu": null,
+          "system_memory_gb": null,
+          "local_nvme": null,
+          "network": {
+            "intra_node": "NVLink",
+            "interconnect_bandwidth_gbps": null,
+            "external": "待按拓扑与流量测算，不使用未经核验的带宽数字"
+          },
+          "power": {
+            "accelerator_watts": null,
+            "rack_power": null
+          },
+          "storage": {
+            "model_weights_gb": 141.0,
+            "note": "权重存储不含数据集、日志、备份与多版本副本"
+          },
+          "cost": {
+            "capex": null,
+            "annual_opex": null,
+            "tco_3y": null,
+            "note": "价格必须来自实际询价或用户输入"
+          }
+        },
+        "sources": {
+          "model": "https://huggingface.co/unsloth/Meta-Llama-3.1-70B/blob/main/config.json",
+          "hardware": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        "notes": [],
+        "warnings": [
+          "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+          "单卡可用 112.8GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+          "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+          "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+          "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+          "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+          "缺少 accelerators_per_node，无法计算服务器节点数",
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+          "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+        ]
+      }
+    },
+    "peak": {
+      "accelerators": 2,
+      "nodes": 1,
+      "memory_gb": 205.432,
+      "result": {
+        "module": "llm-capacity-planner",
+        "version": "2.1.0",
+        "confidence": "C",
+        "confidence_scale": "A=官方/官方实测, B=可复现第三方实测, C=理论估算, D=未验证",
+        "requirements": {
+          "model_id": "llama-3.1-70b",
+          "hardware_id": "h200-sxm",
+          "precision": "BF16",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 60,
+          "prefix_tokens": 0,
+          "runtime_overhead_ratio": 0.1,
+          "safety_fraction": 0.2
+        },
+        "weights": {
+          "model_id": "llama-3.1-70b",
+          "architecture": "dense",
+          "precision": "BF16",
+          "total_parameters": 70500000000,
+          "active_parameters": null,
+          "bits_per_parameter": 16,
+          "weight_bytes": 141000000000,
+          "overhead_bytes": 0,
+          "total_bytes": 141000000000,
+          "total_gb": 141.0,
+          "total_gib": 131.316,
+          "formula": "ceil(total_parameters * 16 / 8) + metadata",
+          "confidence": "B",
+          "notes": [
+            "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+          ]
+        },
+        "kv_cache": {
+          "model_id": "llama-3.1-70b",
+          "attention_type": "gqa",
+          "dtype": "FP8",
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "concurrent_requests": 60,
+          "prefix_tokens": 0,
+          "effective_tokens_per_request": 5120,
+          "unique_tokens": 307200,
+          "bytes_per_token": 163840,
+          "total_bytes": 50331648000,
+          "total_gb": 50.332,
+          "total_gib": 46.875,
+          "formula": "2 * L * H_kv * D_h * dtype_bytes * unique_tokens",
+          "confidence": "C",
+          "notes": [
+            "GQA：按 num_key_value_heads 而非 num_attention_heads 计算"
+          ],
+          "warnings": [
+            "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销"
+          ]
+        },
+        "memory": {
+          "runtime_bytes": 14100000000,
+          "total_required_bytes": 205431648000,
+          "total_required_gb": 205.432,
+          "usable_per_accelerator_gb": 112.8,
+          "memory_bound_accelerators": 2
+        },
+        "concurrency": {
+          "active_requests": 60,
+          "input_tokens": 4096,
+          "output_tokens": 1024,
+          "request_rate_qps": null,
+          "model_request_rate_qps": null,
+          "input_token_rate": null,
+          "output_token_rate": null,
+          "formula": "调用方直接指定 simultaneous active requests",
+          "warnings": [
+            "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户"
+          ]
+        },
+        "throughput": {
+          "decode_bound_accelerators": null,
+          "prefill_bound_accelerators": null,
+          "combined_lower_bound": 2,
+          "final_accelerators": null
+        },
+        "bom": {
+          "accelerators": {
+            "count_lower_bound": 2,
+            "count_with_throughput_and_sla": null,
+            "model_id": "llama-3.1-70b",
+            "hardware_id": "h200-sxm",
+            "precision": "BF16",
+            "kv_dtype": "FP8",
+            "tensor_parallel": null,
+            "pipeline_parallel": null,
+            "data_parallel": null,
+            "note": "TP/PP/DP 需按推理框架与拓扑约束单独验证，计算器不做拓扑可行性承诺"
+          },
+          "servers": {
+            "count": null,
+            "accelerators_per_node": 8
+          },
+          "cpu": null,
+          "system_memory_gb": null,
+          "local_nvme": null,
+          "network": {
+            "intra_node": "NVLink",
+            "interconnect_bandwidth_gbps": null,
+            "external": "待按拓扑与流量测算，不使用未经核验的带宽数字"
+          },
+          "power": {
+            "accelerator_watts": null,
+            "rack_power": null
+          },
+          "storage": {
+            "model_weights_gb": 141.0,
+            "note": "权重存储不含数据集、日志、备份与多版本副本"
+          },
+          "cost": {
+            "capex": null,
+            "annual_opex": null,
+            "tco_3y": null,
+            "note": "价格必须来自实际询价或用户输入"
+          }
+        },
+        "sources": {
+          "model": "https://huggingface.co/unsloth/Meta-Llama-3.1-70B/blob/main/config.json",
+          "hardware": "https://www.nvidia.com/en-us/data-center/h200/"
+        },
+        "notes": [],
+        "warnings": [
+          "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+          "单卡可用 112.8GB 小于总需求，至少需要 2 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+          "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+          "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+          "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+          "显存下界为 2 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+          "缺少 accelerators_per_node，无法计算服务器节点数",
+          "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+          "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+        ]
+      }
+    },
+    "cpu": null,
+    "memory_gb": null,
+    "nvme_gb": 141.0,
+    "network": "10/25GbE + HA load balancer + multi-node interconnect",
+    "redundancy": "GPU 级 N+1 / 节点级 N+1 / 地域容灾取决于 SLA",
+    "storage": [
+      "模型文件",
+      "缓存盘",
+      "日志空间",
+      "备份",
+      "模型多版本"
+    ],
+    "model_versioning": "灰度 + rollback + checksum"
+  },
+  "combined_if_separate": {
+    "accelerators": 4,
+    "nodes": 2,
+    "note": "测试与生产分离时资源不得互算可用容量；若同机复用需单独验证"
+  },
+  "resource_reuse": [
+    "测试空闲资源不能计入生产可用容量",
+    "共享集群需 namespace + quota + priority + isolation"
+  ],
+  "not_double_counted": true
+}

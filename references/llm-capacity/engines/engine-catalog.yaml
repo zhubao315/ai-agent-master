@@ -1,0 +1,408 @@
+# 推理引擎数据库（V1.2）
+# engine_type: serving_runtime | service_platform | model_manager | local_runtime | compiler_runtime | framework | cluster_scheduler
+# status 字段表示维护状态（active/maintenance/archived/unknown），不是兼容性状态。
+records:
+  - engine_id: vllm
+    name: vLLM
+    engine_type: serving_runtime
+    maintainer: vLLM Project
+    lifecycle_status: active
+    project_url: "https://docs.vllm.ai/"
+    core_features: [PagedAttention, Continuous Batching, Chunked Prefill, Prefix Caching, OpenAI API]
+    supported_hardware: [CUDA, ROCm, Intel XPU, CPU, plugins]
+    model_support: "主流 Dense/MoE/多模态；具体模型按版本支持矩阵"
+    quantization_support: [BF16, FP16, FP8, INT8, AWQ, GPTQ, compressed-tensors]
+    parallel_modes: [TP, PP, DP]
+    multi_node: true
+    openai_api: true
+    monitoring: Prometheus
+    recommended_for: [general_api, rag, high_concurrency]
+    source_url: "https://docs.vllm.ai/en/stable/getting_started/installation/"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "主项目明确支持 CUDA/ROCm/Intel XPU/CPU，第三方硬件通过 hardware plugins 扩展，不等于原生支持。"
+
+  - engine_id: sglang
+    name: SGLang
+    engine_type: serving_runtime
+    maintainer: SGLang Team
+    lifecycle_status: active
+    project_url: "https://docs.sglang.io/"
+    core_features: [RadixAttention, Prefix Reuse, Structured Generation, Speculative Decoding]
+    supported_hardware: [NVIDIA, AMD ROCm, Ascend NPU, CPU, TPU, XPU, Moore Threads, Cambricon MLU]
+    model_support: "按官方模型支持矩阵；Agent/多轮共享前缀场景优先实测"
+    quantization_support: [BF16, FP16, FP8, MXFP4, MXFP8, AWQ, GPTQ, INT8, GGUF, modelopt]
+    parallel_modes: [TP, DP, EP]
+    multi_node: true
+    openai_api: true
+    recommended_for: [agent, multi_turn, shared_prefix, complex_rag]
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/overview"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "官方硬件平台页列出 NVIDIA/AMD/Ascend/CPU/TPU/XPU/摩尔线程/寒武纪；集成状态需按平台与版本核实。"
+
+  - engine_id: tensorrt-llm
+    name: TensorRT-LLM
+    engine_type: serving_runtime
+    maintainer: NVIDIA
+    lifecycle_status: active
+    project_url: "https://github.com/NVIDIA/TensorRT-LLM"
+    core_features: [Kernel Fusion, FP8/FP4, CUDA Graph, In-flight Batching]
+    supported_hardware: [CUDA]
+    model_support: "NVIDIA 官方支持矩阵"
+    quantization_support: [FP8, FP4, INT8, INT4]
+    parallel_modes: [TP, PP]
+    multi_node: true
+    openai_api: true
+    recommended_for: [nvidia_high_throughput, low_latency]
+    source_url: "https://github.com/NVIDIA/TensorRT-LLM"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - engine_id: lmdeploy
+    name: LMDeploy / TurboMind
+    engine_type: serving_runtime
+    maintainer: InternLM / OpenMMLab
+    lifecycle_status: active
+    project_url: "https://github.com/InternLM/lmdeploy"
+    core_features: [TurboMind, PyTorch backend, Model Compression]
+    supported_hardware: [CUDA]
+    model_support: "Qwen、InternLM 等国产模型重点支持"
+    quantization_support: [AWQ, INT4, INT8]
+    parallel_modes: [TP]
+    multi_node: "待核实"
+    openai_api: true
+    recommended_for: [domestic_models, quantized_deployment]
+    source_url: "https://github.com/InternLM/lmdeploy"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - engine_id: llama-cpp
+    name: llama.cpp
+    engine_type: local_runtime
+    maintainer: ggml community
+    lifecycle_status: active
+    project_url: "https://github.com/ggml-org/llama.cpp"
+    core_features: [GGUF, CPU/GPU hybrid, Low-bit quantization]
+    supported_hardware: [CPU, CUDA, ROCm, Metal, Vulkan, SYCL]
+    model_support: "GGUF 生态广泛"
+    quantization_support: [Q4, Q5, Q8, GGUF]
+    parallel_modes: []
+    multi_node: false
+    openai_api: "via server"
+    recommended_for: [offline, edge, workstation, cpu]
+    source_url: "https://github.com/ggml-org/llama.cpp"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - engine_id: ollama
+    name: Ollama
+    engine_type: model_manager
+    maintainer: Ollama
+    lifecycle_status: active
+    project_url: "https://github.com/ollama/ollama"
+    core_features: [Model Pull, Local Management, API Wrapper]
+    supported_hardware: [CPU, CUDA, Metal]
+    model_support: "本地常用模型"
+    quantization_support: [GGUF, "GGUF Q4", "GGUF Q5", "GGUF Q8"]
+    multi_node: false
+    openai_api: "partial"
+    recommended_for: [development, local_prototype]
+    source_url: "https://github.com/ollama/ollama"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "运行与管理体验层，不与底层 Runtime 同口径做性能排名。"
+
+  - engine_id: mlx-lm
+    name: MLX / MLX-LM
+    engine_type: local_runtime
+    maintainer: Apple
+    lifecycle_status: active
+    project_url: "https://github.com/ml-explore/mlx-lm"
+    core_features: [Apple Silicon Unified Memory, MLX tensor]
+    supported_hardware: [Apple Silicon]
+    model_support: "MLX 社区模型"
+    quantization_support: [INT4, INT8, BF16]
+    multi_node: false
+    recommended_for: [mac_local, offline]
+    source_url: "https://github.com/ml-explore/mlx-lm"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - engine_id: mlc-llm
+    name: MLC-LLM
+    engine_type: compiler_runtime
+    maintainer: MLC community
+    lifecycle_status: active
+    project_url: "https://github.com/mlc-ai/mlc-llm"
+    core_features: [Model Compilation, WebGPU, Mobile]
+    supported_hardware: [CUDA, Vulkan, Metal, WebGPU, mobile]
+    model_support: "编译支持模型"
+    quantization_support: [INT4, INT8]
+    multi_node: false
+    recommended_for: [browser, mobile, edge]
+    source_url: "https://github.com/mlc-ai/mlc-llm"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - engine_id: tgi
+    name: Text Generation Inference
+    engine_type: serving_runtime
+    maintainer: Hugging Face
+    lifecycle_status: archived
+    project_url: "https://github.com/huggingface/text-generation-inference"
+    core_features: [Rust/Python server, Batching, Streaming]
+    supported_hardware: [CUDA]
+    model_support: "存量 Transformers 架构"
+    multi_node: "待核实"
+    openai_api: "partial"
+    recommended_for: [legacy_only]
+    source_url: "https://github.com/huggingface/text-generation-inference"
+    source_date: "2026-03-21"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: deprecated
+    notes: "2025-12-11 进入维护模式，2026-03-21 仓库归档只读；不作为新项目首选，推荐迁移 vLLM/SGLang/llama.cpp/MLX。"
+
+  - engine_id: triton-inference-server
+    name: Triton Inference Server
+    engine_type: service_platform
+    maintainer: NVIDIA
+    lifecycle_status: active
+    project_url: "https://github.com/triton-inference-server/server"
+    core_features: [Multi-model serving, Dynamic batching, Backend abstraction]
+    supported_hardware: [CUDA, CPU]
+    model_support: "多框架后端"
+    multi_node: true
+    openai_api: "via backend"
+    recommended_for: [cv_plus_llm, multi_model_service]
+    source_url: "https://github.com/triton-inference-server/server"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+    notes: "服务平台，不是专门的 LLM Decode 引擎。"
+
+  - engine_id: deepspeed-fastgen
+    name: DeepSpeed-FastGen
+    engine_type: serving_runtime
+    maintainer: Microsoft DeepSpeed
+    lifecycle_status: unknown
+    project_url: "https://github.com/deepspeedai/DeepSpeed"
+    core_features: [Dynamic SplitFuse, Distributed inference]
+    supported_hardware: [CUDA]
+    multi_node: true
+    recommended_for: [distributed_inference]
+    source_url: "https://github.com/deepspeedai/DeepSpeed"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "名称、项目状态与是否仍为独立产品需单独核实，不把历史名称当成最新独立产品。"
+
+  - engine_id: lightllm
+    name: LightLLM
+    engine_type: serving_runtime
+    maintainer: LightLLM community
+    lifecycle_status: active
+    project_url: "https://github.com/ModelTC/lightllm"
+    core_features: [Token Attention, Lightweight serving]
+    supported_hardware: [CUDA]
+    multi_node: "待核实"
+    recommended_for: [lightweight_online]
+    source_url: "https://github.com/ModelTC/lightllm"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - engine_id: xinference
+    name: Xinference
+    engine_type: model_manager
+    maintainer: Xorbits
+    lifecycle_status: active
+    project_url: "https://github.com/xorbitsai/inference"
+    core_features: [Multi-model Management, Unified API, Engine wrapping]
+    supported_hardware: [CPU, CUDA]
+    multi_node: true
+    recommended_for: [model_management, heterogeneous_models]
+    source_url: "https://github.com/xorbitsai/inference"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "管理与服务层，可封装底层引擎，不与 Runtime 同口径排名。"
+
+  - engine_id: transformers
+    name: Transformers
+    engine_type: framework
+    maintainer: Hugging Face
+    lifecycle_status: active
+    project_url: "https://github.com/huggingface/transformers"
+    core_features: [Reference implementation, Model definitions]
+    supported_hardware: [CPU, CUDA, ROCm, XPU]
+    multi_node: false
+    recommended_for: [debug, reference]
+    source_url: "https://github.com/huggingface/transformers"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "模型框架/参考实现，不是高并发生产 Serving 的直接替代品。"
+
+  - engine_id: mindie
+    name: MindIE
+    engine_type: service_platform
+    maintainer: Huawei
+    lifecycle_status: active
+    project_url: "https://www.hiascend.com/document/detail/en/mindie/310/index/index.html"
+    core_features: [MindIE Motor, PD Disaggregation, KV Cache scheduling, RAS]
+    supported_hardware: [Ascend NPU]
+    model_support: "按昇腾官方模型清单"
+    quantization_support: [BF16, FP16, FP8, MXFP4, MXFP8, AWQ, ModelSlim]
+    parallel_modes: [TP, DP, EP]
+    multi_node: true
+    openai_api: true
+    recommended_for: [ascend_production, pd_disaggregation]
+    source_url: "https://docs.vllm.ai/projects/ascend/en/main/user_guide/"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "MindIE Motor 3.2 对接 vLLM-Ascend；新增 SGLang 后端支持（PD 分离）。"
+
+  - engine_id: vllm-ascend
+    name: vLLM-Ascend
+    engine_type: serving_runtime
+    maintainer: vLLM Ascend community / Huawei
+    lifecycle_status: active
+    project_url: "https://docs.vllm.ai/projects/ascend/en/main/user_guide/"
+    core_features: [vLLM on Ascend, CANN kernels, MS Service Metrics]
+    supported_hardware: [Ascend NPU]
+    model_support: "按 vLLM-Ascend 支持矩阵"
+    quantization_support: [BF16, FP16, FP8, INT8, AWQ, GPTQ, ModelSlim]
+    parallel_modes: [TP, DP, EP]
+    multi_node: true
+    openai_api: true
+    recommended_for: [ascend_vllm_compat]
+    source_url: "https://docs.vllm.ai/projects/ascend/en/main/user_guide/"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "独立于 vLLM 主项目的硬件适配工程，不等于主项目原生支持。"
+
+  - engine_id: sglang-ascend
+    name: SGLang Ascend
+    engine_type: serving_runtime
+    maintainer: SGLang / Ascend community
+    lifecycle_status: active
+    project_url: "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+    core_features: [RadixAttention on NPU, PD disaggregation via MindIE Motor]
+    supported_hardware: [Ascend 910/A3, Ascend 950PR/DT]
+    quantization_support: [BF16, FP16, FP8, MXFP4, MXFP8, AWQ, GPTQ, GGUF, ModelSlim]
+    parallel_modes: [TP, DP, EP]
+    multi_node: true
+    openai_api: true
+    recommended_for: [ascend_agent, ascend_pd]
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    notes: "版本配套严格：CANN/HDK/TorchNPU/Triton/sgl-kernel-npu 必须按官方版本表组合。"
+
+  - engine_id: kunlunxin-native
+    name: Kunlunxin Native Inference Stack
+    engine_type: serving_runtime
+    maintainer: Kunlunxin
+    lifecycle_status: unknown
+    project_url: "https://www.kunlunxin.com/"
+    core_features: [XPU inference, vendor kernels]
+    supported_hardware: [Kunlunxin XPU]
+    model_support: "按厂商正式支持矩阵核实"
+    quantization_support: [BF16, FP16, FP8, INT8, INT4]
+    parallel_modes: [TP, PP, DP]
+    multi_node: "待核实"
+    recommended_for: [kunlunxin_native]
+    source_url: "https://www.kunlunxin.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_verification
+    notes: "仅厂商原生方向占位；没有官方/实测支持证据，硬门槛会淘汰。"
+
+  - engine_id: magicmind
+    name: MagicMind
+    engine_type: compiler_runtime
+    maintainer: Cambricon
+    lifecycle_status: active
+    project_url: "https://www.cambricon.com/"
+    core_features: [Model Compilation, MLU graph optimization]
+    supported_hardware: [Cambricon MLU]
+    multi_node: "待核实"
+    recommended_for: [cambricon_native]
+    source_url: "https://www.cambricon.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - engine_id: sophon-sdk
+    name: Sophon SDK / TPU-MLIR
+    engine_type: compiler_runtime
+    maintainer: Sophgo
+    lifecycle_status: active
+    project_url: "https://www.sophgo.com/"
+    core_features: [Model conversion, INT8/INT4 inference]
+    supported_hardware: [Sophgo BM series]
+    multi_node: false
+    recommended_for: [sophgo_native, edge_inference]
+    source_url: "https://www.sophgo.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - engine_id: musa
+    name: MUSA Runtime
+    engine_type: compiler_runtime
+    maintainer: Moore Threads
+    lifecycle_status: active
+    project_url: "https://www.mthreads.com/"
+    core_features: [MUSA compute, Graphics + AI]
+    supported_hardware: [Moore Threads GPU]
+    multi_node: "待核实"
+    recommended_for: [moore_threads_native]
+    source_url: "https://docs.sglang.io/docs/hardware-platforms/"
+    last_verified: "2026-12-10"
+    confidence: B
+    status: needs_review
+
+  - engine_id: mxmaca
+    name: MXMACA
+    engine_type: compiler_runtime
+    maintainer: MetaX
+    lifecycle_status: active
+    project_url: "https://www.metax-tech.com/"
+    core_features: [MetaX GPU compute stack]
+    supported_hardware: [MetaX GPU]
+    multi_node: "待核实"
+    recommended_for: [metax_native]
+    source_url: "https://www.metax-tech.com/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+
+  - engine_id: hygon-runtime
+    name: Hygon Runtime / DCU stack
+    engine_type: compiler_runtime
+    maintainer: Hygon
+    lifecycle_status: active
+    project_url: "https://www.hygon.cn/"
+    core_features: [DCU compute, ROCm-like migration interface]
+    supported_hardware: [Hygon DCU]
+    multi_node: "待核实"
+    recommended_for: [hygon_native]
+    source_url: "https://www.hygon.cn/"
+    last_verified: "2026-12-10"
+    confidence: D
+    status: needs_review
+    notes: "不得因接口相似认定完整 CUDA 兼容。"

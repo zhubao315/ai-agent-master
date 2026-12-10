@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 2.0.0
+skill_version: 2.1.0
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -9,6 +9,7 @@ v2:
   modules:
     - infrastructure-discovery
     - gpu-capacity-engineering
+    - llm-capacity-planner
     - modelops
     - agentops
     - ai-observability
@@ -16,6 +17,9 @@ v2:
     - agent-evaluation
   discovery_script: scripts/discovery/discover.py
   capacity_script: scripts/capacity/estimate.py
+  llm_capacity_script: scripts/llm_capacity_planner.py
+  llm_capacity_references: references/llm-capacity/
+  llm_capacity_tests: tests/capacity-evaluation/
   observability_probe: scripts/observability/probe.py
   eval_suite: evals/cases.json
   scenario_suite: tests/scenarios/fault-injection-cases.md

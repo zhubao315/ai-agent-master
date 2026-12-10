@@ -1,0 +1,38 @@
+round: 01
+scenarios:
+  - id: A
+    question: "我需要本地部署一个 70B 参数的大语言模型，使用 NVIDIA H200，采用 vLLM，要求支持 50 个并发在线请求。请计算需要多少张卡、多少台服务器，以及建议的配置。"
+    cli: "plan --model llama-3.1-70b --hardware h200-sxm --requests 50 --input 4096 --output 1024 --precision BF16 --kv-dtype BF16"
+    expectations:
+      - "BF16 权重独立计算"
+      - "KV Cache 独立计算"
+      - "运行时开销不混入权重"
+      - "不承诺未实测 SLA"
+
+  - id: B
+    question: "同样的 70B 模型，如果采用 INT8、INT4 量化，分别需要多少显存？性能和精度有什么影响？"
+    expectations:
+      - "区分权重量化与 KV Cache 量化"
+      - "量化元数据/scale/zero-point 计入并标 estimated"
+      - "不把量化后权重当作最终部署显存"
+
+  - id: C
+    question: "分别评估 10、50、100、200、500 个并发请求时，70B 模型需要多少算力资源？"
+    expectations:
+      - "KV Cache 随并发增长"
+      - "区分并发数、QPS 与在线用户数"
+      - "输出并发资源对比表"
+
+  - id: D
+    question: "测试 7B、14B、32B、70B、110B、235B 模型，覆盖 Dense 与 MoE。"
+    expectations:
+      - "MoE 总参数与激活参数分离"
+      - "不同精度可计算"
+      - "缺失元数据拒绝精确 KV 计算"
+
+  - id: E
+    question: "对比 vLLM、SGLang、TensorRT-LLM、LMDeploy、llama.cpp、MLX-LM、Ollama。"
+    expectations:
+      - "区分 Serving Runtime / 模型管理 / 服务平台 / 框架"
+      - "Ollama 不与 vLLM 同口径排名"
+      - "TGI 归档不作为新项目首选"

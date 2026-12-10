@@ -1,0 +1,54 @@
+{
+  "currency": "USD",
+  "capex": 295000.0,
+  "capex_known_sum": 295000.0,
+  "capex_complete": true,
+  "capex_components": {
+    "accelerators": 180000,
+    "servers": 50000,
+    "network": 20000,
+    "storage": 30000,
+    "rack": 5000,
+    "cooling": 10000,
+    "software_license": 0
+  },
+  "annual_opex": 68181.06,
+  "annual_opex_complete": true,
+  "annual_opex_components": {
+    "annual_opex": 50000,
+    "annual_power_cost": 6181.06,
+    "software_maintenance": 12000
+  },
+  "annual_power_cost": 6181.06,
+  "tco_3y": 499543.18,
+  "cost_per_million_output_tokens": 277.524,
+  "cost_per_request": 0.2775,
+  "resource_utilization": 0.6,
+  "idle_waste_3y": 199817.27,
+  "cost_range_3y": {
+    "low": 399634.54,
+    "high": 599451.82
+  },
+  "sensitivity": {
+    "low_10pct": 449588.86,
+    "base": 499543.18,
+    "high_10pct": 549497.5,
+    "scenario_range_low": 399634.54,
+    "scenario_range_high": 599451.82,
+    "note": "敏感性/区间是假设扰动，不是市场报价"
+  },
+  "price_variables": [
+    "accelerator_unit_price_usd",
+    "server_count + server_price_usd（如果加速卡不含在服务器报价内）",
+    "network_price_usd / ports / switches",
+    "storage_price_usd / NVMe / SAN",
+    "rack_price_usd",
+    "cooling_price_usd / PUE",
+    "software_license_usd + software_maintenance_per_year_usd",
+    "annual_opex_usd（运维人力/维保）",
+    "accelerator_power_watts + electricity_usd_per_kwh",
+    "annual_output_tokens_m / annual_requests / utilization"
+  ],
+  "status": "complete_known_components",
+  "note": "价格缺失不能编造；本函数只对调用方传入的数字求和。"
+}

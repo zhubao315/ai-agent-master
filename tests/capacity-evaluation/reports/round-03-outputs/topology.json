@@ -1,0 +1,3 @@
+{
+  "mermaid": "graph TD\n  LB[Load Balancer + Unified API Gateway]\n  N1[8-GPU inference node 1]\n  LB --> N1\n  N1 --> N1G1[GPU/NPU 1]\n  N1 --> N1G2[GPU/NPU 2]\n  N1 --> N1G3[GPU/NPU 3]\n  N1 --> N1G4[GPU/NPU 4]\n  N1 --> N1G5[GPU/NPU 5]\n  N1 --> N1G6[GPU/NPU 6]\n  N1 --> N1G7[GPU/NPU 7]\n  N1 --> N1G8[GPU/NPU 8]\n  N1 --> FABRIC1[NVLink/HCCS/InfiniBand/RoCE intranode fabric]"
+}

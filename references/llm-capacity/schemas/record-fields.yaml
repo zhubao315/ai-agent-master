@@ -1,0 +1,80 @@
+# 数据记录统一元字段规范（由 scripts/llm_capacity/data.py 机械校验）
+confidence:
+  A: 官方规格或官方实测
+  B: 可复现第三方实测或第三方转述官方口径
+  C: 基于结构与公式的理论估算
+  D: 未经验证的参考信息
+
+status:
+  - verified
+  - verified_version_sensitive
+  - needs_verification
+  - needs_review
+  - partially_verified
+  - partially_verified_third_party
+  - unverified_official
+  - deprecated
+  - not_applicable
+  - unknown
+
+required_meta_fields:
+  - source_url
+  - source_date
+  - last_verified
+  - confidence
+  - status
+
+model_required:
+  - model_id
+  - vendor
+  - architecture
+  - total_parameters
+  - source_url
+  - source_date
+  - last_verified
+  - confidence
+  - status
+
+model_structure_fields:
+  - num_hidden_layers
+  - num_attention_heads
+  - num_key_value_heads
+  - head_dim
+  - hidden_size
+  - max_position_embeddings
+
+hardware_required:
+  - accelerator_id
+  - vendor
+  - product_name
+  - product_form
+  - memory_capacity_gb
+  - source_url
+  - source_date
+  - last_verified
+  - confidence
+  - status
+
+framework_required:
+  - framework_id
+  - vendor
+  - runtime
+  - model_support
+  - quantization_support
+  - source_url
+  - last_verified
+  - confidence
+  - status
+
+source_required:
+  - id
+  - source_url
+  - last_verified
+  - confidence
+  - status
+
+rules:
+  - "confidence=A/B 时 source_url 不可为空，否则数据校验失败"
+  - "confidence=D 可入库，但计算结果置信度封顶为 D"
+  - "status=needs_verification / needs_review / unverified_official 不得作为生产决策依据"
+  - "理论峰值、官方标称、实测性能必须写入不同字段，禁止混用"

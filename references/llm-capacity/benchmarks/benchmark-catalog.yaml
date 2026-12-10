@@ -1,0 +1,38 @@
+# 实测性能基准库（V1.2）
+# 纪律：没有可复现实测数据的条目不得写入 records；禁止不同测试条件的 Token/s 直接比较。
+schema_note:
+  required_fields:
+    - benchmark_id
+    - model_id
+    - model_revision
+    - accelerator_id
+    - accelerator_count
+    - engine
+    - engine_version
+    - runtime_version
+    - quantization
+    - input_tokens
+    - output_tokens
+    - concurrency
+    - test_method
+    - test_source
+    - confidence
+    - status
+  metrics:
+    - TTFT_P50
+    - TTFT_P95
+    - TPOT_P50
+    - TPOT_P95
+    - E2E_P95
+    - input_tokens_per_second
+    - output_tokens_per_second
+    - request_throughput
+    - GPU_utilization
+    - memory_utilization
+    - KV_cache_utilization
+    - KV_cache_usage
+    - power_consumption
+    - test_duration
+  comparison_rule: "只在模型版本、硬件、引擎版本、量化、输入输出、并发、统计口径一致时比较"
+
+records: []

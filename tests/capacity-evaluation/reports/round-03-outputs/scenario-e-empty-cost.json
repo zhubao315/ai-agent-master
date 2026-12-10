@@ -1,0 +1,44 @@
+{
+  "currency": "USD",
+  "capex": null,
+  "capex_known_sum": null,
+  "capex_complete": false,
+  "capex_components": {
+    "accelerators": null,
+    "servers": null,
+    "network": null,
+    "storage": null,
+    "rack": null,
+    "cooling": null,
+    "software_license": null
+  },
+  "annual_opex": null,
+  "annual_opex_complete": false,
+  "annual_opex_components": {
+    "annual_opex": null,
+    "annual_power_cost": null,
+    "software_maintenance": null
+  },
+  "annual_power_cost": null,
+  "tco_3y": null,
+  "cost_per_million_output_tokens": null,
+  "cost_per_request": null,
+  "resource_utilization": 0.5,
+  "idle_waste_3y": null,
+  "cost_range_3y": null,
+  "sensitivity": null,
+  "price_variables": [
+    "accelerator_unit_price_usd",
+    "server_count + server_price_usd（如果加速卡不含在服务器报价内）",
+    "network_price_usd / ports / switches",
+    "storage_price_usd / NVMe / SAN",
+    "rack_price_usd",
+    "cooling_price_usd / PUE",
+    "software_license_usd + software_maintenance_per_year_usd",
+    "annual_opex_usd（运维人力/维保）",
+    "accelerator_power_watts + electricity_usd_per_kwh",
+    "annual_output_tokens_m / annual_requests / utilization"
+  ],
+  "status": "no_price_data",
+  "note": "价格缺失不能编造；本函数只对调用方传入的数字求和。"
+}

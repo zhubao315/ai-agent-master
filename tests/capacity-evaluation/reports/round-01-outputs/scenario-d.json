@@ -1,0 +1,32 @@
+[
+  {
+    "model": "synthetic-7b",
+    "architecture": "dense",
+    "weight_gb": 14.0
+  },
+  {
+    "model": "synthetic-14b",
+    "architecture": "dense",
+    "weight_gb": 28.0
+  },
+  {
+    "model": "synthetic-32b",
+    "architecture": "dense",
+    "weight_gb": 64.0
+  },
+  {
+    "model": "synthetic-70b",
+    "architecture": "dense",
+    "weight_gb": 140.0
+  },
+  {
+    "model": "synthetic-110b",
+    "architecture": "dense",
+    "weight_gb": 220.0
+  },
+  {
+    "model": "synthetic-235b",
+    "architecture": "moe",
+    "weight_gb": 470.0
+  }
+]

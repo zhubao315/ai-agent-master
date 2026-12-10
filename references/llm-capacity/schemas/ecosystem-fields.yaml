@@ -1,0 +1,58 @@
+# V1.2 生态数据库字段规范
+confidence:
+  A: 官方规格或官方实测
+  B: 可复现第三方实测或第三方转述官方口径
+  C: 理论估算
+  D: 未验证
+
+compatibility_status:
+  - official_supported
+  - vendor_supported
+  - community_supported
+  - experimental
+  - planned
+  - unsupported
+  - unknown
+
+engine_lifecycle_status:
+  - active
+  - maintenance
+  - archived
+  - unknown
+
+accelerator_device_types:
+  - accelerator
+  - board
+  - server
+  - supernode
+  - cpu_host
+  - edge_npu
+  - system
+
+primary_workloads:
+  - training
+  - inference
+  - training_inference
+  - general_gpu
+  - graphics
+  - edge_ai
+  - video_analytics
+  - scientific_compute
+  - cpu_host
+  - supernode
+
+hardgate_rule: "兼容性状态为 experimental/planned/unsupported/unknown 的引擎直接淘汰，不得用性能或成本分数补偿"
+
+scoring_weights:
+  compatibility: 0.30
+  performance: 0.20
+  reliability: 0.20
+  maintainability: 0.15
+  cost: 0.15
+  note: "未知项不得按满分计；性能无实测时记中性分并标注低置信度"
+
+production_status_values:
+  - shipping
+  - announced
+  - planned
+  - unknown

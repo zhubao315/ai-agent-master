@@ -23,6 +23,20 @@ jobs:
         run: python3 scripts/schemas/validate_artifacts.py
       - name: Eval harness (synthetic units only)
         run: python3 tests/evals/test_eval_harness.py
+      - name: LLM Capacity core tests
+        run: python3 -m unittest discover -s tests/capacity -p 'test_*.py'
+      - name: Capacity Round 01 functional
+        run: python3 -m unittest discover -s tests/capacity-evaluation/round-01-functional -p 'test_*.py'
+      - name: Capacity Round 02 robustness
+        run: python3 -m unittest discover -s tests/capacity-evaluation/round-02-robustness -p 'test_*.py'
+      - name: Capacity Round 03 production
+        run: python3 -m unittest discover -s tests/capacity-evaluation/round-03-production -p 'test_*.py'
+      - name: Capacity long-term regression
+        run: python3 -m unittest discover -s tests/capacity-evaluation/regression -p 'test_*.py'
+      - name: Capacity Red Team
+        run: python3 -m unittest discover -s tests/capacity-evaluation/red-team -p 'test_*.py'
+      - name: Capacity data governance
+        run: python3 scripts/llm_capacity_planner.py data-governance --format json
       - name: Collector smoke tests
         run: |
           python3 scripts/discovery/discover.py > /dev/null

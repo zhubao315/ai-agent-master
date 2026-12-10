@@ -1,0 +1,119 @@
+{
+  "schema_note": {
+    "required_fields": [
+      "benchmark_id",
+      "model_id",
+      "model_revision",
+      "accelerator_id",
+      "accelerator_count",
+      "engine",
+      "engine_version",
+      "runtime_version",
+      "quantization",
+      "input_tokens",
+      "output_tokens",
+      "concurrency",
+      "test_method",
+      "test_source",
+      "confidence",
+      "status"
+    ],
+    "metrics": [
+      "TTFT_P50",
+      "TTFT_P95",
+      "TPOT_P50",
+      "TPOT_P95",
+      "E2E_P95",
+      "input_tokens_per_second",
+      "output_tokens_per_second",
+      "request_throughput",
+      "GPU_utilization",
+      "memory_utilization",
+      "KV_cache_utilization",
+      "KV_cache_usage",
+      "power_consumption",
+      "test_duration"
+    ],
+    "comparison_rule": "只在模型版本、硬件、引擎版本、量化、输入输出、并发、统计口径一致时比较"
+  },
+  "concurrency_ladder": [
+    10,
+    20,
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "workload": {
+    "input_tokens": 4096,
+    "output_tokens": 1024,
+    "request_distribution": "固定并发 / 固定速率 / 突发 / 长稳 / 混合长度",
+    "duration_minutes": 30
+  },
+  "tools": [
+    {
+      "id": "vllm-bench-cli",
+      "source": "https://docs.vllm.ai/en/latest/benchmarking/cli/",
+      "status": "official"
+    },
+    {
+      "id": "guidellm",
+      "source": "https://github.com/vllm-project/guidellm",
+      "status": "official_recommended"
+    },
+    {
+      "id": "aiperf",
+      "source": "https://github.com/ai-dynamo/aiperf",
+      "status": "official"
+    },
+    {
+      "id": "genai-perf",
+      "source": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html",
+      "status": "deprecated"
+    }
+  ],
+  "metrics": [
+    "TTFT_P50",
+    "TTFT_P95",
+    "TPOT_P50",
+    "TPOT_P95",
+    "E2E_P95",
+    "input_tokens_per_second",
+    "output_tokens_per_second",
+    "request_throughput",
+    "GPU_utilization",
+    "memory_utilization",
+    "KV_cache_utilization",
+    "KV_cache_usage",
+    "power_consumption",
+    "test_duration"
+  ],
+  "reporting_rules": [
+    "不同工具的指标名不统一，比较时写测量点与公式，不只看名字",
+    "同硬件/同模型/同精度/同框架/同输入输出的基准才可横向比较",
+    "未实机测试的平台一律标注理论估算，不得写 Token/s 实测值"
+  ],
+  "metric_definitions": {
+    "request_throughput": "req/s",
+    "output_token_throughput": "tok/s",
+    "input_token_throughput": "tok/s",
+    "ttft": "请求发出 -> 首个流式输出",
+    "tpot": "(E2E - TTFT) / (output_tokens - 1)，vLLM CLI 口径",
+    "itl": "连续流式输出间隔；AIPerf 无原生 TPOT，用 ITL 或 1/ITL",
+    "e2e_latency": "请求开始到结束",
+    "percentiles": [
+      50,
+      95,
+      99
+    ],
+    "kv_cache_usage": "KV Cache 使用率",
+    "preemption_count": "preemption 次数",
+    "accelerator_utilization": "GPU/NPU 利用率",
+    "power_watts": "功耗",
+    "error_rate": "错误率"
+  },
+  "template_source": "references/llm-capacity/benchmarks/benchmark-template.yaml",
+  "schema_source": "references/llm-capacity/benchmarks/benchmark-catalog.yaml",
+  "records_status": "empty_until_reproducible_measurement"
+}

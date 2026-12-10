@@ -17,7 +17,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 
 ## 3. 触发条件
 
-架构识别、资源/GPU/容量、模型部署与路由、Agent/工具/MCP/RAG、可观测性、SLO/故障、评测、部署升级回滚、备份恢复、安全审计、交付报告。
+架构识别、资源/GPU/容量、本地大模型容量评估、国产异构算力、推理引擎选型与兼容性、模型部署与路由、Agent/工具/MCP/RAG、可观测性、SLO/故障、评测、部署升级回滚、备份恢复、安全审计、交付报告。
 
 ## 4. 工作原则
 
@@ -33,7 +33,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 | 模块 | 路由卡 | 主要知识 | 执行入口 |
 |---|---|---|---|
 | Infrastructure Discovery | `skills/infrastructure-discovery.md` | `references/infrastructure-discovery.md` | `scripts/discovery/discover.py` |
-| GPU & Capacity | `skills/gpu-capacity.md` | `references/gpu-capacity-engineering.md` | `scripts/capacity/estimate.py` |
+| GPU & Capacity | `skills/gpu-capacity.md` | `references/gpu-capacity-engineering.md`、`references/llm-capacity/DESIGN-V2.md` | `scripts/capacity/estimate.py`、`scripts/llm_capacity_planner.py` |
 | ModelOps | `skills/modelops.md` | `references/modelops.md` | `runbooks/modelops.md` |
 | AgentOps | `skills/agentops.md` | `references/agentops.md` | `runbooks/agentops.md` |
 | AI Observability | `skills/ai-observability.md` | `references/observability.md` | `scripts/observability/probe.py` |
@@ -41,6 +41,8 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 | Agent Evaluation | `skills/agent-evaluation.md` | `references/agent-evaluation.md`、`evals/metrics.md` | `evals/cases.json`、`evals/runner.py` |
 
 通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`。
+
+**LLM Capacity Planner**：50/100/500/1000 并发、MoE/Dense、长上下文、FP8/INT8、国产硬件与 vLLM/SGLang/MindIE/TensorRT-LLM 选型 → `runbooks/llm-capacity-assessment.md` + `runbooks/llm-engine-selection.md` + `runbooks/llm-production-acceptance.md` + `runbooks/llm-benchmark-testing.md`。只做可复现估算；实测、价格、实机兼容性缺失时保持 PENDING/UNKNOWN。
 
 ## 6. 加载规则
 

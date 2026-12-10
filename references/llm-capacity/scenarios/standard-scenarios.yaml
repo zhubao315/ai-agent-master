@@ -1,0 +1,89 @@
+# 标准验收场景（不预设硬件答案；所有结果需由计算器按证据生成）
+scenarios:
+  - id: s01
+    description: 7B 模型，10 并发
+    model_id: qwen2.5-7b
+    precision: BF16
+    concurrent_requests: 10
+    input_tokens: 4096
+    output_tokens: 1024
+
+  - id: s02
+    description: 14B 模型，20 并发
+    parameters_b: 14
+    concurrent_requests: 20
+    input_tokens: 4096
+    output_tokens: 1024
+    note: "需先登记真实模型记录"
+
+  - id: s03
+    description: 32B 模型，50 并发
+    parameters_b: 32
+    concurrent_requests: 50
+    input_tokens: 4096
+    output_tokens: 1024
+    note: "需先登记真实模型记录"
+
+  - id: s04
+    description: 70B BF16，50 个同时活跃生成请求（首个标准案例）
+    parameters_b: 70
+    precision: BF16
+    concurrent_requests: 50
+    input_tokens: 4096
+    output_tokens: 1024
+    platforms: [h200-sxm, b200-hgx, ascend-950pr, ascend-950dt]
+    acceptance:
+      - "先确认 50 是同时生成请求还是在线用户"
+      - "计算权重 140GB 与 KV Cache 下限"
+      - "未给实测吞吐时 final_accelerators 必须为 null"
+      - "分别输出 NVIDIA 与国产算力方案"
+
+  - id: s05
+    description: 70B，100 并发
+    parameters_b: 70
+    concurrent_requests: 100
+    input_tokens: 4096
+    output_tokens: 1024
+
+  - id: s06
+    description: 70B，500 并发
+    parameters_b: 70
+    concurrent_requests: 500
+    input_tokens: 4096
+    output_tokens: 1024
+
+  - id: s07
+    description: 235B MoE，100 并发
+    parameters_b: 235
+    architecture: moe
+    concurrent_requests: 100
+    input_tokens: 4096
+    output_tokens: 1024
+    note: "MoE 权重按总参数，激活参数只影响计算量"
+
+  - id: s08
+    description: 671B MoE（DeepSeek-V3），100 并发
+    model_id: deepseek-v3
+    concurrent_requests: 100
+    input_tokens: 4096
+    output_tokens: 1024
+    note: "MLA 架构缺 kv_cache_bytes_per_token 时 KV 计算必须拒绝"
+
+  - id: s09
+    description: 32B 长上下文，128K
+    parameters_b: 32
+    concurrent_requests: 10
+    input_tokens: 131072
+    output_tokens: 1024
+
+  - id: s10
+    description: 企业级多模型混合推理
+    note: "V1.1 未实现；按单模型分别规划，不得重复计算同一批硬件"
+
+  - id: s11
+    description: Agent + RAG 多模型服务
+    note: "V1.1 未实现；需拆分模型并独立计算 Token 速率"
+
+  - id: s12
+    description: 多模态模型推理
+    note: "V1.1 未实现；图像/音频额外资源需模型数据支持"

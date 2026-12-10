@@ -1,0 +1,349 @@
+{
+  "h200-sxm-general_api": {
+    "recommended": {
+      "engine_id": "vllm",
+      "name": "vLLM",
+      "engine_type": "serving_runtime",
+      "compatibility_status": "official_supported",
+      "lifecycle_status": "active",
+      "runtime_version": "CUDA",
+      "quantization": "BF16",
+      "parallel_mode": "TP/PP/DP",
+      "score": 5.1,
+      "score_breakdown": {
+        "compatibility": 5,
+        "performance": 2,
+        "reliability": 5,
+        "maintainability": 5,
+        "cost": 3,
+        "workload_hint_bonus": 1
+      },
+      "evidence_url": "https://docs.vllm.ai/en/stable/getting_started/installation/",
+      "notes": "主项目明确支持 CUDA/ROCm/Intel XPU/CPU，第三方硬件通过 hardware plugins 扩展，不等于原生支持。"
+    },
+    "alternatives": [
+      {
+        "engine_id": "sglang",
+        "name": "SGLang",
+        "engine_type": "serving_runtime",
+        "compatibility_status": "official_supported",
+        "lifecycle_status": "active",
+        "runtime_version": "CUDA",
+        "quantization": "BF16",
+        "parallel_mode": "TP/DP/EP",
+        "score": 5.1,
+        "score_breakdown": {
+          "compatibility": 5,
+          "performance": 2,
+          "reliability": 5,
+          "maintainability": 5,
+          "cost": 3,
+          "workload_hint_bonus": 1
+        },
+        "evidence_url": "https://docs.sglang.io/docs/hardware-platforms/overview",
+        "notes": "官方硬件平台页列出 NVIDIA/AMD/Ascend/CPU/TPU/XPU/摩尔线程/寒武纪；集成状态需按平台与版本核实。"
+      }
+    ],
+    "rejected": [
+      {
+        "engine_id": "tensorrt-llm",
+        "reason": "不支持量化 BF16；声明支持 ['FP8', 'FP4', 'INT8', 'INT4']"
+      },
+      {
+        "engine_id": "tgi",
+        "reason": "兼容性状态 unsupported 未通过硬门槛"
+      }
+    ],
+    "warnings": [
+      "vllm: 无可复现实测 Benchmark，性能取中性分",
+      "sglang: 无可复现实测 Benchmark，性能取中性分"
+    ],
+    "workload_type": "general_api",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_sla": null,
+    "hardgate": "passed",
+    "scoring_weights": {
+      "compatibility": 0.3,
+      "performance": 0.2,
+      "reliability": 0.2,
+      "maintainability": 0.15,
+      "cost": 0.15
+    },
+    "note": "兼容性硬门槛通过后按加权评分排序；无实测 Benchmark 的性能分为中性值，不代表 SLA。"
+  },
+  "h200-sxm-agent": {
+    "recommended": {
+      "engine_id": "sglang",
+      "name": "SGLang",
+      "engine_type": "serving_runtime",
+      "compatibility_status": "official_supported",
+      "lifecycle_status": "active",
+      "runtime_version": "CUDA",
+      "quantization": "BF16",
+      "parallel_mode": "TP/DP/EP",
+      "score": 5.1,
+      "score_breakdown": {
+        "compatibility": 5,
+        "performance": 2,
+        "reliability": 5,
+        "maintainability": 5,
+        "cost": 3,
+        "workload_hint_bonus": 1
+      },
+      "evidence_url": "https://docs.sglang.io/docs/hardware-platforms/overview",
+      "notes": "官方硬件平台页列出 NVIDIA/AMD/Ascend/CPU/TPU/XPU/摩尔线程/寒武纪；集成状态需按平台与版本核实。"
+    },
+    "alternatives": [
+      {
+        "engine_id": "vllm",
+        "name": "vLLM",
+        "engine_type": "serving_runtime",
+        "compatibility_status": "official_supported",
+        "lifecycle_status": "active",
+        "runtime_version": "CUDA",
+        "quantization": "BF16",
+        "parallel_mode": "TP/PP/DP",
+        "score": 4.1,
+        "score_breakdown": {
+          "compatibility": 5,
+          "performance": 2,
+          "reliability": 5,
+          "maintainability": 5,
+          "cost": 3,
+          "workload_hint_bonus": 0
+        },
+        "evidence_url": "https://docs.vllm.ai/en/stable/getting_started/installation/",
+        "notes": "主项目明确支持 CUDA/ROCm/Intel XPU/CPU，第三方硬件通过 hardware plugins 扩展，不等于原生支持。"
+      }
+    ],
+    "rejected": [
+      {
+        "engine_id": "tensorrt-llm",
+        "reason": "不支持量化 BF16；声明支持 ['FP8', 'FP4', 'INT8', 'INT4']"
+      },
+      {
+        "engine_id": "tgi",
+        "reason": "兼容性状态 unsupported 未通过硬门槛"
+      }
+    ],
+    "warnings": [
+      "vllm: 无可复现实测 Benchmark，性能取中性分",
+      "sglang: 无可复现实测 Benchmark，性能取中性分"
+    ],
+    "workload_type": "agent",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_sla": null,
+    "hardgate": "passed",
+    "scoring_weights": {
+      "compatibility": 0.3,
+      "performance": 0.2,
+      "reliability": 0.2,
+      "maintainability": 0.15,
+      "cost": 0.15
+    },
+    "note": "兼容性硬门槛通过后按加权评分排序；无实测 Benchmark 的性能分为中性值，不代表 SLA。"
+  },
+  "h200-sxm-nvidia_high_throughput": {
+    "recommended": {
+      "engine_id": "vllm",
+      "name": "vLLM",
+      "engine_type": "serving_runtime",
+      "compatibility_status": "official_supported",
+      "lifecycle_status": "active",
+      "runtime_version": "CUDA",
+      "quantization": "FP8",
+      "parallel_mode": "TP/PP/DP",
+      "score": 5.1,
+      "score_breakdown": {
+        "compatibility": 5,
+        "performance": 2,
+        "reliability": 5,
+        "maintainability": 5,
+        "cost": 3,
+        "workload_hint_bonus": 1
+      },
+      "evidence_url": "https://docs.vllm.ai/en/stable/getting_started/installation/",
+      "notes": "主项目明确支持 CUDA/ROCm/Intel XPU/CPU，第三方硬件通过 hardware plugins 扩展，不等于原生支持。"
+    },
+    "alternatives": [
+      {
+        "engine_id": "tensorrt-llm",
+        "name": "TensorRT-LLM",
+        "engine_type": "serving_runtime",
+        "compatibility_status": "official_supported",
+        "lifecycle_status": "active",
+        "runtime_version": "CUDA",
+        "quantization": "FP8",
+        "parallel_mode": "TP/PP",
+        "score": 5.1,
+        "score_breakdown": {
+          "compatibility": 5,
+          "performance": 2,
+          "reliability": 5,
+          "maintainability": 5,
+          "cost": 3,
+          "workload_hint_bonus": 1
+        },
+        "evidence_url": "https://github.com/NVIDIA/TensorRT-LLM",
+        "notes": ""
+      },
+      {
+        "engine_id": "sglang",
+        "name": "SGLang",
+        "engine_type": "serving_runtime",
+        "compatibility_status": "official_supported",
+        "lifecycle_status": "active",
+        "runtime_version": "CUDA",
+        "quantization": "FP8",
+        "parallel_mode": "TP/DP/EP",
+        "score": 4.1,
+        "score_breakdown": {
+          "compatibility": 5,
+          "performance": 2,
+          "reliability": 5,
+          "maintainability": 5,
+          "cost": 3,
+          "workload_hint_bonus": 0
+        },
+        "evidence_url": "https://docs.sglang.io/docs/hardware-platforms/overview",
+        "notes": "官方硬件平台页列出 NVIDIA/AMD/Ascend/CPU/TPU/XPU/摩尔线程/寒武纪；集成状态需按平台与版本核实。"
+      }
+    ],
+    "rejected": [
+      {
+        "engine_id": "tgi",
+        "reason": "兼容性状态 unsupported 未通过硬门槛"
+      }
+    ],
+    "warnings": [
+      "vllm: 无可复现实测 Benchmark，性能取中性分",
+      "sglang: 无可复现实测 Benchmark，性能取中性分",
+      "tensorrt-llm: 无可复现实测 Benchmark，性能取中性分"
+    ],
+    "workload_type": "nvidia_high_throughput",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_sla": null,
+    "hardgate": "passed",
+    "scoring_weights": {
+      "compatibility": 0.3,
+      "performance": 0.2,
+      "reliability": 0.2,
+      "maintainability": 0.15,
+      "cost": 0.15
+    },
+    "note": "兼容性硬门槛通过后按加权评分排序；无实测 Benchmark 的性能分为中性值，不代表 SLA。"
+  },
+  "cpu-generic-local_prototype": {
+    "recommended": {
+      "engine_id": "llama-cpp",
+      "name": "llama.cpp",
+      "engine_type": "local_runtime",
+      "compatibility_status": "official_supported",
+      "lifecycle_status": "active",
+      "runtime_version": "CPU",
+      "quantization": "GGUF",
+      "parallel_mode": "none",
+      "score": 4.8,
+      "score_breakdown": {
+        "compatibility": 5,
+        "performance": 2,
+        "reliability": 5,
+        "maintainability": 3,
+        "cost": 3,
+        "workload_hint_bonus": 1
+      },
+      "evidence_url": "https://github.com/ggml-org/llama.cpp",
+      "notes": ""
+    },
+    "alternatives": [
+      {
+        "engine_id": "ollama",
+        "name": "Ollama",
+        "engine_type": "model_manager",
+        "compatibility_status": "community_supported",
+        "lifecycle_status": "active",
+        "runtime_version": "CPU/GGUF",
+        "quantization": "GGUF",
+        "parallel_mode": "model manager",
+        "score": 4.5,
+        "score_breakdown": {
+          "compatibility": 3,
+          "performance": 2,
+          "reliability": 5,
+          "maintainability": 5,
+          "cost": 3,
+          "workload_hint_bonus": 1
+        },
+        "evidence_url": "https://github.com/ollama/ollama",
+        "notes": "模型管理与运行体验层，不与底层 Runtime 同口径做性能排名。"
+      }
+    ],
+    "rejected": [],
+    "warnings": [
+      "llama-cpp: 无可复现实测 Benchmark，性能取中性分",
+      "ollama: 无可复现实测 Benchmark，性能取中性分"
+    ],
+    "workload_type": "local_prototype",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_sla": null,
+    "hardgate": "passed",
+    "scoring_weights": {
+      "compatibility": 0.3,
+      "performance": 0.2,
+      "reliability": 0.2,
+      "maintainability": 0.15,
+      "cost": 0.15
+    },
+    "note": "兼容性硬门槛通过后按加权评分排序；无实测 Benchmark 的性能分为中性值，不代表 SLA。"
+  },
+  "apple-silicon-mac_local": {
+    "recommended": {
+      "engine_id": "mlx-lm",
+      "name": "MLX / MLX-LM",
+      "engine_type": "local_runtime",
+      "compatibility_status": "official_supported",
+      "lifecycle_status": "active",
+      "runtime_version": "MLX",
+      "quantization": "INT4",
+      "parallel_mode": "unified memory",
+      "score": 4.8,
+      "score_breakdown": {
+        "compatibility": 5,
+        "performance": 2,
+        "reliability": 5,
+        "maintainability": 3,
+        "cost": 3,
+        "workload_hint_bonus": 1
+      },
+      "evidence_url": "https://github.com/ml-explore/mlx-lm",
+      "notes": ""
+    },
+    "alternatives": [],
+    "rejected": [
+      {
+        "engine_id": "ollama",
+        "reason": "不支持量化 INT4；声明支持 ['GGUF', 'GGUF Q4', 'GGUF Q5', 'GGUF Q8']"
+      }
+    ],
+    "warnings": [
+      "mlx-lm: 无可复现实测 Benchmark，性能取中性分"
+    ],
+    "workload_type": "mac_local",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_sla": null,
+    "hardgate": "passed",
+    "scoring_weights": {
+      "compatibility": 0.3,
+      "performance": 0.2,
+      "reliability": 0.2,
+      "maintainability": 0.15,
+      "cost": 0.15
+    },
+    "note": "兼容性硬门槛通过后按加权评分排序；无实测 Benchmark 的性能分为中性值，不代表 SLA。"
+  }
+}

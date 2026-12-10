@@ -1,0 +1,140 @@
+# 数据更新来源清单（由研究任务核验，last_verified=2026-12-10）
+# 每月全面更新、每周检查重要版本；未经审核不得直接覆盖正式数据库。
+records:
+  - id: vllm_optimization
+    source_url: "https://docs.vllm.ai/en/stable/configuration/optimization/"
+    source_date: "2026-11-25"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified_version_sensitive
+    claims:
+      - "CUDA/ROCm extensible KV cache 下 gpu_memory_utilization 默认 1.0；其他平台估算模式默认 0.92；以启动日志为准"
+      - "V1 默认启用 chunked prefill；max_num_batched_tokens 增大会改善 TTFT、增大 ITL"
+      - "KV cache 不足会触发 preemption，V1 默认 RECOMPUTE"
+
+  - id: vllm_kv_cache_memory_flag
+    source_url: "https://docs.vllm.ai/en/stable/configuration/optimization/"
+    source_date: "2026-11-25"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "vLLM 启动日志会打印可复现当前分配的 --kv-cache-memory 精确值"
+
+  - id: vllm_prefix_caching
+    source_url: "https://docs.vllm.ai/en/stable/design/prefix_caching/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "相同前缀的 KV block 通过哈希复用；仅缓存完整 block；v0.11 起默认 sha256"
+
+  - id: nvidia_inference_optimization
+    source_url: "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"
+    source_date: "2023-11-17"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "KV bytes/token = 2 * layers * (heads * dim_head) * precision_bytes"
+      - "GQA 用较少 KV heads；in-flight batching 立即淘汰已完成序列"
+
+  - id: hf_llm_optimization
+    source_url: "https://huggingface.co/docs/transformers/en/llm_tutorial_optimization"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "KV float 数 = 2 * seq_len * n_head * head_dim * n_layer"
+      - "MQA 只存 1 个 KV 对；GQA 存 n < n_head 个 KV 对"
+
+  - id: deepseek_v2_paper
+    source_url: "https://arxiv.org/abs/2405.04434"
+    source_date: "2024-05-07"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "MLA 将 KV cache 压缩为潜向量；相对 DeepSeek 67B 降低 93.3%（模型特定，不是通用常数）"
+
+  - id: deepseek_v3_paper
+    source_url: "https://arxiv.org/abs/2412.19437"
+    source_date: "2024-12-27"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "DeepSeek-V3 采用 MLA + DeepSeekMoE，671B 总参数 / 37B 激活参数"
+
+  - id: nvidia_h200
+    source_url: "https://www.nvidia.com/en-us/data-center/h200/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims: ["H200 SXM/NVL: 141GB HBM3e / 4.8TB/s"]
+
+  - id: nvidia_h100
+    source_url: "https://www.nvidia.com/en-us/data-center/h100/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims: ["H100 SXM: 80GB HBM3 / 3.35TB/s"]
+
+  - id: nvidia_dgx_b200
+    source_url: "https://www.nvidia.com/en-us/data-center/dgx-b200/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: partially_verified
+    claims:
+      - "8×B200=1440GB -> 180GB/卡（官方）"
+      - "64TB/s aggregate -> 8TB/s/卡为营销取整；HGX B200 datasheet 精确值 7.7TB/s"
+
+  - id: huawei_ascend_950pr
+    source_url: "https://www.hiascend.com/hardware/processor"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims: ["Ascend 950PR: Prefill + 高性能推荐，最大 128GB / 1.6TB/s 高速片上内存"]
+
+  - id: huawei_ascend_950dt
+    source_url: "https://www.hiascend.com/hardware/processor"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: D
+    status: unverified_official
+    claims: ["官方页面列出 950DT，但未公布 144GB/4TB/s 规格"]
+    third_party_consensus: "HiZQ 2.0 144GB / 4TB/s，Decode & Training 定位（B 级，https://www.eet-china.com/mp/a439349.html）"
+
+  - id: vllm_benchmark_cli
+    source_url: "https://docs.vllm.ai/en/latest/benchmarking/cli/"
+    source_date: ""
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "TTFT = 请求发出到收到首个流式输出；ITL = 连续流式输出间隔"
+      - "TPOT = (E2E latency - TTFT) / (output_tokens - 1)"
+
+  - id: nvidia_aiperf_metrics
+    source_url: "https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference"
+    source_date: "v0.14.0"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: verified
+    claims:
+      - "ITL = (request_latency - TTFT) / (OSL - 1)"
+      - "Record Metrics 提供 mean/median/p90/p99；AIPerf 无原生 TPOT 指标，需注明口径来源"
+
+  - id: genai_perf_deprecated
+    source_url: "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html"
+    source_date: "2.75.0"
+    last_verified: "2026-12-10"
+    confidence: A
+    status: deprecated
+    claims: ["GenAI-Perf 已逐步退役，改用 AIPerf"]

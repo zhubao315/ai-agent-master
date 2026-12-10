@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "concurrency": 10,
+      "avg_input": 3737.6,
+      "avg_output": 729.6,
+      "output_tps": 7296.0
+    },
+    {
+      "concurrency": 50,
+      "avg_input": 3737.6,
+      "avg_output": 729.6,
+      "output_tps": 36480.0
+    },
+    {
+      "concurrency": 100,
+      "avg_input": 3737.6,
+      "avg_output": 729.6,
+      "output_tps": 72960.0
+    },
+    {
+      "concurrency": 200,
+      "avg_input": 3737.6,
+      "avg_output": 729.6,
+      "output_tps": 145920.0
+    },
+    {
+      "concurrency": 500,
+      "avg_input": 3737.6,
+      "avg_output": 729.6,
+      "output_tps": 364800.0
+    },
+    {
+      "concurrency": 1000,
+      "avg_input": 3737.6,
+      "avg_output": 729.6,
+      "output_tps": 729600.0
+    }
+  ]
+}

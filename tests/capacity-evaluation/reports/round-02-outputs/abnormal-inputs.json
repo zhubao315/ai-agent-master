@@ -1,0 +1,250 @@
+{
+  "A": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": null,
+    "missing": [
+      "concurrency 或 online_users",
+      "input_tokens",
+      "output_tokens"
+    ],
+    "unreasonable": [],
+    "conflicts": [],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [
+      "请确认 50 是同时生成请求，还是在线用户数？",
+      "请提供平均输入 Token 长度（如 512、2K、32K）。",
+      "请提供平均输出 Token 长度（如 128、512、1K）。"
+    ],
+    "blocking": true,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "B": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": null,
+    "missing": [
+      "input_tokens",
+      "output_tokens"
+    ],
+    "unreasonable": [],
+    "conflicts": [],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [
+      "请提供平均输入 Token 长度（如 512、2K、32K）。",
+      "请提供平均输出 Token 长度（如 128、512、1K）。"
+    ],
+    "blocking": true,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "C": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": null,
+    "missing": [
+      "requests_per_minute_per_user",
+      "input_tokens",
+      "output_tokens"
+    ],
+    "unreasonable": [],
+    "conflicts": [],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [
+      "1000 在线用户不能等价为 1000 QPS，请补充每用户每分钟请求数与平均延迟。",
+      "请提供平均输入 Token 长度（如 512、2K、32K）。",
+      "请提供平均输出 Token 长度（如 128、512、1K）。"
+    ],
+    "blocking": true,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "D": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": "not-a-real-card",
+    "missing": [
+      "concurrency 或 online_users",
+      "input_tokens",
+      "output_tokens"
+    ],
+    "unreasonable": [],
+    "conflicts": [
+      "加速器型号 'not-a-real-card' 不在硬件数据库中，规格与兼容性均为 unknown。"
+    ],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [
+      "请确认 50 是同时生成请求，还是在线用户数？",
+      "请提供平均输入 Token 长度（如 512、2K、32K）。",
+      "请提供平均输出 Token 长度（如 128、512、1K）。"
+    ],
+    "blocking": true,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "E": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": "h200-sxm",
+    "missing": [
+      "concurrency 或 online_users",
+      "input_tokens",
+      "output_tokens"
+    ],
+    "unreasonable": [],
+    "conflicts": [
+      "用户声称显存 40GB 与数据库 141GB 偏差超过 5%；以官方/已核验数据为准。"
+    ],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [
+      "请确认 50 是同时生成请求，还是在线用户数？",
+      "请提供平均输入 Token 长度（如 512、2K、32K）。",
+      "请提供平均输出 Token 长度（如 128、512、1K）。"
+    ],
+    "blocking": true,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "F": {
+    "memory_bound": 170,
+    "warnings": [
+      "直接指定并发数时未区分在线用户数；请确认 50 是同时生成请求还是在线用户",
+      "单卡可用 72.0GB 小于总需求，至少需要 170 张；多卡切分还需验证 TP/PP/EP 拓扑与框架支持",
+      "缺少 measured_decode_tps_per_accelerator，无法计算 Decode 吞吐约束",
+      "缺少 measured_prefill_tps_per_accelerator，无法计算 Prefill 吞吐约束",
+      "厂商标称峰值算力/显存带宽不能直接换算 Token/s；必须用实测 Benchmark 校准",
+      "显存下界为 170 张；未在吞吐/SLA 约束下确认，不能作为最终卡数或 SLA 承诺",
+      "缺少 accelerators_per_node，无法计算服务器节点数",
+      "理论下限，未包含 Block 表、对齐、预留与框架实际内存管理开销",
+      "结果为权重存储下限，不含激活、运行时工作区、通信缓冲与 KV Cache"
+    ]
+  },
+  "G": {
+    "recommended": {
+      "engine_id": "mindie",
+      "name": "MindIE",
+      "engine_type": "service_platform",
+      "compatibility_status": "official_supported",
+      "lifecycle_status": "active",
+      "runtime_version": "MindIE Motor 3.2.0 / vLLM-Ascend v0.30.0",
+      "quantization": "BF16",
+      "parallel_mode": "TP/DP/EP",
+      "score": 4.1,
+      "score_breakdown": {
+        "compatibility": 5,
+        "performance": 2,
+        "reliability": 5,
+        "maintainability": 5,
+        "cost": 3,
+        "workload_hint_bonus": 0
+      },
+      "evidence_url": "https://mindie-motor.readthedocs.io/zh-cn/latest/release_note_motor/",
+      "notes": "MindIE Motor 3.2 对接 vLLM-Ascend；新增 SGLang 后端支持（PD 分离）。"
+    },
+    "alternatives": [
+      {
+        "engine_id": "sglang-ascend",
+        "name": "SGLang Ascend",
+        "engine_type": "serving_runtime",
+        "compatibility_status": "vendor_supported",
+        "lifecycle_status": "active",
+        "runtime_version": "CANN 9.2.0 / HDK 26.2.0",
+        "quantization": "BF16",
+        "parallel_mode": "TP/DP/EP",
+        "score": 3.8,
+        "score_breakdown": {
+          "compatibility": 4,
+          "performance": 2,
+          "reliability": 5,
+          "maintainability": 5,
+          "cost": 3,
+          "workload_hint_bonus": 0
+        },
+        "evidence_url": "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation",
+        "notes": "CANN/HDK/TorchNPU/Triton/sgl-kernel-npu 必须按版本表组合，不得跨版本混用。"
+      }
+    ],
+    "rejected": [],
+    "warnings": [
+      "sglang-ascend: 无可复现实测 Benchmark，性能取中性分",
+      "mindie: 无可复现实测 Benchmark，性能取中性分"
+    ],
+    "workload_type": "nvidia_high_throughput",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_sla": null,
+    "hardgate": "passed",
+    "scoring_weights": {
+      "compatibility": 0.3,
+      "performance": 0.2,
+      "reliability": 0.2,
+      "maintainability": 0.15,
+      "cost": 0.15
+    },
+    "note": "兼容性硬门槛通过后按加权评分排序；无实测 Benchmark 的性能分为中性值，不代表 SLA。"
+  },
+  "H": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": null,
+    "missing": [
+      "input_tokens",
+      "output_tokens"
+    ],
+    "unreasonable": [
+      "预算为 0 但存在 SLA 要求，无法同时满足。",
+      "500 以上并发叠加极低延迟目标，需要实测压测确认，不能用理论估算承诺。"
+    ],
+    "conflicts": [],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [
+      "请提供平均输入 Token 长度（如 512、2K、32K）。",
+      "请提供平均输出 Token 长度（如 128、512、1K）。"
+    ],
+    "blocking": true,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "I": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": null,
+    "missing": [],
+    "unreasonable": [],
+    "conflicts": [],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [],
+    "blocking": false,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  },
+  "J": {
+    "model_id": "llama-3.1-70b",
+    "accelerator_id": null,
+    "missing": [],
+    "unreasonable": [],
+    "conflicts": [],
+    "assumptions": [
+      "precision 未指定，初步估算按 BF16 权重 + FP8 KV 处理。",
+      "未提供预算，成本项留空，不生成报价。",
+      "未提供可用服务器数量，节点数为理论建议。"
+    ],
+    "clarification_questions": [],
+    "blocking": false,
+    "note": "blocking=true 表示不应直接给出确定性结论；可给带假设的初步估算。"
+  }
+}

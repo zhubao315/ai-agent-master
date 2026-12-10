@@ -1,0 +1,279 @@
+# 硬件 × 引擎 × 版本 × 量化 × 并行策略 兼容矩阵（V1.2）
+# status: official_supported | vendor_supported | community_supported | experimental | planned | unsupported | unknown
+# 硬门槛：只有 official_supported / vendor_supported / community_supported 可进入 EngineSelector 候选。
+records:
+  - accelerator_id: h200-sxm
+    engine_id: vllm
+    runtime_version: CUDA
+    quantization: "*"
+    parallel_mode: "TP/PP/DP"
+    feature_support: "OpenAI API, Prefix Cache, Continuous Batching, Chunked Prefill"
+    status: official_supported
+    evidence_url: "https://docs.vllm.ai/en/stable/getting_started/installation/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: h200-sxm
+    engine_id: sglang
+    runtime_version: CUDA
+    quantization: "*"
+    parallel_mode: "TP/DP/EP"
+    feature_support: "RadixAttention, Structured Generation"
+    status: official_supported
+    evidence_url: "https://docs.sglang.io/docs/hardware-platforms/overview"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: h200-sxm
+    engine_id: tensorrt-llm
+    runtime_version: CUDA
+    quantization: "FP8/FP4/INT8/INT4"
+    parallel_mode: "TP/PP"
+    feature_support: "Kernel Fusion, In-flight Batching"
+    status: official_supported
+    evidence_url: "https://github.com/NVIDIA/TensorRT-LLM"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+
+  - accelerator_id: h100-sxm
+    engine_id: vllm
+    runtime_version: CUDA
+    quantization: "*"
+    parallel_mode: "TP/PP/DP"
+    status: official_supported
+    evidence_url: "https://docs.vllm.ai/en/stable/getting_started/installation/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: b200-hgx
+    engine_id: vllm
+    runtime_version: CUDA
+    quantization: "*"
+    parallel_mode: "TP/PP/DP"
+    status: official_supported
+    evidence_url: "https://docs.vllm.ai/en/stable/getting_started/installation/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: mi300x
+    engine_id: vllm
+    runtime_version: ROCm
+    quantization: "FP8/AWQ/GPTQ"
+    parallel_mode: "TP/PP"
+    status: official_supported
+    evidence_url: "https://docs.vllm.ai/en/stable/getting_started/installation/gpu/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: mi300x
+    engine_id: sglang
+    runtime_version: ROCm
+    quantization: "FP8/AWQ/MXFP4"
+    parallel_mode: "TP/DP"
+    status: official_supported
+    evidence_url: "https://rocm.docs.amd.com/projects/ai-ecosystem/en/latest/inference/sglang.html"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: ascend-910b
+    engine_id: vllm-ascend
+    runtime_version: CANN
+    quantization: "按版本矩阵"
+    parallel_mode: "TP/DP/EP"
+    status: vendor_supported
+    evidence_url: "https://docs.vllm.ai/projects/ascend/en/main/user_guide/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: ascend-910c
+    engine_id: sglang-ascend
+    runtime_version: "CANN 9.2.0 / HDK 26.2.0"
+    quantization: "MXFP4/MXFP8/AWQ/GPTQ/GGUF/ModelSlim"
+    parallel_mode: "TP/DP/EP"
+    feature_support: "DeepSeek-V4.1 需 5 个特定 sgl-kernel-npu 算子"
+    status: vendor_supported
+    evidence_url: "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+    notes: "CANN/HDK/TorchNPU/Triton/sgl-kernel-npu 必须按版本表组合，不得跨版本混用。"
+
+  - accelerator_id: ascend-910c
+    engine_id: mindie
+    runtime_version: "MindIE Motor 3.2.0 / vLLM-Ascend v0.30.0"
+    quantization: "FP8/MXFP4/MXFP8/AWQ/ModelSlim"
+    parallel_mode: "TP/DP/EP"
+    feature_support: "PD 分离、KV Cache 亲和调度、RAS"
+    status: official_supported
+    evidence_url: "https://mindie-motor.readthedocs.io/zh-cn/latest/release_note_motor/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+
+  - accelerator_id: ascend-950pr
+    engine_id: sglang-ascend
+    runtime_version: "CANN 9.2.0 / HDK 26.2.0 / 950 kernel package"
+    quantization: "MXFP4/MXFP8"
+    parallel_mode: "TP/DP/EP"
+    status: vendor_supported
+    evidence_url: "https://docs.sglang.io/docs/hardware-platforms/ascend-npus/getting-started/installation"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+    notes: "950PR/DT 须装 950 release package；a2/a3 包会在首个 Gemma forward 失败。"
+
+  - accelerator_id: ascend-950dt
+    engine_id: mindie
+    runtime_version: "MindIE Motor 3.2.0"
+    quantization: "按版本矩阵"
+    parallel_mode: "TP/DP/EP"
+    feature_support: "官方称支持 950PR/950DT IPv6 单栈组网"
+    status: vendor_supported
+    evidence_url: "https://www.hiascend.com/en-sg/document/detail/en/mindie/320/wtsnew/MindIE/26.2.0/en/latest_updates.md"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+
+  - accelerator_id: cambricon-mlu370
+    engine_id: magicmind
+    runtime_version: CNToolkit
+    quantization: "INT8/INT4"
+    parallel_mode: "unknown"
+    status: vendor_supported
+    evidence_url: "https://www.cambricon.com/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: D
+    status_note: "仅厂商方向，具体模型与版本待核实。"
+
+  - accelerator_id: kunlunxin-p800
+    engine_id: kunlunxin-native
+    runtime_version: XPU 原生软件栈
+    quantization: "unknown"
+    parallel_mode: "unknown"
+    status: unknown
+    evidence_url: "https://www.kunlunxin.com/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: D
+
+  - accelerator_id: hygon-k200
+    engine_id: hygon-runtime
+    runtime_version: Hygon Runtime
+    quantization: "unknown"
+    parallel_mode: "unknown"
+    status: unknown
+    evidence_url: "https://www.hygon.cn/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: D
+
+  - accelerator_id: moore-s5000
+    engine_id: musa
+    runtime_version: MUSA
+    quantization: "unknown"
+    parallel_mode: "unknown"
+    status: community_supported
+    evidence_url: "https://docs.sglang.io/docs/hardware-platforms/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+    notes: "SGLang 有 Moore Threads 平台页，具体 S5000 支持需核实。"
+
+  - accelerator_id: metax-c500
+    engine_id: mxmaca
+    runtime_version: MXMACA
+    quantization: "unknown"
+    parallel_mode: "unknown"
+    status: unknown
+    evidence_url: "https://www.metax-tech.com/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: D
+
+  - accelerator_id: sophgo-bm1690
+    engine_id: sophon-sdk
+    runtime_version: Sophon SDK / TPU-MLIR
+    quantization: "INT8/INT4"
+    parallel_mode: "unknown"
+    status: vendor_supported
+    evidence_url: "https://www.sophgo.com/"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: D
+
+  - accelerator_id: rtx4090-local
+    engine_id: llama-cpp
+    runtime_version: GGUF/CUDA
+    quantization: "Q4/Q5/Q8"
+    parallel_mode: "CPU/GPU offload"
+    status: official_supported
+    evidence_url: "https://github.com/ggml-org/llama.cpp"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+
+  - accelerator_id: cpu-generic
+    engine_id: llama-cpp
+    runtime_version: CPU
+    quantization: "GGUF Q4/Q5/Q8"
+    parallel_mode: "none"
+    status: official_supported
+    evidence_url: "https://github.com/ggml-org/llama.cpp"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+
+  - accelerator_id: apple-silicon
+    engine_id: mlx-lm
+    runtime_version: MLX
+    quantization: "INT4/INT8/BF16"
+    parallel_mode: "unified memory"
+    status: official_supported
+    evidence_url: "https://github.com/ml-explore/mlx-lm"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+
+  - accelerator_id: cpu-generic
+    engine_id: ollama
+    runtime_version: CPU/GGUF
+    quantization: "GGUF Q4/Q5/Q8"
+    parallel_mode: "model manager"
+    status: community_supported
+    evidence_url: "https://github.com/ollama/ollama"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+    notes: "模型管理与运行体验层，不与底层 Runtime 同口径做性能排名。"
+
+  - accelerator_id: apple-silicon
+    engine_id: ollama
+    runtime_version: Metal/GGUF
+    quantization: "GGUF Q4/Q5/Q8"
+    parallel_mode: "model manager"
+    status: community_supported
+    evidence_url: "https://github.com/ollama/ollama"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: B
+
+  - accelerator_id: h200-sxm
+    engine_id: tgi
+    runtime_version: CUDA
+    quantization: "*"
+    parallel_mode: "TP"
+    status: unsupported
+    evidence_url: "https://github.com/huggingface/text-generation-inference"
+    tested_at: "2026-12-10"
+    last_verified: "2026-12-10"
+    confidence: A
+    notes: "仓库已归档只读，新项目不选。"

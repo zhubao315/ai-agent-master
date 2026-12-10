@@ -1,0 +1,110 @@
+{
+  "mode": "multi_model_shared_cluster",
+  "models": [
+    {
+      "model_id": "llama-3.1-70b",
+      "model_type": "chat",
+      "kind": "generative_llm",
+      "accelerators": 2,
+      "memory_gb": 163.489,
+      "memory_bound_accelerators": 2,
+      "kv_cache_gb": 8.389,
+      "weights_gb": 141.0
+    },
+    {
+      "model_id": "qwen3-32b",
+      "model_type": "chat",
+      "kind": "generative_llm",
+      "accelerators": 1,
+      "memory_gb": 71.868,
+      "memory_bound_accelerators": 1,
+      "kv_cache_gb": 1.468,
+      "weights_gb": 64.0
+    },
+    {
+      "model_id": "qwen3-14b",
+      "model_type": "chat",
+      "kind": "generative_llm",
+      "accelerators": 1,
+      "memory_gb": 32.268,
+      "memory_bound_accelerators": 1,
+      "kv_cache_gb": 1.468,
+      "weights_gb": 28.0
+    },
+    {
+      "model_id": "qwen3-7b-fast",
+      "model_type": "chat",
+      "kind": "generative_llm",
+      "accelerators": 1,
+      "memory_gb": 16.868,
+      "memory_bound_accelerators": 1,
+      "kv_cache_gb": 1.468,
+      "weights_gb": 14.0
+    },
+    {
+      "model_id": "bge-m3",
+      "model_type": "embedding",
+      "kind": "embedding",
+      "memory_gb": 2,
+      "accelerators": 1,
+      "status": "known",
+      "note": "embedding 不走 Decoder KV 公式；需按实际服务/批量窗口实测"
+    },
+    {
+      "model_id": "bge-reranker-v2-m3",
+      "model_type": "reranker",
+      "kind": "reranker",
+      "memory_gb": 2,
+      "accelerators": 1,
+      "status": "known",
+      "note": "reranker 不走 Decoder KV 公式；需按实际服务/批量窗口实测"
+    },
+    {
+      "model_id": "llama-3.1-8b",
+      "model_type": "chat",
+      "kind": "generative_llm",
+      "accelerators": 1,
+      "memory_gb": 19.278,
+      "memory_bound_accelerators": 1,
+      "kv_cache_gb": 1.678,
+      "weights_gb": 16.0
+    }
+  ],
+  "accelerators_known_sum": 8,
+  "accelerators_known_sum_per_model": 8,
+  "memory_known_sum_gb": 307.771,
+  "nodes_known_lower_bound": 1,
+  "resource_isolation": [
+    "按模型/租户/校设置 GPU 池或优先级；独占卡与共卡分开规划",
+    "Embedding/Reranker 常驻小模型与 70B LLM 分池",
+    "主模型 70B、推理模型 32B、业务模型 14B、轻量模型 7B 分级路由",
+    "显存预留、KV Cache 隔离、CPU/内存配额、IO 隔离"
+  ],
+  "scheduling": [
+    "priority classes + max concurrency + per-tenant quotas",
+    "按模型预热；避免频繁 load/unload；空闲模型 unload 与冷启动成本权衡",
+    "Prefix Cache 仅共享可安全复用的系统提示词/教材前缀；跨租户敏感上下文不得共享",
+    "dynamic scaling 受显存碎片、碎片整理、争抢和 KV block 空闲率影响"
+  ],
+  "memory_fragmentation": [
+    "memory fragmentation / 显存碎片：按显存池分池",
+    "定期观察 KV Cache usage + Preemption",
+    "为大模型预留连续显存/权重加载空间"
+  ],
+  "resource_contention": [
+    "Prefill/Decode 争抢",
+    "Embedding 批量任务与 LLM 生成争抢",
+    "图片/视频任务与 LLM 分池"
+  ],
+  "elastic_scaling": [
+    "按 P95/P99 + KV + Queue + Preemption 扩容",
+    "先提高 per-instance concurrency 再加实例，受显存约束",
+    "多模型混合需整机/整卡粒度评估"
+  ],
+  "warnings": [
+    "结果为各模型保守显存下界汇总，不等于共卡可行性",
+    "未实现真实 scheduler、GPU fragmentation 或 perf 仿真",
+    "Embedding/Reranker/视频模型缺显存数据时保持 unknown",
+    "Agent 服务通常调用主 LLM + Embedding + Reranker + 工具，需要按调用链拆分"
+  ]
+}

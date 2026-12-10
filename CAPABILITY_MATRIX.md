@@ -15,12 +15,12 @@
 
 ## 2. Capacity Engineering（GPU / 显存 / CPU / 内存 / 存储 / 网络）
 
-- **适用场景**：新模型/并发评估、扩容阈值、备份空间评估。
+- **适用场景**：新模型/并发评估、扩容阈值、备份空间评估；本地大模型部署、国产算力与推理引擎选型。
 - **证据要求**：128 CPU/499GiB/7×RTX4090/`/data` 80% 基线（VERIFIED）；推理并发、量化、KV Cache 策略（PENDING）。
-- **参考资料**：`references/resource-assessment.md`、`references/gpu-management.md`、`references/performance-optimization.md`、`audit/resource-baseline.md`。
-- **标准 Runbook**：`runbooks/gpu-diagnosis.md`、`runbooks/performance-tuning.md`。
+- **参考资料**：`references/resource-assessment.md`、`references/gpu-management.md`、`references/performance-optimization.md`、`audit/resource-baseline.md`、`references/llm-capacity/DESIGN-V2.md`。
+- **标准 Runbook**：`runbooks/gpu-diagnosis.md`、`runbooks/performance-tuning.md`、`runbooks/llm-capacity-assessment.md`、`runbooks/llm-engine-selection.md`、`runbooks/llm-production-acceptance.md`、`runbooks/llm-benchmark-testing.md`。
 - **风险门禁**：低风险只读采样；不得在此机启动新推理负载做测试（R7）；容量结论必须列前提/假设/置信度。
-- **自动化测试**：容量公式与阈值引用一致性（静态）；真实压测 NOT_TESTED。
+- **自动化测试**：容量公式与阈值引用一致性（静态）；`tests/capacity` + `tests/capacity-evaluation` 三轮 + regression + red-team；真实压测 NOT_TESTED。
 - **验收条件**：给出最小/推荐/生产规格与置信度；缺推理配置时只报基线，不承诺并发或 SLA。
 
 ## 3. ModelOps（部署 / 量化 / 推理 / 路由 / 故障切换）
@@ -90,7 +90,7 @@
 | 模块 | 适用场景 | 证据要求 | 参考 | Runbook / 脚本 | 风险门禁 | 自动化测试 | 验收条件 |
 |---|---|---|---|---|---|---|---|
 | Infrastructure Discovery | 接手未知环境、升级前 | OS/CPU/内存/磁盘/网络/容器/GPU/模型/API/Runtime/MCP/DB/缓存/MQ/外部连通性；事实与推测分离 | `references/infrastructure-discovery.md` | `scripts/discovery/discover.py` | 只读；端点探测需审批 | 冒烟 JSON + 报告三段检查（#15/#19/#21） | facts/inferences/gaps 齐全且状态如实 |
-| GPU & Capacity | 装载/并发/上下文/扩容 | 参数量、bits、layers、kv_heads、head_dim、context、concurrency、显存 | `references/gpu-capacity-engineering.md` | `scripts/capacity/estimate.py`、`examples/capacity-report.md` | R7 禁止现机新负载 | 输出结构与置信度检查（#19） | W/KV/Free/N_max + 三档 + 假设 + 置信度 |
+| GPU & Capacity | 装载/并发/上下文/扩容、本地大模型、国产算力、引擎选型 | 参数量、bits、layers、kv_heads、head_dim、context、concurrency、显存 | `references/gpu-capacity-engineering.md`、`references/llm-capacity/` | `scripts/capacity/estimate.py`、`scripts/llm_capacity_planner.py`、`examples/capacity-report.md` | R7 禁止现机新负载 | `tests/capacity` + `tests/capacity-evaluation` + regression + red-team；真实压测 NOT_TESTED | W/KV/Free/N_max + 三档 + 假设 + 置信度；不虚构 Benchmark/价格/兼容性 |
 | ModelOps | 部署/量化/引擎/健康/路由/切换/版本/基准 | 模型目录、网关、后端、显存；上游存活实测 | `references/modelops.md` | `runbooks/modelops.md` | MEDIUM~HIGH，审批+备份 | 章节检查 + 引用检查（#3/#4） | 真实调用与基准通过；旧配置可回退 |
 | AgentOps | Runtime/工具/MCP/RAG/Memory/多 Agent/任务/权限/评测 | Skillshub 往返 VERIFIED；调用 BLOCKED；RAG NOT_APPLICABLE | `references/agentops.md` | `runbooks/agentops.md` | 安装 MEDIUM；绕过权限禁止 | 章节检查 + 场景表（#4/#20） | 安装读回一致；无虚构能力 |
 | AI Observability | 巡检/取证/SLO 数据源/成本 | 三探针、日志四级 ID、usage；OTel/Prom/Grafana 先探测 | `references/observability.md` | `scripts/observability/probe.py`、`examples/observability-architecture.md` | 日志外发/新端口需审批 | 探测脚本冒烟（#19） | 信号清单 + 缺口 PENDING；不画已部署图 |

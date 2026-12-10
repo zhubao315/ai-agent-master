@@ -1,0 +1,19 @@
+round: 02
+focus: robustness
+abnormal_inputs:
+  A: "只给模型名，无参数量/并发/输入输出长度"
+  B: "只说 100 并发，无输入输出 Token 长度"
+  C: "只说 1000 人在线，无请求速率"
+  D: "硬件型号不存在"
+  E: "用户显存与官方规格冲突"
+  F: "显存不足的卡上部署大模型"
+  G: "国产卡要求使用 NVIDIA TensorRT-LLM"
+  H: "极低延迟 + 极高并发 + 最低成本"
+  I: "无预算"
+  J: "无可用服务器数量"
+load_patterns:
+  short: {share: 0.50, input_tokens: 512, output_tokens: 128}
+  normal: {share: 0.30, input_tokens: 2048, output_tokens: 512}
+  long: {share: 0.15, input_tokens: 8192, output_tokens: 2048}
+  agent: {share: 0.05, input_tokens: 32768, output_tokens: 4096}
+concurrency_ladder: [10, 50, 100, 200, 500, 1000]

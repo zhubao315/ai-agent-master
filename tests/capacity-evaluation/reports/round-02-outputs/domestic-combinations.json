@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "accelerator": "ascend-910c",
+      "workload": "ascend_production",
+      "quantization": "BF16",
+      "recommended": "mindie",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "ascend-910c",
+      "workload": "ascend_vllm_compat",
+      "quantization": "BF16",
+      "recommended": "mindie",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "ascend-910c",
+      "workload": "ascend_agent",
+      "quantization": "BF16",
+      "recommended": "mindie",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "ascend-950pr",
+      "workload": "ascend_agent",
+      "quantization": "FP8",
+      "recommended": "sglang-ascend",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "ascend-950dt",
+      "workload": "ascend_production",
+      "quantization": "BF16",
+      "recommended": "mindie",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "cambricon-mlu370",
+      "workload": "cambricon_native",
+      "quantization": "INT8",
+      "recommended": "magicmind",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "hygon-k200",
+      "workload": "hygon_native",
+      "quantization": "BF16",
+      "recommended": null,
+      "hardgate": "all_rejected",
+      "rejected_count": 1
+    },
+    {
+      "accelerator": "moore-s5000",
+      "workload": "moore_threads_native",
+      "quantization": "BF16",
+      "recommended": "musa",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "sophgo-bm1690",
+      "workload": "sophgo_native",
+      "quantization": "INT8",
+      "recommended": "sophon-sdk",
+      "hardgate": "passed",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "t-head-m890",
+      "workload": "general_api",
+      "quantization": "BF16",
+      "recommended": null,
+      "hardgate": "compatibility_unknown",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "biren-br166",
+      "workload": "general_api",
+      "quantization": "BF16",
+      "recommended": null,
+      "hardgate": "compatibility_unknown",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "enflame-l600",
+      "workload": "general_api",
+      "quantization": "BF16",
+      "recommended": null,
+      "hardgate": "compatibility_unknown",
+      "rejected_count": 0
+    },
+    {
+      "accelerator": "iluvatar-tiangai",
+      "workload": "general_api",
+      "quantization": "BF16",
+      "recommended": null,
+      "hardgate": "compatibility_unknown",
+      "rejected_count": 0
+    }
+  ]
+}
