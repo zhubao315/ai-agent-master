@@ -1,6 +1,6 @@
 # 环境基线
 
-> **证据状态**：已验证（2026-11-24 实读 `nvidia-smi` / `free` / `df` / `docker ps` / `systemctl`，见 `audit/resource-baseline.md` 与 `audit/services.md`）｜代码推导（随包文档版本基线）｜待确认（内核小版本、驱动精确版本、License 后续状态）｜不适用（无）。
+> **证据状态**：已验证（2026-11-24 资源实读；2026-12-14 平台升级与验收，见 `audit/platform-upgrade-0.10.0-20261214.md`）｜代码推导（随包文档版本基线）｜待确认（内核小版本、驱动精确版本、License 状态）｜不适用（无）。
 >
 > 采集只读；禁止在基线上直接做变更。每次任务先复核，数据会漂移。
 
@@ -24,12 +24,13 @@
 
 ## 3. 产品运行时版本（已验证）
 
-- 版本：**0.9.3**
-- 主镜像：`ai-agent:20261121.1795273330-amd64`，源码 `3744b6aa…`
-- 五容器：server/docx-rewriter 同主镜像；edge `caddy:2.11.9-alpine`；onlyoffice `onlyoffice-agent:9.4.0-session.16-r5-fonts3-amd64`；quse `quse-gateway:1.0.24-20260911.1789148529-amd64`
-- 数据库迁移：`021_async_invocation_actor`（代码推导，随包文档）
-- 平台基础：`20261109.standard.2`（20 项共享软件，代码推导）
-- License：active，到期 2026-11-28（实测，需按当前日期复核）
+- 版本：**0.10.0**（当前主镜像补丁 **0.10.0.3**，2026-12-14 实机升级）
+- 主镜像：`ai-agent:20261210.1796932157-amd64`，源码 `64c9861b…`（完整包程序 `20261209.1796843355`，源码 `c63d8c85…`）
+- 五容器：server/docx-rewriter 同主镜像；edge `caddy:2.11.9-alpine`；onlyoffice `onlyoffice-agent:9.4.0-session.16-r8-fonts3-amd64`；quse `quse-gateway:1.0.24-20260911.1789148529-amd64`
+- 数据库：`022_workspace_project_registry`（由 `021_async_invocation_actor` 迁移，`PRAGMA quick_check = ok`）
+- 平台基础：`20261210.standard.1`（24 项：9 应用 / 11 Node / 4 Python）
+- `sandbox-execd` v2 单守护进程；内置 Skill / Agent 与 6 类 Copilot；20 坐席默认基线
+- License：2026-11-24 实测 active / 到期 2026-11-28；**现已过期，状态待确认**，变更前须重新核对
 
 ## 4. 关键路径（已验证）
 

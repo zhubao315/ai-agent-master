@@ -4,7 +4,7 @@
 > 高风险操作门禁：安装/覆盖/删除私有技能须审批，先备份旧 content 与 contentHash，先 dry-run 预演；未经审批不得执行。
 
 ## 1 适用版本
-- Product **0.9.3**（主镜像 `ai-agent:20261121.1795273330-amd64`）；平台原生 Skillshub 支持标准 Agent Skills 的 `SKILL.md`（含 `name` + `description` YAML frontmatter）。
+- Product **0.10.0 / 0.10.0.3**（主镜像 `ai-agent:20261210.1796932157-amd64`）；平台原生 Skillshub 支持标准 Agent Skills 的 `SKILL.md`（含 `name` + `description` YAML frontmatter）。
 - 已验证：`POST /api/skillshub/private/upload`（JSON `content` 或 multipart ZIP）往返成功；无 frontmatter 的纯文本被拒（400）。
 
 ## 2 操作环境

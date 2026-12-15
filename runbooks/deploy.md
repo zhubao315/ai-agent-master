@@ -1,15 +1,15 @@
-# 产品新实例部署（0.9.3 同宿主双引擎）
+# 产品新实例部署（0.10.0 / 0.10.0.3 同宿主双引擎）
 
 > 证据：`content/docs/deploy-ops/deploy/{main,prepare,single-instance,tools}/_index.md`、`audit/{architecture,resource-baseline,risk-register}.md`。生产默认只读；新装为高风险写入，须审批、先 dry-run、备份后再执行不可逆步骤。
 
 ## 1 适用版本
-- Product **0.9.3**：主镜像 `20261121.1795273330-amd64`（源提交 `3744b6aa…`）；ONLYOFFICE `9.4.0-session.16-r5-fonts3`；Caddy `2.11.4-alpine`；Quse `1.0.24-20260911.1789148529`；数据库 `021_async_invocation_actor`。
-- CLI：Image 0.5.52 / Deploy 0.6.20 / Software 0.8.0；平台基础 `20261109.standard.2`（20 项）；客户端与共享 CLI 0.2.42。
-- TencentOS Server 4 离线介质**仍为 0.8.8 基线**（内含 0.9.0 主程序包），没有 0.9.3 离线介质；需按升级路径另行更新主镜像。
+- Product **0.10.0** + 主镜像补丁 **0.10.0.3**：主镜像 `20261210.1796932157-amd64`（源提交 `64c9861b…`）；ONLYOFFICE `9.4.0-session.16-r8-fonts3`（r14 插件）；Caddy `2.11.4-alpine`（现场可为更高小版本）；Quse `1.0.24-20260911.1789148529`；数据库 `022_workspace_project_registry`。
+- CLI：Image 0.5.54 / Deploy 0.6.22 / Software 0.8.0；平台基础 `20261210.standard.1`（24 项）；客户端与共享 CLI 0.2.42。
+- TencentOS Server 4 离线介质**仍为 0.8.8 基线**（内含 0.9.0 主程序包），没有 0.10.0 TencentOS 4 离线介质；需按升级路径另行更新主镜像。
 
 ## 2 操作环境
 - 一台 Linux 宿主、两个**独立 dockerd**：主引擎 `default`（socket `/var/run/docker.sock`）跑 edge / ai-agent / onlyoffice / quse-gateway；Sandbox 引擎 socket `/run/docker-sandbox/api/docker.sock` 跑 Workspace，独立 containerd `/run/containerd-sandbox/containerd.sock`。
-- 示例变量：`DELIVERY=/data/handoffs/0.9.3`、`INSTANCE_ID=ai9059`、`INSTANCE_ROOT=/data/ai-agent-$INSTANCE_ID`、`INSTANCE_CONFIG=$INSTANCE_ROOT/config/deployment.env`；端口方案 9059–9063（示例，可整体平移）。
+- 示例变量：`DELIVERY=/data/handoffs/0.10.0`、`INSTANCE_ID=ai9059`、`INSTANCE_ROOT=/data/ai-agent-$INSTANCE_ID`、`INSTANCE_CONFIG=$INSTANCE_ROOT/config/deployment.env`；端口方案 9059–9063（示例，可整体平移）。
 
 ## 3 风险等级
 - **高**：会写 daemon.json / systemd 单元 / 双引擎网络；改 `data-root` 或存储后端会让现有容器「幽灵化」；`/data` 已用 80%，空间紧张（R5）；事件加固期间变更需审批（R4）。
@@ -36,13 +36,13 @@
 ```bash
 # ① 只体检，不改动（dry-run 等价动作）
 bash ai-agent-new-instance.sh --instance-id ai9059 --ip <部署IP> \
-  --delivery /data/handoffs/0.9.3 --check-only
+  --delivery /data/handoffs/0.10.0 --check-only
 # ② 交付包校验
-sha256sum -c ai-agent-product-0.9.3-linux-amd64.tar.sha256
+sha256sum -c ai-agent-product-0.10.0-linux-amd64.tar.sha256
 (cd "$DELIVERY" && sha256sum -c SHA256SUMS)      # 227 项
 # ③ 平台基础（Sandbox 引擎）
 DOCKER_CONTEXT=ai-agent-sandbox ai-agent-image base apply \
-  --file "$DELIVERY/platform/amd64/platform-base-20261109.standard.2-amd64.tar" \
+  --file "$DELIVERY/platform/amd64/platform-base-20261210.standard.1-amd64.tar" \
   --base-image "$DELIVERY"/images/amd64/ai-agent-sandbox/*.tar \
   --deployment "$INSTANCE_ID" --runtime-root "$INSTANCE_ROOT/runtime"
 # ④ 配置 + 安装（主引擎）

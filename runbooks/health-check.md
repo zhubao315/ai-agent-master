@@ -3,7 +3,7 @@
 > 证据：`audit/services.md`、`audit/resource-baseline.md`、`content/docs/deploy-ops/ops/daily/_index.md`、`content/docs/deploy-ops/deploy/main/_index.md` §6。本 runbook **只读**，不改变任何状态；发现异常转入 incident-response.md。
 
 ## 1 适用版本
-- Product 0.9.3（主镜像 `20261121.1795273330-*`）；5 个容器全部 healthy/Up 为已知健康基线（2026-11-24 实测）。
+- Product 0.10.0 / 0.10.0.3（主镜像 `20261210.1796932157-*`）；5 个容器全部 healthy/Up 为已知健康基线（2026-11-24 实测）。
 - 文档站 9090 为 Hugo，不是产品入口；产品入口 38060（公网）/ 8060（内网）。
 
 ## 2 操作环境
@@ -48,7 +48,7 @@ docker logs --tail 50 ai-agent-dev-a-next-server
 ```
 
 ## 8 预期结果
-- `phase=installed`、`pending=null`、`sandboxError=null`；平台基础 `20261109.standard.2`（20 项）。
+- `phase=installed`、`pending=null`、`sandboxError=null`；平台基础 `20261210.standard.1`（24 项）。
 - 5 容器 Up/healthy；两引擎 ID 与 DockerRootDir 不同（`/data/docker` vs `/data/docker-sandbox`）。
 - 三探针 200/true；License active；无新增 error 级事件。
 - 资源基线（2026-11-24 实测，用于对比）：内存 499 GiB 总 / 408 GiB 已用；`/data` 1.8T 已用 1.3T（80%）；GPU 7× RTX 4090（每卡 49140 MiB），部分卡显存 >47 GiB、利用率 0%。

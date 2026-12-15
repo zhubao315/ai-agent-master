@@ -6,7 +6,7 @@
 
 ## 1 适用版本
 
-- Product 0.9.3（见 `manifest.yaml#compatibility`）；场景适用于该版本的平台/模型/Sandbox 边界。
+- Product 0.10.0 / 0.10.0.3（见 `manifest.yaml#compatibility`）；场景适用于该版本的平台/模型/Sandbox 边界。
 - 不适用：未取得证据的其它平台版本；GDMP 平台（属 `gdmp-master`）。
 
 ## 2 操作环境

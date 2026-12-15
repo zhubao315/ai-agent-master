@@ -3,7 +3,7 @@
 > 证据：references/llm-capacity/DESIGN.md、formulas/capacity-formulas.md、models/model-catalog.yaml、hardware/hardware-catalog.yaml、frameworks/compatibility-matrix.yaml、sources/update_sources.yaml；审计 audit/llm-capacity-upgrade-audit.md。纯离线计算；R7 禁止在现机启动推理负载压测。
 
 ## 1 适用版本
-- 技能 ≥2.1.0；平台兼容性仍以 0.9.3 为已验证基线，其他版本只作推断。
+- 技能 ≥2.1.0；平台兼容性当前基线为 0.10.0 / 0.10.0.3（0.9.3 为历史基线，容量估算结论沿用），其它版本只作推断。
 
 ## 2 操作环境
 - Python ≥3.10，项目 PyYAML 依赖；`python3 scripts/llm_capacity_planner.py --help`。

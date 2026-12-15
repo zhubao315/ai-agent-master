@@ -20,7 +20,7 @@
 - **结论**：平台原生支持标准 Agent Skills 格式 SKILL.md（解析在 API/服务端完成），无需适配层。
 - 安装位置（实测返回）：`/data/ai-agent-next/runtime/skillshub/users/me/myskills/<skillName>`。
 
-## 3. 管理 API（来自 0.9.3 随包 OpenAPI，已验证存在）
+## 3. 管理 API（来自 0.10.0 随包 OpenAPI，0.9.3 同款接口，已验证存在）
 
 - `POST /api/skillshub/private/upload`（multipart ZIP 或 JSON `content`）
 - `POST /api/admin/skills`、`PUT/DELETE /api/admin/skills/{skillName}`

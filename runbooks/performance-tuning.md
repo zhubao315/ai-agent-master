@@ -3,7 +3,7 @@
 > 证据：`audit/resource-baseline.md`、`audit/architecture.md`、`audit/risk-register.md` R7、`content/docs/deploy-ops/deploy/main/_index.md` §4.2、`content/docs/deploy-ops/deploy/capacity/ops/_index.md`、`content/docs/deploy-ops/deploy/tools/_index.md`。调优属变更：须审批、测试环境验证、先备份再改；本机不新增测试负载（R7）。
 
 ## 1 适用版本
-- Product 0.9.3；配置入口：`${AI_AGENT_DATA_ROOT}/config/ai-agent.env`（由 `config-agent KEY=VALUE` 维护，`KEY=default` 恢复出厂）、`onlyoffice.env`、`quse-gateway.env`；`deployment.env` 改动需重新 `apply`。
+- Product 0.10.0；配置入口：`${AI_AGENT_DATA_ROOT}/config/ai-agent.env`（由 `config-agent KEY=VALUE` 维护，`KEY=default` 恢复出厂）、`onlyoffice.env`、`quse-gateway.env`；`deployment.env` 改动需重新 `apply`。
 - 端口/探针合同：`/api/health` 每 30s、失败重试 3 次；quse `/health`；onlyoffice `/healthcheck`。
 
 ## 2 操作环境

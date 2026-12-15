@@ -3,7 +3,7 @@
 > 证据：`audit/architecture.md`、`audit/dependencies.md`、`content/docs/deploy-ops/local-model-deploy/_index.md`、`content/docs/deploy-ops/local-model-deploy/gpustack/_index.md`、`content/docs/deploy-ops/ops/troubleshooting/_index.md`。模型配置为变更，须审批；模型服务变更不得在已满负载的卡上新起测试负载（R7）。
 
 ## 1 适用版本
-- Product 0.9.3；平台「模型管理」入口 `/pages/models-admin`、`/pages/my-models`。
+- Product 0.10.0；平台「模型管理」入口 `/pages/models-admin`、`/pages/my-models`。
 - 本地模型网关（文档实测 2026-11-11）：统一入口 `http://192.168.1.3:808/v1`（外网 `219.142.87.233:808/v1`），五个统一模型名：`qwen3.8-flash-next`、`minimax-h3-image`、`qwen-image-2.1`、`moss-image`、`laya`。
 
 ## 2 操作环境

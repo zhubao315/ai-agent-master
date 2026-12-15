@@ -4,7 +4,7 @@
 
 ## 1 适用版本
 
-- Product 0.9.3（见 `manifest.yaml#compatibility`）；Skillshub 原生 SKILL.md 格式已实测往返成功。
+- Product 0.10.0 / 0.10.0.3（见 `manifest.yaml#compatibility`）；Skillshub 原生 SKILL.md 格式已实测往返成功。
 - 真实会话调用仍 BLOCKED；本 runbook 的调用验收步骤在模型服务恢复后执行。
 
 ## 2 操作环境

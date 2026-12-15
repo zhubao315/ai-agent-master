@@ -38,7 +38,7 @@ DOCKER_CONTEXT=default ai-agent-deploy restore /data/ai-agent/backups/<备份目
 | 技能 | `/data/ai-agent-next/runtime/public-skills/records/*.json`、`runtime/skillshub/users/.../myskills/`（已验证） |
 | ONLYOFFICE | 卷 `postgresql` / `rabbitmq` / `redis` / `fonts`（保留卷不重建） |
 | Quse / 导出物 / Caddy | quse-gateway-data、exports、caddy-data 卷或目录 |
-| 平台基础 | `platform-base-20261109.standard.2` 归档单独保留 |
+| 平台基础 | `platform-base-20261210.standard.1`（0.9.3 历史基线为 `20261109.standard.2`）归档单独保留 |
 
 ## 4. 迁移场景的停服一致副本（代码推导）
 

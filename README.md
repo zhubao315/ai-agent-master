@@ -6,23 +6,23 @@
 </p>
 
 <p align="center">
-  <img alt="Skill" src="https://img.shields.io/badge/skill-ai--agent--master%20v2.1.0-7c3aed?style=flat-square">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-AI--Agent%200.9.3-2563eb?style=flat-square">
+  <img alt="Skill" src="https://img.shields.io/badge/skill-ai--agent--master%20v2.2.0-7c3aed?style=flat-square">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-AI--Agent%200.10.0-2563eb?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-6b7280?style=flat-square">
 </p>
 
 ## 一条命令安装
 
 ```bash
-npm install -g github:zhubao315/ai-agent-master#skill-v2.1.0
+npm install -g github:zhubao315/ai-agent-master#skill-v2.2.0
 ai-agent-master                      # 安装/升级到 ~/.config/opencode/skills
 ai-agent-master --check-only         # 只校验
 ai-agent-master --dry-run            # 预演安装目标，不写入
 ai-agent-master --uninstall          # 卸载
 ```
 
-免安装运行：`npx github:zhubao315/ai-agent-master#skill-v2.1.0`
-历史标签 `skill-v1.0.0`、`skill-v1.1.0` 保留；资产归档于 `releases/`，tag 不改写。
+免安装运行：`npx github:zhubao315/ai-agent-master#skill-v2.2.0`
+历史标签 `skill-v1.0.0`、`skill-v1.1.0`、`skill-v2.0.0`、`skill-v2.1.0` 保留；资产归档于 `releases/`，tag 不改写。
 
 ## 专业模块
 

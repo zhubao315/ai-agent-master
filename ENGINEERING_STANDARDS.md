@@ -1,6 +1,6 @@
 # 工程标准（ai-agent-master）
 
-> 版本：1.0 · 生效版本：`skill v1.1.0` · 适用边界：本技能包是 AI-Agent 产品的**运维知识/安装技能**，不是产品源码仓库；生产默认只读。
+> 版本：1.1 · 生效版本：`skill v2.2.0` · 适用边界：本技能包是 AI-Agent 产品的**运维知识/安装技能**，不是产品源码仓库；生产默认只读。
 > 本文件是证据口径、流程门禁与验证状态的唯一标准；`SKILL.md` 与 `manifest.yaml` 中的相关字段必须与之保持一致。
 
 ## 1. Evidence Ledger（证据账本）
@@ -102,7 +102,7 @@ FDE = **Facts / Decisions / Evidence**。上下文必须包含：
 
 1. 未列入矩阵的组合一律 `PENDING`，禁止高风险操作。
 2. 平台版本与技能版本独立演进；升级平台不意味着技能已验证。
-3. 当前基线：skill 1.0.0/1.1.0 × platform 0.9.3（VERIFIED，证据 `audit/platform-audit.md`）；其它版本 PENDING。
+3. 当前基线：skill 2.2.0 × platform 0.10.0 / 0.10.0.3（平台升级 VERIFIED，证据 `audit/platform-upgrade-0.10.0-20261214.md`；技能运行时在该平台版本上未复测 → PENDING）。历史基线 skill 1.x/2.0/2.1 × platform 0.9.3 见 `audit/platform-audit.md`；其它版本 PENDING。
 4. 技能包自身升级：安装采用 `overwrite=true`，升级前必须记录旧 `contentHash` 并保留旧介质以便回滚；历史 tag `skill-v1.0.0` 不得改写。
 
 ## 7. Validation Framework（自动化验证）

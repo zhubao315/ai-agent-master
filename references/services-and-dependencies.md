@@ -21,7 +21,7 @@
 - systemd：`docker-sandbox.service`、`containerd-sandbox.service`、`ai-agent-sandbox-proxy.service`。
 - socket：`/run/docker-sandbox/api/docker.sock`（只读挂入 Server）。
 - 网络：`ai-agent-dev-a-next-sandbox-net`（172.30.240.0/24），网桥脚本 `/usr/local/libexec/ai-agent-sandbox-network`。
-- Workspace / Browser Runtime 按需创建；`ai-agent-image base apply` 装入平台基础 `20261109.standard.2`（20 项共享软件）。
+- Workspace / Browser Runtime 按需创建；`ai-agent-image base apply` 装入平台基础 `20261210.standard.1`（24 项共享软件）。
 
 ## 3. systemd 单元（已验证）
 

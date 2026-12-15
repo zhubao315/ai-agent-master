@@ -4,7 +4,7 @@
 
 ## 1 适用版本
 
-- 适用于 Product 0.9.3（见 `manifest.yaml#compatibility`）的生产事件；知识包自身问题按 Release Notes 回滚流程。
+- 适用于 Product 0.10.0 / 0.10.0.3（见 `manifest.yaml#compatibility`）的生产事件；知识包自身问题按 Release Notes 回滚流程。
 - SEV1/SEV2 必须复盘；SEV3 可选；SEV4 记录即可（ASSUMED 分级，须 owner 确认）。
 
 ## 2 操作环境

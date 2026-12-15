@@ -3,7 +3,7 @@
 > 证据：`audit/risk-register.md` R3/R4、`audit/services.md`、`content/docs/deploy-ops/deploy/main/_index.md` §6.2、`content/docs/deploy-ops/ops/{daily,troubleshooting}/_index.md`、`content/docs/user-guide/features/tools/_index.md`。生产默认只读；变更须审批、先 dry-run、备份后执行。
 
 ## 1 适用版本
-- Product 0.9.3；事件加固单元 `ai-agent-incident-containment-20261115.service` 处于 **active/exited**，是现场安全边界，**不得擅自停用**。
+- Product 0.10.0；事件加固单元 `ai-agent-incident-containment-20261115.service` 处于 **active/exited**，是现场安全边界，**不得擅自停用**。
 - 加固影响：管理端 `GET /api/admin/tools/extensions` 与 `GET /api/admin/tools/mcp/settings` 返回 403、`errorCode: CUSTOM_TOOL_MANAGEMENT_DISABLED`；Workspace 内已启用工具的调用不受影响。
 
 ## 2 操作环境

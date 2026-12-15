@@ -1,4 +1,4 @@
-# 平台架构（AI-Agent Product 0.9.3）
+# 平台架构（AI-Agent Product 0.10.0）
 
 > **证据状态**：已验证（运行实例、Caddyfile、systemd 实测，2026-11-24）｜代码推导（站点随包文档 `architecture/system`、`architecture/why-dual-engine`）｜待确认（推理框架具体类型、源码级结构）｜不适用（产品源码走读）。
 >
@@ -25,13 +25,13 @@
 
 | 容器 | 镜像 | 状态 |
 |---|---|---|
-| `ai-agent-dev-a-next-server` | `ai-agent:20261121.1795273330-amd64` | Up (healthy) |
-| `ai-agent-dev-a-next-docx-rewriter` | `ai-agent:20261121.1795273330-amd64` | Up (healthy) |
+| `ai-agent-dev-a-next-server` | `ai-agent:20261210.1796932157-amd64` | Up (healthy) |
+| `ai-agent-dev-a-next-docx-rewriter` | `ai-agent:20261210.1796932157-amd64` | Up (healthy) |
 | `ai-agent-dev-a-next-edge` | `caddy:2.11.9-alpine`（运行时实测；随包文档写 `2.11.4-alpine`，**待确认**） | Up |
-| `ai-agent-dev-a-next-onlyoffice` | `onlyoffice-agent:9.4.0-session.16-r5-fonts3-amd64` | Up (healthy) |
+| `ai-agent-dev-a-next-onlyoffice` | `onlyoffice-agent:9.4.0-session.16-r8-fonts3-amd64` | Up (healthy) |
 | `ai-agent-dev-a-next-quse-gateway` | `quse-gateway:1.0.24-20260911.1789148529-amd64` | Up (healthy) |
 
-当前构建：**0.9.3 / 20261121.1795273330，源码 `3744b6aa…`**，运行时已验证。
+当前构建：**0.10.0 / 20261209.1796843355（源码 `c63d8c85…`），主镜像补丁 0.10.0.3 / 20261210.1796932157（源码 `64c9861b…`）**，运行时已验证。
 
 ## 4. 分层职责（代码推导）
 

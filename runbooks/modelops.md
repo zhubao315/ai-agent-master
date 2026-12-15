@@ -4,7 +4,7 @@
 
 ## 1 适用版本
 
-- Product 0.9.3（见 `manifest.yaml#compatibility`）；模型目录 `/pages/models-admin`、`GET /api/admin/models`；本地网关统一入口由现场配置注入。
+- Product 0.10.0 / 0.10.0.3（见 `manifest.yaml#compatibility`）；模型目录 `/pages/models-admin`、`GET /api/admin/models`；本地网关统一入口由现场配置注入。
 - 推理框架类型与启动参数未取得证据 → PENDING，不作源码级断言。
 
 ## 2 操作环境

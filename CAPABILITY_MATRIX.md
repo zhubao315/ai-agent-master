@@ -70,7 +70,7 @@
 - **参考资料**：`references/lifecycle-governance.md`、`references/upgrade-guide.md`、`references/rollback-guide.md`、`references/backup-restore.md`。
 - **标准 Runbook**：`runbooks/upgrade.md`、`runbooks/rollback.md`、`runbooks/install.md`。
 - **风险门禁**：HIGH；全量备份 + 测试环境演练 + 两服务分步 + 逐项验收；禁止 `down -v`。
-- **自动化测试**：门禁标记与版本五处一致（静态）；真实升级/回滚 NOT_TESTED。
+- **自动化测试**：门禁标记与版本五处一致（静态）；真实升级 VERIFIED（`audit/platform-upgrade-0.10.0-20261214.md`）；真实回滚 NOT_TESTED。
 - **验收条件**：每阶段有证据与记录；PENDING 项未被当作通过；未演练项标记 NOT_TESTED。
 
 ## 8. Agent Evaluation（任务成功率 / 工具成功率 / 延迟 / 成本 / 接管率）

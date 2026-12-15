@@ -3,7 +3,7 @@
 > 证据：`content/docs/deploy-ops/deploy/{main,single-instance}/_index.md`、`audit/services.md`、`content/docs/deploy-ops/deploy/special/fonts/_index.md`、`content/docs/DEPLOYMENT.md`。生产默认只读；重启属变更，须审批并先确认影响范围。
 
 ## 1 适用版本
-- Product 0.9.3（`ai-agent:20261121.1795273330-*`）；主引擎 5 容器：`ai-agent-dev-a-next-{server,edge,onlyoffice,quse-gateway,docx-rewriter}`（名称中的实例 ID 以现场为准）。
+- Product 0.10.0 / 0.10.0.3（`ai-agent:20261210.1796932157-*`）；主引擎 5 容器：`ai-agent-dev-a-next-{server,edge,onlyoffice,quse-gateway,docx-rewriter}`（名称中的实例 ID 以现场为准）。
 - systemd：`docker-sandbox.service`、`containerd-sandbox.service`、`ai-agent-sandbox-proxy.service`、`ai-agent-hugo.service`；`ai-agent-incident-containment-20261115.service`（active/exited，禁止停用）。
 
 ## 2 操作环境

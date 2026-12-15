@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.2.0 (2026-12-15)
+
+### Changed
+
+- 平台基线从 0.9.3 适配到 **Product 0.10.0 + 0.10.0.3 主镜像补丁**：程序 `20261210.1796932157`、数据库 `022_workspace_project_registry`、平台基础 `20261210.standard.1`（24 项）、ONLYOFFICE `9.4.0-session.16-r8-fonts3`（r14 插件）、CLI Deploy 0.6.22 / Image 0.5.54 / Software 0.8.0。
+- `runbooks/upgrade.md`、`runbooks/rollback.md`、`references/{upgrade-guide,rollback-guide,environment-baseline,deployment-guide,platform-architecture}.md` 按 2026-12-14 本地实例实机升级过程重写；保留 0.9.3 历史路径说明。
+- `manifest.yaml` 兼容矩阵新增 2.2.0 × 0.10.0（DOCUMENTED：平台升级 VERIFIED、技能运行时复测 PENDING），证据账本新增 EV-20261214-01/02。
+
+### Added
+
+- `audit/platform-upgrade-0.10.0-20261214.md`：0.9.3 → 0.10.0/0.10.0.3 的实测证据（备份、DB 迁移、健康检查、ONLYOFFICE 验收、已知 `edge.endpoint.crt-policy` 差异、回退点）。
+- `RELEASE-NOTES-V2.2.0.md`：本版本发布说明。
+- 维护 CLI 依赖离线解析步骤（包内 `host-tools/npm-cache`，解决 `ajv` 等缺失）。
+
+### Known Limitations
+
+- 技能在 0.10.0 上的上传/发现/工作空间加载尚未复测 → PENDING，需授权后重跑 `install-verification.md`。
+- `agent_invocation` 仍 BLOCKED；`verify --scope all` 的 `edge.endpoint.crt-policy` 为升级前已存在的策略差异，不作为回归。
+
+
 ## 2.1.0 (2026-12-10)
 
 ### Added

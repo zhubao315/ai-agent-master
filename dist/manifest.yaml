@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 2.1.0
+skill_version: 2.2.0
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -49,10 +49,14 @@ target:
     - https://192.168.1.3:8060/
 
 compatibility:
-  supported_versions: "0.9.3（其它版本待验证）"
-  verified_version: "0.9.3"
-  verified_build: "20261121.1795273330"
-  verified_onlyoffice: "9.4.0-session.16-r5-fonts3"
+  supported_versions: "0.10.0（含 0.10.0.3 主镜像补丁；0.9.3 为历史基线，其它版本待验证）"
+  verified_version: "0.10.0"
+  verified_build: "20261210.1796932157"
+  verified_onlyoffice: "9.4.0-session.16-r8-fonts3"
+  verified_patch: "0.10.0.3"
+  verified_database: "022_workspace_project_registry"
+  verified_platform_base: "20261210.standard.1"
+  verified_cli: "Deploy 0.6.22 / Image 0.5.54 / Software 0.8.0"
 
 source:
   repository: https://github.com/zhubao315/ai-agent-master.git
@@ -76,6 +80,8 @@ validation:
   workspace_load: "PASS - installed via POST /api/v2/workspaces initialSkills; /skills/status showed synced + matching contentHash; temp workspace deleted"
   agent_invocation: "BLOCKED - POST /api/invoke returned HTTP 400: model upstream unreachable (192.168.1.3:18087 connection refused); not a skill defect"
   remaining: "Re-run /api/invoke after the configured model service is restored; do not mark as verified before that."
+  platform_upgrade: "VERIFIED - local dev-a-next 0.9.3 -> 0.10.0 + 0.10.0.3 on 2026-12-14; DB 021->022, ONLYOFFICE r5->r8, 4 services healthy; see audit/platform-upgrade-0.10.0-20261214.md"
+  runtime_on_010: "PENDING - skill install/discovery/workspace-load not re-run after platform upgrade; requires authorized re-test"
 
 constraints:
   production_readonly_by_default: true
@@ -84,7 +90,7 @@ constraints:
 
 fde_context:
   facts:
-    - "Product 0.9.3 verified via runtime audit (audit/platform-audit.md)"
+    - "Product 0.10.0 / 0.10.0.3 verified via local upgrade 2026-12-14 (audit/platform-upgrade-0.10.0-20261214.md)"
     - "Doc site 9090 is Hugo, not the product backend (audit/platform-audit.md)"
     - "Native Skillshub SKILL.md roundtrip verified (audit/skill-runtime-audit.md)"
   decisions:
@@ -97,6 +103,22 @@ fde_context:
     - "agent_invocation: BLOCKED - real invocation not yet verified; see validation.remaining"
 
 evidence_ledger:
+  - id: EV-20261214-01
+    claim: "Local instance upgraded from 0.9.3 to 0.10.0 + 0.10.0.3 with DB 022 and ONLYOFFICE r8-fonts3"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.0-20261214.md", "installed-state.json productVersion=0.10.0"]
+    captured_at: "2026-12-14"
+    review_by: "on platform version change"
+    owner: platform-ops
+    confidence: high
+  - id: EV-20261214-02
+    claim: "verify --scope all reports edge.endpoint.crt-policy FAIL (/crt/root.crt 200) as a pre-existing policy difference, not an upgrade regression"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.0-20261214.md"]
+    captured_at: "2026-12-14"
+    review_by: "on edge policy change"
+    owner: platform-ops
+    confidence: high
   - id: EV-20261124-01
     claim: "9090 is a Hugo doc site, product endpoints are 38060/8060"
     status: VERIFIED
@@ -165,6 +187,11 @@ compatibility_matrix:
     status: VERIFIED
     evidence: "same runtime baseline preserved; tests/capacity-evaluation reports; npm test FAIL=0; remote CI recheck on release"
     notes: "MINOR LLM Capacity Planner upgrade; no product changes; real Benchmark/production readiness NOT_TESTED; agent invocation BLOCKED"
+  - skill_version: "2.2.0"
+    platform_version: "0.10.0"
+    status: DOCUMENTED
+    evidence: "audit/platform-upgrade-0.10.0-20261214.md; installed-state.json productVersion=0.10.0; ai-agent-deploy status/verify outputs"
+    notes: "Platform 0.10.0/0.10.0.3 upgrade VERIFIED end-to-end on local instance (021->022 DB migration, ONLYOFFICE r8-fonts3+r14, four services healthy). Skill runtime install/discovery/workspace load NOT re-verified on 0.10.0 -> PENDING; agent invocation BLOCKED"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING
