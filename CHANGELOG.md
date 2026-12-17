@@ -5,7 +5,7 @@
 - 新增 `skills/sandbox-packages.md`、`references/shared-software.md`、`runbooks/sandbox-packages.md`：覆盖 catalog 判定、Profile 勾选、离线 wheel、老容器原地补装与批量脚本。
 - 扩展包任务强制读取在线文档 `https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/` 与 `custom-packages/`，避免遗漏判定、离线步骤与老容器修复。
 - README 增加 GitHub Pages 地址；现场验证 python-pptx 1.0.2、63 个老容器补装成功。
-- 本次为能力增量，未重发版本；VERSION 仍为 2.2.0。
+- 版本正式落为 2.2.1（2026-12-17，tag `skill-v2.2.1`）；Skillshub 私有库已实测更新并通过空环境 invoke 验证（见 `install-verification.md`）。
 
 ## 2.2.0 (2026-12-15)
 
