@@ -2,8 +2,10 @@
 
 <p align="center">
   <strong>AI Agent Platform Engineering & Operations Expert</strong><br>
-  环境发现 · GPU/容量工程 · LLM Capacity Planner · 国产算力与引擎选型 · ModelOps · AgentOps · 可观测性 · SRE · Agent 评测
+  环境发现 · GPU/容量工程 · LLM Capacity Planner · 国产算力与引擎选型 · ModelOps · AgentOps · 沙箱扩展包 · 可观测性 · SRE · Agent 评测
 </p>
+
+**文档站（GitHub Pages）**：<https://zhubao315.github.io/ai-agent-master/>（Hugo + oink，由文档站仓库 `zhubao315/ai-agent` 构建；本仓库为独立技能仓库）。扩展包任务的权威文档见 [python-pptx](https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/) 与 [custom-packages](https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/custom-packages/)。
 
 <p align="center">
   <img alt="Skill" src="https://img.shields.io/badge/skill-ai--agent--master%20v2.2.0-7c3aed?style=flat-square">
@@ -47,6 +49,7 @@ ai-agent-master --uninstall          # 卸载
 | AI Observability | `skills/ai-observability.md` | `scripts/observability/probe.py`、`examples/observability-architecture.md` |
 | SRE & Reliability | `skills/sre-reliability.md` | `references/reliability-engineering.md`、`runbooks/postmortem.md` |
 | Agent Evaluation | `skills/agent-evaluation.md` | `evals/cases.json`、`evals/metrics.md`、`evals/runner.py` |
+| Sandbox Extension Packages | `skills/sandbox-packages.md` | `references/shared-software.md`、`runbooks/sandbox-packages.md`；在线文档 `python-pptx` / `custom-packages` |
 
 九场景故障诊断见 `runbooks/fault-scenarios.md`（全部 `NOT_TESTED`，无授权环境不伪造通过）。
 工程标准见 `ENGINEERING_STANDARDS.md`；模块矩阵见 `CAPABILITY_MATRIX.md`；产物契约见 `schemas/artifacts.schema.json`。

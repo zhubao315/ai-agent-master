@@ -1,6 +1,6 @@
 ---
 name: ai-agent-master
-description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent 平台的环境发现、容量规划、ModelOps、AgentOps、可观测性、SRE 可靠性、Agent 评测、故障诊断、升级回滚与交付报告。结论必须可追溯到证据；生产默认只读、变更需审批；禁止编造服务、版本或测试结果。
+description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent 平台的环境发现、容量规划、ModelOps、AgentOps、沙箱共享软件与 Python/Node 扩展包、可观测性、SRE 可靠性、Agent 评测、故障诊断、升级回滚与交付报告。结论必须可追溯到证据；生产默认只读、变更需审批；禁止编造服务、版本或测试结果。
 ---
 
 # ai-agent-master
@@ -17,7 +17,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 
 ## 3. 触发条件
 
-架构识别、资源/GPU/容量、本地大模型容量评估、国产异构算力、推理引擎选型与兼容性、模型部署与路由、Agent/工具/MCP/RAG、可观测性、SLO/故障、评测、部署升级回滚、备份恢复、安全审计、交付报告。
+架构识别、资源/GPU/容量、本地大模型容量评估、国产异构算力、推理引擎选型与兼容性、模型部署与路由、Agent/工具/MCP/RAG、**沙箱扩展包/shared software/python-pptx/Python 包/离线 wheel/老容器 import 不到**、可观测性、SLO/故障、评测、部署升级回滚、备份恢复、安全审计、交付报告。
 
 ## 4. 工作原则
 
@@ -39,8 +39,11 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 | AI Observability | `skills/ai-observability.md` | `references/observability.md` | `scripts/observability/probe.py` |
 | SRE & Reliability | `skills/sre-reliability.md` | `references/reliability-engineering.md` | `runbooks/incident-response.md`、`runbooks/postmortem.md` |
 | Agent Evaluation | `skills/agent-evaluation.md` | `references/agent-evaluation.md`、`evals/metrics.md` | `evals/cases.json`、`evals/runner.py` |
+| Sandbox Extension Packages | `skills/sandbox-packages.md` | `references/shared-software.md` | `runbooks/sandbox-packages.md`；在线文档 `https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/` |
 
 通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`。
+
+**沙箱扩展包**：判定以 `catalog.json` 的 `entries` 与对象 `payload/` 为准（不能只 `find packages/python/`）；Profile 勾选只对新建容器生效，老容器需页面保存软件选择 / `refresh-software` / 原地补装；断网环境 wheel 必须匹配 `runtimeAbi`（`cpython-312-x86_64-linux-musl`）。执行前**必须**读在线文档 `.../python-pptx/` 与 `.../custom-packages/`，避免遗漏判定、离线步骤与老容器修复。
 
 **LLM Capacity Planner**：50/100/500/1000 并发、MoE/Dense、长上下文、FP8/INT8、国产硬件与 vLLM/SGLang/MindIE/TensorRT-LLM 选型 → `runbooks/llm-capacity-assessment.md` + `runbooks/llm-engine-selection.md` + `runbooks/llm-production-acceptance.md` + `runbooks/llm-benchmark-testing.md`。只做可复现估算；实测、价格、实机兼容性缺失时保持 PENDING/UNKNOWN。
 
