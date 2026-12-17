@@ -73,16 +73,17 @@ runtime:
   install_root: /data/ai-agent-next/runtime/skillshub/users/<user>/myskills/<skillName>
 
 validation:
-  status: partially_verified
-  verified_at: "2026-11-24"
-  roundtrip_probe: "format-probe-20261124 uploaded/read/deleted OK on 2026-11-24"
-  install: "PASS - native Skillshub upload, content byte-identical on read-back"
-  discovery: "PASS - listed in /api/skillshub/private (25 items)"
-  workspace_load: "PASS - installed via POST /api/v2/workspaces initialSkills; /skills/status showed synced + matching contentHash; temp workspace deleted"
-  agent_invocation: "BLOCKED - POST /api/invoke returned HTTP 400: model upstream unreachable (192.168.1.3:18087 connection refused); not a skill defect"
-  remaining: "Re-run /api/invoke after the configured model service is restored; do not mark as verified before that."
+  status: verified
+  verified_at: "2026-12-17"
+  roundtrip_probe: "format-probe-20261124 uploaded/read/deleted OK on 2026-11-24; official upload endpoint re-verified 2026-12-17 (200 replaced:true, hash match)"
+  install: "PASS - native Skillshub upload, content byte-identical on read-back (2026-11-24 and 2026-12-17)"
+  discovery: "PASS - listed in /api/skillshub/private (2026-12-17)"
+  workspace_load: "PASS - empty workspace ap/ad-creative listed skill via /api/v2/workspaces/:id/skills; /skills/status and /diff 200; test artifacts removed via API DELETE"
+  agent_invocation: "PASS - POST /api/invoke completed 2026-12-17 on model qwen4-35b-a3b (isolated runtime, files=empty); agent listed ai-agent-master and described it per new frontmatter; invocationId 70e040aa-48c9-4b3a-b679-5fa989560c3d; prior 2026-11-24 BLOCKED (model upstream 18087 refused) resolved by model service replacement"
+  content_hash_scheme: "server computes canonical sha256(relativePath+NUL+content+NUL) per file over the skill dir, not raw file sha256; new content a0b6be1c... vs old d782394c... confirms updated content served"
+  remaining: "skill_api.py password-login path untested (no plaintext credential for me/admin; endpoint equivalents verified via Bearer token); Windows runtime NOT_TESTED (no runner)"
   platform_upgrade: "VERIFIED - local dev-a-next 0.9.3 -> 0.10.0 + 0.10.0.3 on 2026-12-14; DB 021->022, ONLYOFFICE r5->r8, 4 services healthy; see audit/platform-upgrade-0.10.0-20261214.md"
-  runtime_on_010: "PENDING - skill install/discovery/workspace-load not re-run after platform upgrade; requires authorized re-test"
+  runtime_on_010: "VERIFIED - upload/discovery/workspace-load/invoke re-run on 0.10.0 on 2026-12-17; see install-verification.md"
 
 constraints:
   production_readonly_by_default: true

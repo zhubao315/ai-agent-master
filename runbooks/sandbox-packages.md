@@ -69,16 +69,31 @@ curl -sS http://127.0.0.1:8059/api/health | head -c 200
 docker --context ai-agent-sandbox exec <容器名> python3 -c "import pptx; print(pptx.__version__)"
 ```
 
-## 8 验收标准
+## 8 预期结果
+- Profile 启用并重启主服务后，新建容器自动挂载 python-pptx，`import pptx` 输出 `1.0.2`。
+- 老容器原地补装后，`python3 -c "import pptx; print(pptx.__version__)"` 输出 `1.0.2`，`/workspace/files` 项目文件不受影响。
+- 主服务 `/api/health` 返回 `"ok":true`，无运行任务受影响。
+
+## 9 验收标准
 - 新容器 `import pptx` 返回 1.0.2。
 - 老容器（原地补装后）`import pptx` 返回 1.0.2。
 - 主服务 `/api/health` 正常，无运行任务受影响。
 
-## 9 回滚
+## 10 失败处理
+| 现象 | 处置 |
+|---|---|
+| 补装后 `import pptx` 仍失败 | 用容器内 `python3 -c "import site; print(site.getsitepackages())"` 核对 site-packages 路径，重新 `cp` 到正确目录 |
+| 改 Profile 后主服务重启异常 | 恢复备份的 `workspace-profiles.json` 并重启（见 11 回滚步骤） |
+| 管理员 API 认证失败，`refresh-software` 不可用 | 用页面保存软件选择或原地补装替代（现场遗留不确定性，已用此法绕过） |
+| `--user` 私有安装不进页面清单 | 预期行为：私有安装不共享；正式共享需平台基础发布流程 |
+
+## 11 回滚步骤
 - 恢复备份的 `workspace-profiles.json`，重启主服务。
 - 原地补装：删除容器内拷入的 `pptx/`、`PIL/`、`lxml/`、`xlsxwriter/`、`typing_extensions.py` 及对应 `*.dist-info`（不影响项目文件）。
 - 从零发布：恢复应用前的 `catalog.json`，或 `base apply` 上一版平台基础包。
 
-## 10 遗留不确定性
-- 当前现场管理员 API 认证失败，`ai-admin sandbox containers refresh-software` 不可用；用页面保存软件选择或原地补装替代。
-- `--user` 私有安装不进页面清单、不共享；正式共享需平台基础发布流程。
+## 12 操作记录
+| 时间 | 操作 | 结果 | 验证 |
+|---|---|---|---|
+| 2026-12-17 | `default`/`baozong-dev` profile 加入 `python.python-pptx`，63 个老容器原地补装 | 成功 | 全部 `import pptx` → 1.0.2；`/api/health` 正常 |
+| | | | |
