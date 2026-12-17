@@ -79,7 +79,7 @@ validation:
   install: "PASS - native Skillshub upload, content byte-identical on read-back (2026-11-24 and 2026-12-17)"
   discovery: "PASS - listed in /api/skillshub/private (2026-12-17)"
   workspace_load: "PASS - empty workspace ap/ad-creative listed skill via /api/v2/workspaces/:id/skills; /skills/status and /diff 200; test artifacts removed via API DELETE"
-  agent_invocation: "PASS - POST /api/invoke completed 2026-12-17 on model qwen4-35b-a3b (isolated runtime, files=empty); agent listed ai-agent-master and described it per new frontmatter; invocationId 70e040aa-48c9-4b3a-b679-5fa989560c3d; prior 2026-11-24 BLOCKED (model upstream 18087 refused) resolved by model service replacement"
+  agent_invocation: "PASS - studio-path live test 2026-12-17 on me/assistant (active.kind=self, turn.modelId=qwen4-35b-a3b): T1 skill-load / T2 capacity-assessment / T3 read-only deployment-check all completed with methodology-compliant artifacts; prior ap empty-env invoke 69f8cff7 also PASS; env issue noted: workspace model qwen3.8-flash-strata key rejected by 808 gateway (401), unrelated to skill"
   content_hash_scheme: "server computes canonical sha256(relativePath+NUL+content+NUL) per file over the skill dir, not raw file sha256; new content a0b6be1c... vs old d782394c... confirms updated content served"
   remaining: "skill_api.py password-login path untested (no plaintext credential for me/admin; endpoint equivalents verified via Bearer token); Windows runtime NOT_TESTED (no runner)"
   platform_upgrade: "VERIFIED - local dev-a-next 0.9.3 -> 0.10.0 + 0.10.0.3 on 2026-12-14; DB 021->022, ONLYOFFICE r5->r8, 4 services healthy; see audit/platform-upgrade-0.10.0-20261214.md"

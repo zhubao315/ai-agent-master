@@ -20,6 +20,18 @@
 | 沙箱能力边界（如实记录） | NOTE | Skillshub 分发单元为单文件 SKILL.md；沙箱内 agent **读不到**技能的 `scripts/`、`references/`、`runbooks/`（沙箱边界策略阻断，agent 如实声明而非编造）。studio 内技能生效形态 = 入口卡路由 + 方法论 + 知识；脚本级执行需完整包（宿主克隆仓库）或平台分发扩展 |
 | 测试痕迹清理 | PASS | ap 私有库与 workspace 技能经 API `DELETE`（200）移除，ap 私有库恢复原状；`me` 库旧版备份移出技能目录；invoke 临时工作空间保留（系统正常产物） |
 
+## studio 实测（2026-12-17，`me/assistant` 真实工作空间，`active.kind=self` 同 studio 聊天路径）
+模型说明：workspace 配置的 `qwen3.8-flash-strata` 指向 `http://192.168.1.3:808/v1`（istio-envoy 网关），管理端健康检查 `failed`（HTTP 401 Invalid authentication credentials）——**环境存量问题，与技能无关**；测试经 `turn.modelId` 覆盖为实例默认 `qwen4-35b-a3b`（healthy），未改动 workspace 配置。
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 登录与身份 | PASS | `/api/auth/login` → 200，`auth/me` = me（admin） |
+| 私有库 + workspace 技能 | PASS | `/api/skillshub/private` 含 `ai-agent-master`（`603574…`）；`/api/v2/workspaces/assistant/skills` 列出该技能，`/skills/status` 哈希一致 |
+| T1 技能加载 | PASS | invoke `16126820-96fd-45…` completed；agent 列出技能并按新版描述用途（证据可追溯、生产默认只读） |
+| T2 算力评估 | PASS | invoke `61e4041c-6cbc-49…` completed；产出 `reports/qwen2.5-7b-算力评估报告.md` + 可复现脚本；证据分级/假设清单/敏感性分析齐全；数值复核正确（权重 14.18 GiB、KV 56 KiB/token、50 并发 10.94 GiB、合计 ≈28.1 GiB）；如实声明沙箱无 GPU/脚本缺失并标 PENDING |
+| T3 部署检查（只读） | PASS | invoke `419294f6-5ddf-43…` completed；产出 `health-check-plan.md` + `reports/ai-agent-部署健康检查方案.md`；6 阶段只读方案，端点未验证处保持 PENDING 不猜测 |
+| 测试痕迹 | NOTE | 会话与交付物保留在 `me/assistant`（studio 可见）；未改动 workspace 模型配置 |
+
 ## 宿主机脚本冒烟（2026-12-17，完整包侧）
 | 脚本 | 结果 |
 |---|---|
@@ -37,4 +49,4 @@
 - 当时 BLOCKED：`POST /api/invoke` HTTP 400，根因为模型上游 `192.168.1.3:18087` 拒连（非技能缺陷）；本轮已复测通过。
 
 ## 结论
-技能 2.2.1 已真实更新于 Skillshub 私有库并装入 `me/assistant` 工作空间；官方上传链路、空环境加载、Agent 实际调用（含算力评估功能测试）全部以最终内容实测通过。剩余未验证项：`skill_api.py` 密码登录（缺凭据）、Windows 运行时（无环境）、studio 页面内以 `me` 身份的交互实测（缺 `me` 凭据；技能已就位，测试提示词已备好）。
+技能 2.2.1 已真实更新于 Skillshub 私有库并装入 `me/assistant` 工作空间；官方上传链路、空环境加载、Agent 实际调用（算力评估功能测试）与 **studio 同路径实测（T1 技能加载 / T2 算力评估 / T3 只读部署检查）全部 PASS**，交付物质量符合技能方法论（证据分级、假设显式、数值可复核）。环境存量问题一项：`qwen3.8-flash-strata` 模型密钥被 808 网关拒绝（401），需在模型管理中更新有效 key。剩余未验证项：`skill_api.py` 密码登录（本轮已用密码登录会话验证等价端点，脚本本身未走登录路径复测）、Windows 运行时（无环境）。
