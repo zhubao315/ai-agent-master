@@ -1,6 +1,6 @@
 # 沙箱扩展包启用与老容器补装
 
-> 证据：`references/shared-software.md`、`https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/`、`https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/custom-packages/`（在线文档）。包与配置变更属变更操作，须审批；生产默认只读。
+> 证据：`references/shared-software.md`、`https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/`、`https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/custom-packages/`（在线文档）。包与配置变更属变更操作，须审批；生产默认只读。
 
 ## 1 适用版本
 - Product 0.9.x / v0.10.0；平台基础 `20261023.frontend-runtime.1`（现场）或更新。
@@ -16,7 +16,7 @@
 
 ## 4 前置条件
 - 审批 + 维护窗口；备份 `workspace-profiles.json`；确认无运行中的任务（重启主服务前）。
-- 站点权威文档已读：`https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/`（含离线步骤与老容器排障）。
+- 站点权威文档已读：`https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/`（含离线步骤与老容器排障）。
 
 ## 5 需要检查的信息
 - `catalog.json` 是否有 `python.python-pptx`（判断走启用还是发布）。

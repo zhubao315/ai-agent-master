@@ -5,7 +5,7 @@
   环境发现 · GPU/容量工程 · LLM Capacity Planner · 国产算力与引擎选型 · ModelOps · AgentOps · 沙箱扩展包 · 可观测性 · SRE · Agent 评测
 </p>
 
-**文档站（GitHub Pages）**：<https://zhubao315.github.io/ai-agent-master/>（Hugo + oink，由文档站仓库 `zhubao315/ai-agent` 构建；本仓库为独立技能仓库）。扩展包任务的权威文档见 [python-pptx](https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/) 与 [custom-packages](https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/custom-packages/)。
+**文档站（GitHub Pages）**：<https://zhubao315.github.io/ai-agent-master/>（Hugo + oink，由文档站仓库 `zhubao315/ai-agent` 构建；本仓库为独立技能仓库）。扩展包任务的权威文档见 [python-pptx](https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/) 与 [custom-packages](https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/custom-packages/)。
 
 <p align="center">
   <img alt="Skill" src="https://img.shields.io/badge/skill-ai--agent--master%20v2.2.0-7c3aed?style=flat-square">

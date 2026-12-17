@@ -51,4 +51,4 @@
 
 ## 6. 站点权威文档
 
-完整操作、批量脚本与老容器排障见 **`https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/`**；从零发布流程见 `https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/custom-packages/`。执行此类任务时**必须链接并遵循这两篇站点文档**，避免遗漏判定、离线步骤与老容器修复。
+完整操作、批量脚本与老容器排障见 **`https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/`**；从零发布流程见 `https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/custom-packages/`。执行此类任务时**必须链接并遵循这两篇站点文档**，避免遗漏判定、离线步骤与老容器修复。

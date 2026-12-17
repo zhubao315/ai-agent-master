@@ -39,7 +39,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 | AI Observability | `skills/ai-observability.md` | `references/observability.md` | `scripts/observability/probe.py` |
 | SRE & Reliability | `skills/sre-reliability.md` | `references/reliability-engineering.md` | `runbooks/incident-response.md`、`runbooks/postmortem.md` |
 | Agent Evaluation | `skills/agent-evaluation.md` | `references/agent-evaluation.md`、`evals/metrics.md` | `evals/cases.json`、`evals/runner.py` |
-| Sandbox Extension Packages | `skills/sandbox-packages.md` | `references/shared-software.md` | `runbooks/sandbox-packages.md`；在线文档 `https://zhubao315.github.io/ai-agent-master/docs/deploy-ops/config/sandbox/python-pptx/` |
+| Sandbox Extension Packages | `skills/sandbox-packages.md` | `references/shared-software.md` | `runbooks/sandbox-packages.md`；在线文档 `https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/` |
 
 通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`。
 
