@@ -59,4 +59,4 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 ## 8. 标准与已知限制
 
 `ENGINEERING_STANDARDS.md` 为唯一口径；`CAPABILITY_MATRIX.md` 为模块索引；验证状态见 `tests/VALIDATION_REPORT.md`（PASS/FAIL/BLOCKED/NOT_TESTED/NOT_APPLICABLE，结构 PASS ≠ 业务 PASS）。
-已知受阻：`agent_invocation` 仍为 BLOCKED；RAG/向量库为 NOT_APPLICABLE；无产品源码仓库，不做源码级审计。
+验证状态：`agent_invocation` 已于 2026-12-17 空环境实测 PASS（`POST /api/invoke` completed，见 `install-verification.md`）；RAG/向量库为 NOT_APPLICABLE；无产品源码仓库，不做源码级审计。
