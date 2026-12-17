@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>为沙箱启用 python-pptx · AI Agent Master</title>
+  <meta name="description" content="在已有 ai-agent 实例中启用共享软件 python-pptx：判定 catalog、Profile 勾选、离线 wheel、老容器补装与核对清单。">
+  <link rel="stylesheet" href="../../../../style.css">
+  <style>
+    body{max-width:900px;margin:32px auto;padding:0 20px;font:16px/1.75 system-ui,sans-serif;color:#17243c}
+    h1{font-size:2rem}h2{margin-top:2em}h3{margin-top:1.4em}
+    pre{overflow:auto;padding:16px;background:#edf2f9;border-radius:8px}
+    code{font-size:.9em}table{border-collapse:collapse;width:100%}
+    th,td{border:1px solid #d2deeb;padding:8px 12px;text-align:left}
+    a{color:#145fbd}.note{border-left:3px solid #5d90ce;padding-left:16px;background:#fafcff}
+  </style>
+</head>
+<body>
+  <p><a href="../../../../">← 返回 AI Agent Master</a></p>
+  <h1>为沙箱启用 python-pptx</h1>
+  <p><strong>结论先行</strong>：0.9.x / v0.10.0 的交付介质里通常<strong>已经有</strong> <code>python-pptx</code>，容器 import 不到只是因为 Profile 没勾选、旧容器没重建。先查 catalog，再决定路径。</p>
+  <p class="note">完整原文（含全部命令、批量脚本与排障）：<a href="https://github.com/zhubao315/ai-agent/blob/main/content/docs/deploy-ops/config/sandbox/python-pptx/_index.md">GitHub 上的 Markdown 原文</a>；从零发布流程见 <a href="https://github.com/zhubao315/ai-agent/blob/main/content/docs/deploy-ops/config/sandbox/custom-packages/_index.md">custom-packages</a>。</p>
+
+  <h2>一、先判断：包是否已存在</h2>
+  <pre><code>VOL=/var/lib/docker/volumes/ai-agent-dev-a-next-software-data/_data
+python3 - &lt;&lt;'PY'
+import json
+d = json.load(open(VOL + '/software/catalog.json'))
+print([e for e in d['entries'] if e['name'] == 'python.python-pptx'])
+PY</code></pre>
+  <p>有条目 → 路径 A；没有 → 路径 B。以 <code>catalog.json</code> 为准，只 <code>find packages/python/</code> 会误判（内容寻址对象不按包名存放）。</p>
+
+  <h2>二、三条路径</h2>
+  <h3>路径 A：包已随介质交付（推荐，无需网络）</h3>
+  <p>勾选 <code>python.python-pptx</code>（管理页面或改 <code>workspace-profiles.json</code>）→ 重启主服务 → 删除老 Workspace 容器，下次任务重建时自动挂载 <code>/packages/python/product088-documents/python-pptx</code>。</p>
+  <h3>路径 B：完全离线、从零准备 wheel</h3>
+  <pre><code>python3 -m pip download --only-binary=:all: \
+  --python-version 3.12 --implementation cp --abi cp312 \
+  --platform manylinux_2_28_x86_64 --platform manylinux_2_17_x86_64 --platform any \
+  --dest /tmp/pptx-wheels 'python-pptx==1.0.2'
+scp -r /tmp/pptx-wheels &lt;用户&gt;@&lt;离线机&gt;:/data/offline-wheels/pptx/
+python3 -m pip install --user --break-system-packages --no-index \
+  --find-links /tmp/pptx-wheels 'python-pptx==1.0.2'</code></pre>
+  <p>ABI 必须匹配 <code>cpython-312-x86_64-linux-musl</code>；<code>--user</code> 必须保留（共享 site-packages 只读）。</p>
+  <h3>路径 C：老容器原地补装（不重建、不丢数据）</h3>
+  <pre><code>OBJ=/var/lib/docker/volumes/ai-agent-dev-a-next-software-data/_data/software/objects/&lt;objectId&gt;/payload
+docker --context ai-agent-sandbox cp "$OBJ/." &lt;容器名&gt;:/opt/python/lib/python3.12/site-packages/
+docker --context ai-agent-sandbox exec &lt;容器名&gt; \
+  python3 -c "import pptx; print(pptx.__version__)"</code></pre>
+
+  <h2>三、老容器为什么 import 不到、怎么修</h2>
+  <p>两层“不回溯”：包在卷里但 Profile 的 <code>software</code> 为空 → 不挂载；容器创建时固化挂载，改配置或重启主服务只影响新容器。因此“新建的能用、老的报 ModuleNotFoundError”是预期表现。</p>
+  <table>
+    <tr><th>方法</th><th>做法</th><th>影响</th></tr>
+    <tr><td>页面保存软件选择</td><td>Workspace Editor 重新保存</td><td>原地更新、保留数据，推荐</td></tr>
+    <tr><td>refresh-software</td><td><code>ai-admin sandbox containers refresh-software</code></td><td>同上，需管理员认证</td></tr>
+    <tr><td>删容器重建</td><td>下次任务按新 Profile 重建</td><td>丢可写层私有安装</td></tr>
+    <tr><td>原地补装</td><td>路径 C 拷对象进 site-packages</td><td>不依赖 API、停止保留、删除失效</td></tr>
+  </table>
+
+  <h2>四、核对清单</h2>
+  <table>
+    <tr><th>检查项</th><th>预期</th></tr>
+    <tr><td><code>catalog.json</code> 有 <code>python.python-pptx</code></td><td>是（否则路径 B）</td></tr>
+    <tr><td>Profile 的 <code>software</code> 含 <code>python.python-pptx</code></td><td>是</td></tr>
+    <tr><td>主服务已重启、健康检查 ok</td><td>是</td></tr>
+    <tr><td>新/老容器 <code>import pptx</code></td><td>1.0.2</td></tr>
+  </table>
+  <p><a href="https://github.com/zhubao315/ai-agent-master/tree/main/skills/sandbox-packages.md">技能路由卡</a> · <a href="https://github.com/zhubao315/ai-agent-master/tree/main/references/shared-software.md">参考文档</a> · <a href="https://github.com/zhubao315/ai-agent-master/tree/main/runbooks/sandbox-packages.md">操作流程</a></p>
+</body>
+</html>
