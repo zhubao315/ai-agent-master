@@ -214,9 +214,9 @@ compatibility_matrix:
     notes: "内核版本门槛增量（check.py 门禁 / discover.py gap / deploy.md 前置 / troubleshooting §7）；平台兼容基线同 2.2.1；Skillshub 重传与运行时复测 PENDING（至下次同步）"
   - skill_version: "2.3.1"
     platform_version: "0.10.0"
-    status: DOCUMENTED
-    evidence: "SKILL.md §5 内核门槛段（2.3.0 分发侧补齐）；兼容基线与验证同 2.3.0/2.2.1；Skillshub 重传与 studio 复测结果见 install-verification.md"
-    notes: "分发单元（单文件 SKILL.md）内联内核门槛规则；发布后执行私有库重传与运行时复测"
+    status: VERIFIED
+    evidence: "install-verification.md（2026-12-18：私有库重传 content_matches_local=true；workspace update-from-skillhub → synced/same 7ba7ec44…；studio invoke 内核门槛 4 检查点 PASS）；commit 349023c"
+    notes: "分发单元（单文件 SKILL.md）内联内核门槛规则；Skillshub 同步与运行时复测已于 2026-12-18 完成；工作区副本需显式 update-from-skillhub"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING

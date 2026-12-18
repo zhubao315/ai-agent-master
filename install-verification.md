@@ -1,9 +1,9 @@
-# 安装与验证报告（2026-12-18 更新，技能 2.3.0）
+# 安装与验证报告（2026-12-18 更新，技能 2.3.1）
 
 ## 环境
 - 目标：产品实例 `https://192.168.1.3:8060`（公网 38060）；**不是** 9090 文档站。
 - 平台基线：0.10.0 + 0.10.0.3 主镜像补丁（2026-12-14 实机升级，见 `audit/platform-upgrade-0.10.0-20261214.md`）。
-- 技能版本：**2.3.0**（tag `skill-v2.3.0`；VERSION/manifest/package.json/CHANGELOG/dist 五处同步）。上一版 2.2.1（tag `skill-v2.2.1`，提交 `7a64743`）。
+- 技能版本：**2.3.1**（tag `skill-v2.3.1`，提交 `349023c`；VERSION/manifest/package.json/CHANGELOG/dist 五处同步）。上一版 2.3.0（tag `skill-v2.3.0`，提交 `b5d76d7`）。
 - 模型服务：`/api/health` 报告 `qwen4-35b-a3b-ud-q4_k_xl` / `qwen4-35b-a3b`（2026-12-17 实测可用）。
 - 安装方式：原生 Skillshub API（`deploy/install.sh`，凭据仅环境变量）。
 
@@ -16,7 +16,17 @@
 | `discover.py` 冒烟 | PASS | 本机 7.0.0-48-generic 无新增 gap；输出 schema 不变（validate.py 检查 17 通过） |
 | validate.py（21 项） | PASS | PASS=14 FAIL=0 BLOCKED=5 NOT_TESTED=2（BLOCKED/NOT_TESTED 与 2.2.1 基线一致，均为无产品源码/无现场场景类） |
 | compatibility 测试 | PASS | 修复既有 FAIL：补录 2.2.1 × 0.10.0（VERIFIED）行 + 新增 2.3.0 × 0.10.0（DOCUMENTED）行；矩阵 8 行 |
-| Skillshub 重传 + 运行时复测 | **PENDING** | 2.3.0 变更均为脚本/文档层（沙箱分发单元为单文件 SKILL.md，本轮未改）；至下次同步时在私有库重传并复测 |
+| Skillshub 重传 + 运行时复测 | 见 2.3.1 节 | 2.3.1 已完成私有库重传与 studio 复测（全 PASS） |
+
+## 2.3.1 同步与实测（2026-12-18，Skillshub 私有库重传 + 工作区更新 + studio 复测）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 私有库重传 | PASS | `deploy/skill_api.py upload`（官方链路，凭据仅环境变量/stdin）→ 200 `replaced:true`；`get` 比对 `content_matches_local:true`；新规范哈希 `sha256:7ba7ec44…`（旧 2.2.1 为 `603574…`） |
+| 工作区副本更新 | PASS | **运维事实：upload 替换私有库不会自动更新工作区副本**——首次 invoke 仍用旧副本（`603574…`）回答「技能中无内核要求」；经官方 UI 同路径 `POST /api/v2/workspaces/assistant/skills/ai-agent-master/update-from-skillhub`（乐观锁：expectedWorkspaceContentHash + expectedSkillhubSourceType/ContentHash）→ `action:updated`，status `synced/same`，磁盘副本（`profile/skills/ai-agent-master/SKILL.md`）含内核门槛段 |
+| T1 加载 | PASS | `/skills/status`：workspace=`private`=`7ba7ec44…`；per-skill `/skills/ai-agent-master/diff` 200 哈希一致 |
+| T2 内核门槛 invoke | PASS | `POST /api/invoke`（新会话，`turn.modelId=qwen4-35b-a3b` 覆盖）→ `completed`；答案引用 SKILL.md「内核门槛（Product 0.10.x）」节：≥5.6 / openat2 / ENOSYS / 400 通用文案掩盖 / `check.py` fail 阻断（≤0.9.x 仅 warn）/ 与「升级残留旧字段 400」区分——**4 检查点全中**；agent 如实声明沙箱未随附脚本文件（与已知沙箱边界一致，未编造） |
+| 测试痕迹 | NOTE | 同步与复测会话/交付物保留在 `me/assistant`（studio 可见，沿用 2.2.1 先例）；私有库内容为正式版本，无回滚项 |
 
 ## 本轮验证（2026-12-17，最终内容 2.2.1 复测）
 技能内容规范哈希（服务端口径 `sha256(relativePath\0content\0)`）：最终版 `603574149af8d720…`；旧版（11 月）`d782394c…`。
@@ -62,4 +72,4 @@
 ## 结论
 技能 2.2.1 已真实更新于 Skillshub 私有库并装入 `me/assistant` 工作空间；官方上传链路、空环境加载、Agent 实际调用（算力评估功能测试）与 **studio 同路径实测（T1 技能加载 / T2 算力评估 / T3 只读部署检查）全部 PASS**，交付物质量符合技能方法论（证据分级、假设显式、数值可复核）。环境存量问题一项：`qwen3.8-flash-strata` 模型密钥被 808 网关拒绝（401），需在模型管理中更新有效 key。剩余未验证项：`skill_api.py` 密码登录（本轮已用密码登录会话验证等价端点，脚本本身未走登录路径复测）、Windows 运行时（无环境）。
 
-**2.3.0（2026-12-18）**：新增宿主内核门槛判定（0.10.x ≥5.6 / openat2），单测、本机冒烟、validate/compatibility 全 PASS（见上节）；Skillshub 重传与运行时复测 PENDING，至下次同步执行。
+**2.3.0/2.3.1（2026-12-18）**：新增宿主内核门槛判定（0.10.x ≥5.6 / openat2）——2.3.0 落完整包侧（check.py 门禁/discover gap/deploy 前置/troubleshooting §7），2.3.1 将规则内联进分发单元 SKILL.md；Skillshub 私有库重传、工作区 `update-from-skillhub` 同步与 studio invoke 复测**全部 PASS**（见 2.3.1 节）。关键运维事实：**私有库 upload 后工作区副本需显式 update-from-skillhub 才生效**。
