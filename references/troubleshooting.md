@@ -53,3 +53,11 @@
 
 - 无产品源码仓库 → 源码级 Diff、CI 集成无法完成（风险 R2），如实报告「受阻」。
 - 未发现向量/RAG 服务 → RAG 类故障不适用（见 `rag-operations.md`）。
+
+## 7. 升级 0.10.x 后文件面板 400 —— 内核缺 openat2（现场证实 2026-12-18）
+
+- **症状**：Studio「资源-工作文件」面板 `tree?path=.&depth=1` 返回 `{"success":false,"ok":false,"error":"请求参数或配置不正确，请检查后重试。"}`，显示「重试目录」「当前没有可搜索文件」；后端不记 4xx 日志、服务端零痕迹；**命令执行不受影响**。
+- **根因**：0.10.0 起双引擎 Sandbox 文件通道——`system-workspace-files` / `system-project-files` 常驻容器内 `sandbox-execd` 守护进程（静态 Go 二进制，无 libc 回退）——以 Linux **openat2(2)** 对 `/workspaces`、`/projects` 受限读写（厂商 0.10.0 文档 `runtime-layout` 原文）；openat2 于**内核 5.6** 引入，低于 5.6 的内核返回 ENOSYS → 全部文件能力被包成 400 通用文案。**≤ 0.9.x 无此依赖**。
+- **验证**：`uname -r` < 5.6 即命中；`DOCKER_CONTEXT=ai-agent-sandbox docker exec <前缀>-system-workspace-files sh -c 'echo EXEC_OK'` 看沙箱 exec 是否存活；容器内 `ps` 可见 `/run/ai-agent/sandbox-execd-*  serve`。
+- **处置**：升级内核 ≥ 5.6（推荐 ≥ 5.10 LTS）或更换满足要求的宿主；或向厂商索取回退版 sandbox-execd。**不要查数据层**——workspace 记录 / schema / 目录完整性与该故障无关（升级残留旧字段是另一独立故障模式，同样表现为 400，用记录 schema 校验区分）。
+- **现场证据**：web-0001 离线环境（内核 `4.19.0-arm64-server`，ARM64）0.10.0.3 升级后出现全部上述症状，2026-12-18 闭环；文档站同步更新（`deploy/main` §1.2 内核要求与推荐发行版、`xinchuang` 专节、`config/upgrade` 升级前置检查）。

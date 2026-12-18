@@ -32,15 +32,32 @@ def fact(domain, item, value, source, status):
     return {"domain": domain, "item": item, "value": value, "source": source, "status": status}
 
 
+def _kernel_openat2_gap(kernel_value, gaps):
+    """Product 0.10.x Sandbox 文件通道依赖 openat2（内核 5.6 引入）；低于 5.6 记 gap。"""
+    if not kernel_value:
+        return
+    m = re.search(r"(\d+)\.(\d+)", kernel_value)
+    if not m:
+        gaps.append("kernel 版本不可解析: %s（0.10.x 要求 >=5.6，无法判定）" % kernel_value)
+        return
+    if (int(m.group(1)), int(m.group(2))) < (5, 6):
+        gaps.append("kernel %s < 5.6：Product 0.10.x Sandbox 文件通道依赖 openat2，"
+                    "安装/升级后文件面板将失效（ENOSYS）；需先升内核或按 ≤0.9.x 基线使用" % kernel_value)
+
+
 def collect_basic(facts, gaps):
+    kernel_value = None
     for argv, domain, item in [
         (["uname", "-sr"], "os", "kernel"),
         (["nproc"], "cpu", "logical_cores"),
     ]:
         out = run(argv)
+        if item == "kernel":
+            kernel_value = out
         facts.append(fact(domain, item, out, " ".join(argv), "VERIFIED" if out else "PENDING"))
         if out is None:
             gaps.append("collect " + item + " (tool unavailable)")
+    _kernel_openat2_gap(kernel_value, gaps)
     mem = run(["free", "-h"])
     facts.append(fact("memory", "summary", _first_lines(mem, 2), "free -h", "VERIFIED" if mem else "PENDING"))
     disks = run(["df", "-h", "/", "/data"])

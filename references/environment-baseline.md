@@ -18,6 +18,8 @@
 
 > `/data` 已用 80%，安装/备份/解包前必须复查余量（风险 R5）。
 
+> **内核要求**：Product **0.10.x 要求宿主内核 ≥ 5.6**（Sandbox 文件通道 `sandbox-execd` 依赖 openat2；≤ 0.9.x 无此依赖）。本机 `7.0.0-43-generic` 满足（VERIFIED）；4.19 系内核宿主的故障模式与处置见 `references/troubleshooting.md` §7，机械判定跑 `scripts/check-dependencies/check.py`。
+
 ## 2. GPU 瞬时状态（实测）
 
 每卡显存占用（MiB）：`52 / 27192 / 23926 / 47923 / 25140 / 46304 / 47891`；GPU 利用率 0%（采样瞬时）。部分卡 >47GB，高占用 → **不要在此机启动新推理负载做测试**（风险 R7）。

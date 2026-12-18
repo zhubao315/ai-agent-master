@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0 (2026-12-18) — 能力增量（内核版本门槛）
+
+- **背景**：2026-12-18 离线环境（web-0001，内核 `4.19.0-arm64-server`）升级 Product 0.10.0.3 后「工作文件」面板 400 失效——根因是 0.10.x 双引擎 Sandbox 文件通道 `sandbox-execd` 以 **openat2(2)** 受限读写（内核 5.6 引入），4.19 上 ENOSYS，且后端不记 4xx、服务端零痕迹。站点文档（ai-agent-site 11 页）同轮已同步内核 ≥5.6 要求与推荐发行版清单。
+- `scripts/check-dependencies/check.py`：新增宿主内核机械判定——`uname -r` 对照目标产品版本（installed-state 或 `AI_AGENT_TARGET_PRODUCT_VERSION`，缺省 0.10.0，fail-closed）：**0.10.x 要求 ≥5.6，低于即 `kernel.level=fail` 且退出码 1（安装前门禁）**；≤0.9.x 仅 warn；不可解析 PENDING 不阻断。判定单测通过（4.19→fail/warn、5.10/7.0→ok、空→PENDING、目标缺省→按 0.10 判）。
+- `scripts/discovery/discover.py`：kernel <5.6 时记 gap（0.10.x 文件通道 openat2 依赖）；本机冒烟 PASS（7.0.0-48-generic → 无新增 gap，输出 schema 不变）。
+- `runbooks/deploy.md` §4/§5：安装前置条件新增内核项（0.10.x ≥5.6、check.py 门禁）与 `uname -r` 检查项。
+- `references/troubleshooting.md` §7：新增「升级 0.10.x 后文件面板 400——内核缺 openat2」条目（症状/根因/验证/处置/现场证据；含与升级残留旧字段 400 的区分提示）。
+- `references/environment-baseline.md`：登记内核要求（本机 7.0.0-43-generic 满足，VERIFIED）。
+- `manifest.yaml`：兼容矩阵新增 **2.3.0 × 0.10.0（DOCUMENTED）** 行；**补录缺失的 2.2.1 × 0.10.0（VERIFIED）行——修复既有 `tests/compatibility` FAIL**；证据账本新增 EV-20261218-01（内核 openat2 要求）。
+- 版本正式落为 2.3.0（2026-12-18，tag `skill-v2.3.0`）；VERSION/manifest/package.json/CHANGELOG/dist 五处同步。
+
 ## 2.2.1 (2026-12-17) — 能力增量（沙箱扩展包）
 
 - 新增 `skills/sandbox-packages.md`、`references/shared-software.md`、`runbooks/sandbox-packages.md`：覆盖 catalog 判定、Profile 勾选、离线 wheel、老容器原地补装与批量脚本。

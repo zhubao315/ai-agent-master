@@ -1,11 +1,22 @@
-# 安装与验证报告（2026-12-17 更新，技能 2.2.1）
+# 安装与验证报告（2026-12-18 更新，技能 2.3.0）
 
 ## 环境
 - 目标：产品实例 `https://192.168.1.3:8060`（公网 38060）；**不是** 9090 文档站。
 - 平台基线：0.10.0 + 0.10.0.3 主镜像补丁（2026-12-14 实机升级，见 `audit/platform-upgrade-0.10.0-20261214.md`）。
-- 技能版本：**2.2.1**（tag `skill-v2.2.1`，提交 `7a64743`；VERSION/manifest/package.json/CHANGELOG/dist 五处同步）。
+- 技能版本：**2.3.0**（tag `skill-v2.3.0`；VERSION/manifest/package.json/CHANGELOG/dist 五处同步）。上一版 2.2.1（tag `skill-v2.2.1`，提交 `7a64743`）。
 - 模型服务：`/api/health` 报告 `qwen4-35b-a3b-ud-q4_k_xl` / `qwen4-35b-a3b`（2026-12-17 实测可用）。
 - 安装方式：原生 Skillshub API（`deploy/install.sh`，凭据仅环境变量）。
+
+## 2.3.0 增量验证（2026-12-18，内核版本门槛）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 内核判定单测 | PASS | `kernel_report()` 8 用例：4.19.0-arm64-server × 0.10.x → fail；× 0.9.x → warn；5.10.134 / 7.0.0-48 → ok；不可解析 → PENDING；目标缺省 → 按 0.10.0 判（fail-closed） |
+| `check.py` 本机实测 | PASS | kernel 7.0.0-48-generic → `kernel.level=ok`、退出码 0、JSON 原有键（installed_state/images/checked_at/health_endpoint）不变 |
+| `discover.py` 冒烟 | PASS | 本机 7.0.0-48-generic 无新增 gap；输出 schema 不变（validate.py 检查 17 通过） |
+| validate.py（21 项） | PASS | PASS=14 FAIL=0 BLOCKED=5 NOT_TESTED=2（BLOCKED/NOT_TESTED 与 2.2.1 基线一致，均为无产品源码/无现场场景类） |
+| compatibility 测试 | PASS | 修复既有 FAIL：补录 2.2.1 × 0.10.0（VERIFIED）行 + 新增 2.3.0 × 0.10.0（DOCUMENTED）行；矩阵 8 行 |
+| Skillshub 重传 + 运行时复测 | **PENDING** | 2.3.0 变更均为脚本/文档层（沙箱分发单元为单文件 SKILL.md，本轮未改）；至下次同步时在私有库重传并复测 |
 
 ## 本轮验证（2026-12-17，最终内容 2.2.1 复测）
 技能内容规范哈希（服务端口径 `sha256(relativePath\0content\0)`）：最终版 `603574149af8d720…`；旧版（11 月）`d782394c…`。
@@ -50,3 +61,5 @@
 
 ## 结论
 技能 2.2.1 已真实更新于 Skillshub 私有库并装入 `me/assistant` 工作空间；官方上传链路、空环境加载、Agent 实际调用（算力评估功能测试）与 **studio 同路径实测（T1 技能加载 / T2 算力评估 / T3 只读部署检查）全部 PASS**，交付物质量符合技能方法论（证据分级、假设显式、数值可复核）。环境存量问题一项：`qwen3.8-flash-strata` 模型密钥被 808 网关拒绝（401），需在模型管理中更新有效 key。剩余未验证项：`skill_api.py` 密码登录（本轮已用密码登录会话验证等价端点，脚本本身未走登录路径复测）、Windows 运行时（无环境）。
+
+**2.3.0（2026-12-18）**：新增宿主内核门槛判定（0.10.x ≥5.6 / openat2），单测、本机冒烟、validate/compatibility 全 PASS（见上节）；Skillshub 重传与运行时复测 PENDING，至下次同步执行。

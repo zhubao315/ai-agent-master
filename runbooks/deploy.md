@@ -17,11 +17,12 @@
 ## 4 前置条件
 - 明确审批与维护窗口；新装只在**空机或专用数据盘**上改 `daemon.json`，有业务实例只补 drop-in，不改 `data-root` / 存储后端。
 - 介质架构与主机一致（`x86_64`→amd64，`aarch64`→arm64）；`.tar.sha256` 与包内 `SHA256SUMS`（227 项）全部 OK。
+- **宿主内核：Product 0.10.x 要求 ≥ 5.6**（Sandbox 文件通道 `sandbox-execd` 以 openat2 受限读写，推荐 ≥ 5.10 LTS）；4.19 一类内核仅限 ≤ 0.9.x 基线。安装前 `uname -r` 核对并跑 `python3 scripts/check-dependencies/check.py` 机械判定（`kernel.level=fail` 退出码 1，必须阻断；≤0.9.x 目标仅 warn）。
 - 五个基础端口空闲、Sandbox 子网不与现有网络重叠、主引擎有 `DOCKER-USER` 链；Docker API ≥ 1.48、Compose v2、Node ≥ 22。
 - **先跑 `--check-only` / `--dry-run`**；失败保留现场，修正后重跑同一条 `install`，不删数据目录重来。
 
 ## 5 需要检查的信息
-- `uname -m`、`df -h /data`、`free -h`、`ss -tlnp`、`ip -4 route`。
+- `uname -m`、`uname -r`（0.10.x 要求 ≥5.6，见 §4 与 `check.py` 判定）、`df -h /data`、`free -h`、`ss -tlnp`、`ip -4 route`。
 - `docker --context default info --format '{{.ID}} {{.DockerRootDir}} {{.Driver}}'`；Sandbox 同命令；两引擎 ID / DockerRootDir 必须不同。
 - `release.json`（四服务组合唯一输入【合同】，禁止浮动标签）、`installed-state.json` 的 `target`。
 

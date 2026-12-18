@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 2.2.1
+skill_version: 2.3.0
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -105,6 +105,14 @@ fde_context:
     - "agent_invocation: BLOCKED - real invocation not yet verified; see validation.remaining"
 
 evidence_ledger:
+  - id: EV-20261218-01
+    claim: "Product 0.10.x Sandbox 文件通道（sandbox-execd）以 openat2 受限读写，宿主内核必须 >= 5.6；4.19 系内核离线环境升级 0.10.0.3 后工作文件/项目文件面板全部 400 失效（后端不记 4xx）"
+    status: VERIFIED
+    evidence: ["厂商 0.10.0 文档 runtime-layout 原文（openat2 受限读写 /workspaces /projects）", "web-0001 现场 uname -r=4.19.0-arm64-server 与故障报告（2026-12-18）", "references/troubleshooting.md §7", "本机 0.10.0.3 实例 sandbox-execd 进程实测（/run/ai-agent/sandbox-execd-* serve）"]
+    captured_at: "2026-12-18"
+    review_by: "on kernel requirement or sandbox file channel change"
+    owner: platform-ops
+    confidence: high
   - id: EV-20261214-01
     claim: "Local instance upgraded from 0.9.3 to 0.10.0 + 0.10.0.3 with DB 022 and ONLYOFFICE r8-fonts3"
     status: VERIFIED
@@ -194,6 +202,16 @@ compatibility_matrix:
     status: DOCUMENTED
     evidence: "audit/platform-upgrade-0.10.0-20261214.md; installed-state.json productVersion=0.10.0; ai-agent-deploy status/verify outputs"
     notes: "Platform 0.10.0/0.10.0.3 upgrade VERIFIED end-to-end on local instance (021->022 DB migration, ONLYOFFICE r8-fonts3+r14, four services healthy). Skill runtime install/discovery/workspace load NOT re-verified on 0.10.0 -> PENDING; agent invocation BLOCKED"
+  - skill_version: "2.2.1"
+    platform_version: "0.10.0"
+    status: VERIFIED
+    evidence: "install-verification.md（2026-12-17 复测：官方上传链路、空环境加载、Agent 实际调用算力评估、studio 同路径实测 T1/T2/T3 全 PASS）；commit ce1b6c0"
+    notes: "沙箱扩展包能力增量；本行为 2.3.0 补录（2.2.1 发版时遗漏，导致 compatibility 测试 FAIL，已修复）"
+  - skill_version: "2.3.0"
+    platform_version: "0.10.0"
+    status: DOCUMENTED
+    evidence: "厂商 0.10.0 文档 runtime-layout（sandbox-execd openat2 受限读写原文）；CHANGELOG 2.3.0（内核判定单测 + 本机 check.py/discover.py 实测）；install-verification.md 承接 2.2.1×0.10.0 运行时 PASS"
+    notes: "内核版本门槛增量（check.py 门禁 / discover.py gap / deploy.md 前置 / troubleshooting §7）；平台兼容基线同 2.2.1；Skillshub 重传与运行时复测 PENDING（至下次同步）"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING
