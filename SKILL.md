@@ -32,7 +32,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 
 | 模块 | 路由卡 | 主要知识 | 执行入口 |
 |---|---|---|---|
-| Infrastructure Discovery | `skills/infrastructure-discovery.md` | `references/infrastructure-discovery.md` | `scripts/discovery/discover.py` |
+| Infrastructure Discovery | `skills/infrastructure-discovery.md` | `references/infrastructure-discovery.md` | `scripts/discovery/discover.py`、`scripts/check-dependencies/check.py` |
 | GPU & Capacity | `skills/gpu-capacity.md` | `references/gpu-capacity-engineering.md`、`references/llm-capacity/DESIGN-V2.md` | `scripts/capacity/estimate.py`、`scripts/llm_capacity_planner.py` |
 | ModelOps | `skills/modelops.md` | `references/modelops.md` | `runbooks/modelops.md` |
 | AgentOps | `skills/agentops.md` | `references/agentops.md` | `runbooks/agentops.md` |
@@ -44,6 +44,8 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`。
 
 **沙箱扩展包**：判定以 `catalog.json` 的 `entries` 与对象 `payload/` 为准（不能只 `find packages/python/`）；Profile 勾选只对新建容器生效，老容器需页面保存软件选择 / `refresh-software` / 原地补装；断网环境 wheel 必须匹配 `runtimeAbi`（`cpython-312-x86_64-linux-musl`）。执行前**必须**读在线文档 `.../python-pptx/` 与 `.../custom-packages/`，避免遗漏判定、离线步骤与老容器修复。
+
+**内核门槛（Product 0.10.x）**：宿主内核必须 **≥ 5.6**——Sandbox 文件通道（`system-workspace-files` / `system-project-files` 常驻容器内 `sandbox-execd`）以 openat2(2) 受限读写 `/workspaces`、`/projects`，低于 5.6 返回 ENOSYS：文件面板全部失效且被包成 400 通用文案（「请求参数或配置不正确」，后端不记 4xx），命令执行不受影响；**≤ 0.9.x 无此依赖**。安装/升级前必须 `uname -r` 核对并跑 `scripts/check-dependencies/check.py`（`kernel.level=fail` 退出码 1，**阻断**；≤0.9.x 目标仅 warn）。已出现文件面板 400 时先查内核（`uname -r` < 5.6 即命中），再按工作区记录 schema 校验区分「升级残留旧字段」这一独立故障模式——不要先动数据层。
 
 **LLM Capacity Planner**：50/100/500/1000 并发、MoE/Dense、长上下文、FP8/INT8、国产硬件与 vLLM/SGLang/MindIE/TensorRT-LLM 选型 → `runbooks/llm-capacity-assessment.md` + `runbooks/llm-engine-selection.md` + `runbooks/llm-production-acceptance.md` + `runbooks/llm-benchmark-testing.md`。只做可复现估算；实测、价格、实机兼容性缺失时保持 PENDING/UNKNOWN。
 

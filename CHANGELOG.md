@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.1 (2026-12-18) — 分发侧补齐（内核门槛内联 SKILL.md）
+
+- 背景：Skillshub 分发单元为单文件 SKILL.md，2.3.0 的内核门槛只落在完整包侧（scripts/runbooks/references/模块卡），studio 沙箱 agent 读不到——本版把规则内联进分发单元，补齐 2.3.0 主题在 Skillshub 侧的生效路径。
+- `SKILL.md` §5：新增「内核门槛（Product 0.10.x）」段——≥5.6 要求、openat2/ENOSYS 原理、400 通用文案掩盖、`check.py` 门禁（fail 阻断/≤0.9.x warn）、与「升级残留旧字段 400」独立故障模式的区分；路由表 Infrastructure Discovery 行执行入口补 `scripts/check-dependencies/check.py`。router leanness 通过（63 行 ≤90、无地址字面量）。
+- `manifest.yaml`：兼容矩阵补 2.3.1 × 0.10.0（DOCUMENTED）行。
+- 版本正式落为 2.3.1（2026-12-18，tag `skill-v2.3.1`）；VERSION/manifest/package.json/CHANGELOG/dist 五处同步；Skillshub 私有库重传与运行时复测见 `install-verification.md`。
+
 ## 2.3.0 (2026-12-18) — 能力增量（内核版本门槛）
 
 - **背景**：2026-12-18 离线环境（web-0001，内核 `4.19.0-arm64-server`）升级 Product 0.10.0.3 后「工作文件」面板 400 失效——根因是 0.10.x 双引擎 Sandbox 文件通道 `sandbox-execd` 以 **openat2(2)** 受限读写（内核 5.6 引入），4.19 上 ENOSYS，且后端不记 4xx、服务端零痕迹。站点文档（ai-agent-site 11 页）同轮已同步内核 ≥5.6 要求与推荐发行版清单。

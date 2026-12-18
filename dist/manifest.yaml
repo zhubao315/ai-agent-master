@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 2.3.0
+skill_version: 2.3.1
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -212,6 +212,11 @@ compatibility_matrix:
     status: DOCUMENTED
     evidence: "厂商 0.10.0 文档 runtime-layout（sandbox-execd openat2 受限读写原文）；CHANGELOG 2.3.0（内核判定单测 + 本机 check.py/discover.py 实测）；install-verification.md 承接 2.2.1×0.10.0 运行时 PASS"
     notes: "内核版本门槛增量（check.py 门禁 / discover.py gap / deploy.md 前置 / troubleshooting §7）；平台兼容基线同 2.2.1；Skillshub 重传与运行时复测 PENDING（至下次同步）"
+  - skill_version: "2.3.1"
+    platform_version: "0.10.0"
+    status: DOCUMENTED
+    evidence: "SKILL.md §5 内核门槛段（2.3.0 分发侧补齐）；兼容基线与验证同 2.3.0/2.2.1；Skillshub 重传与 studio 复测结果见 install-verification.md"
+    notes: "分发单元（单文件 SKILL.md）内联内核门槛规则；发布后执行私有库重传与运行时复测"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING
