@@ -28,6 +28,7 @@
 | T2 内核门槛 invoke | PASS | `POST /api/invoke`（新会话，`turn.modelId=qwen4-35b-a3b` 覆盖）→ `completed`；答案引用 SKILL.md「内核门槛（Product 0.10.x）」节：≥5.6 / openat2 / ENOSYS / 400 通用文案掩盖 / `check.py` fail 阻断（≤0.9.x 仅 warn）/ 与「升级残留旧字段 400」区分——**4 检查点全中**；agent 如实声明沙箱未随附脚本文件（与已知沙箱边界一致，未编造） |
 | 测试痕迹 | NOTE | 同步与复测会话/交付物保留在 `me/assistant`（studio 可见，沿用 2.2.1 先例）；私有库内容为正式版本，无回滚项 |
 | 2026-12-20 补记 | PASS | 第二个工作区副本 `me/ops-master-src` 经同一 `update-from-skillhub` 链路 60357414(2.2.1)→7ba7ec44(2.3.1)，MATCH:true；ops-master agent 包同步重打包（描述/OPS-GUIDE 版本表更新） |
+| 2026-12-20 0.10.1.1 运行时复测 | PASS | 平台升级 0.10.1.1（镜像 `20261220.1797744166`，verify 20/20）后，ops-master 冒烟 invoke（`qwen4-35b-a3b` 覆盖）completed：agent 按新 AGENTS.md 输出指引、可见两技能、并自行 VERIFIED 确认 SKILL.md「内核门槛（Product 0.10.x）」节（≥5.6/openat2/check.py 阻断）在位——2.3.1 内容在新平台运行时生效。详见 `audit/platform-upgrade-0.10.1.1-20261220.md` §5.4 |
 
 ## 本轮验证（2026-12-17，最终内容 2.2.1 复测）
 技能内容规范哈希（服务端口径 `sha256(relativePath\0content\0)`）：最终版 `603574149af8d720…`；旧版（11 月）`d782394c…`。

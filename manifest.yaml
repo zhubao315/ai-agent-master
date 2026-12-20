@@ -50,14 +50,14 @@ target:
     - https://192.168.1.3:8060/
 
 compatibility:
-  supported_versions: "0.10.0（含 0.10.0.3 主镜像补丁；0.9.3 为历史基线，其它版本待验证）"
-  verified_version: "0.10.0"
-  verified_build: "20261210.1796932157"
-  verified_onlyoffice: "9.4.0-session.16-r8-fonts3"
-  verified_patch: "0.10.0.3"
-  verified_database: "022_workspace_project_registry"
+  supported_versions: "0.10.x（0.10.1 / 0.10.1.1 主镜像补丁已验证；0.10.0 含 0.10.0.3 为历史基线；其它版本待验证）"
+  verified_version: "0.10.1.1"
+  verified_build: "20261220.1797744166"
+  verified_onlyoffice: "9.4.0-session.16-r17-fonts3"
+  verified_patch: "0.10.1.1"
+  verified_database: "026_retire_image_inspection"
   verified_platform_base: "20261210.standard.1"
-  verified_cli: "Deploy 0.6.22 / Image 0.5.54 / Software 0.8.0"
+  verified_cli: "Deploy 0.6.27 / Image 0.5.64 / Software 0.8.2"
 
 source:
   repository: https://github.com/zhubao315/ai-agent-master.git
@@ -160,6 +160,26 @@ evidence_ledger:
     captured_at: "2026-11-24"
     review_by: "on new service discovery"
     owner: platform-ops
+  - id: EV-20261220-01
+    claim: "0.10.1.1 主镜像补丁在本地实例端到端应用（update-service ai-agent + docx-rewriter 侧车同镜像对齐），verify --scope all 20/20 PASS，DB quick_check ok / 26 迁移，AllFonts 基线不变，回退材料（旧镜像+DB 快照+工具备份）在位"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.1.1-20261220.md"]
+    captured_at: "2026-12-20"
+  - id: EV-20261220-02
+    claim: "edge.endpoint.crt-policy 存量差异关闭：Caddyfile 信任块按 Deploy 0.6.27 internal 模板精准替换为 /crt/* → 404，保留 incident-containment 与 docx-rewriter 现场定制块；validate+热重载零停机，verify 20/20 本实例首次全绿（EV-20261214-02 关闭）"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.1.1-20261220.md §5.2"]
+    captured_at: "2026-12-20"
+  - id: EV-20261220-03
+    claim: "7 个工具包与 0.10.1 bootstrap 逐文件哈希对齐；browser 包曾过时（3 文件），经官方 update-tool 更新（sha256 ab4ecaaf…，注册库复核 modelExposure direct + waitUntil/closeSession 在位）"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.1.1-20261220.md §5.1"]
+    captured_at: "2026-12-20"
+  - id: EV-20261220-04
+    claim: "技能内容 2.3.1 / gdmp-master 2.1.0 在 0.10.1.1 运行时验证：私有库+assistant+ops-master-src+台账四方哈希一致（state 全 same），ops-master 冒烟 invoke 3/3 PASS（含 agent 自行 VERIFIED 确认内核门槛章节）"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.1.1-20261220.md §5.4", "install-verification.md"]
+    captured_at: "2026-12-20"
     confidence: high
 
 risk_classification:
