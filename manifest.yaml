@@ -1,5 +1,6 @@
 name: ai-agent-master
-skill_version: 2.4.0
+skill_version: 0.10.3
+version_policy: "follow-agent-version（自 0.10.3 起技能版本号与 AI-Agent 平台版本同号；平台发版时同步升号并发布 skill-v<platform-version>）"
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
 schema: schemas/artifacts.schema.json
@@ -247,11 +248,11 @@ compatibility_matrix:
     status: VERIFIED
     evidence: "install-verification.md（2026-12-18：私有库重传 content_matches_local=true；workspace update-from-skillhub → synced/same 7ba7ec44…；studio invoke 内核门槛 4 检查点 PASS）；commit 349023c"
     notes: "分发单元（单文件 SKILL.md）内联内核门槛规则；Skillshub 同步与运行时复测已于 2026-12-18 完成；工作区副本需显式 update-from-skillhub"
-  - skill_version: "2.4.0"
+  - skill_version: "0.10.3"
     platform_version: "0.10.3"
     status: VERIFIED
     evidence: "audit/platform-upgrade-0.10.3-20261223.md（verify 20/20、r17/r19 双插件并存、DB 026、AllFonts 不变、openapi 523 路径、cli.json 0.2.56）；install-verification.md"
-    notes: "分发单元内联跨版插件并存规则（r17→r19）；兼容基线 0.10.3 / r19-fonts3 / Deploy 0.6.27；Skillshub 同步与 ops-master 重打包见 install-verification.md"
+    notes: "分发单元内联跨版插件并存规则（r17→r19）；兼容基线 0.10.3 / r19-fonts3 / Deploy 0.6.27；自本版起技能版本跟随 Agent 平台版本同号；Skillshub 同步与 ops-master 重打包见 install-verification.md"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING

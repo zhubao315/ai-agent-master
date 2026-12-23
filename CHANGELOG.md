@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.3 (2026-12-23) — 版本与 Agent 平台对齐（后续跟随 Agent 版本同号升级）
+
+- **版本策略变更**：自本版起，`ai-agent-master` 技能版本号不再使用独立 2.x 序列，改为**跟随 AI-Agent 平台（Agent）版本同号**：平台 0.10.3 → 技能 0.10.3；后续平台发版时技能同步升为相同版本号并发布 `skill-v<platform-version>` 标签。
+- 内容基线承接 2.4.0（SKILL.md 未变更，规范哈希仍为 `bd1110cc…`）：0.10.3 兼容基线、r17→r19 跨版插件并存门禁、DB 026、ONLYOFFICE r19-fonts3、Deploy 0.6.27 / Image 0.5.64 / Software 0.8.2。
+- VERSION / manifest / package.json / CHANGELOG / dist 五处同步为 `0.10.3`；compat 矩阵新增 0.10.3 × 0.10.3 VERIFIED 行；ops-master Agent 描述与 OPS-GUIDE 版本表同步为 0.10.3。
+
 ## 2.4.0 (2026-12-23) — 0.10.3 兼容基线与跨版插件并存门禁
 
 - 背景：本地实例从 0.10.1.1（r17 插件）跨版升级到 0.10.3（r19 插件），Deploy 0.6.27 前置门禁要求运行中 ONLYOFFICE 具备 `officecli-1.0.156-session.16-r19`；先做 r17/r19 双插件并存再切主服务，全量验收 20/20 通过。
