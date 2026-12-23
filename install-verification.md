@@ -1,4 +1,4 @@
-# 安装与验证报告（2026-12-18 更新，技能 2.3.1）
+# 安装与验证报告（2026-12-23 更新，技能 2.4.0）
 
 ## 环境
 - 目标：产品实例 `https://192.168.1.3:8060`（公网 38060）；**不是** 9090 文档站。
@@ -30,6 +30,16 @@
 | 2026-12-20 补记 | PASS | 第二个工作区副本 `me/ops-master-src` 经同一 `update-from-skillhub` 链路 60357414(2.2.1)→7ba7ec44(2.3.1)，MATCH:true；ops-master agent 包同步重打包（描述/OPS-GUIDE 版本表更新） |
 | 2026-12-20 0.10.1.1 运行时复测 | PASS | 平台升级 0.10.1.1（镜像 `20261220.1797744166`，verify 20/20）后，ops-master 冒烟 invoke（`qwen4-35b-a3b` 覆盖）completed：agent 按新 AGENTS.md 输出指引、可见两技能、并自行 VERIFIED 确认 SKILL.md「内核门槛（Product 0.10.x）」节（≥5.6/openat2/check.py 阻断）在位——2.3.1 内容在新平台运行时生效。详见 `audit/platform-upgrade-0.10.1.1-20261220.md` §5.4 |
 | 2026-12-23 0.10.3 平台升级 | PASS | 0.10.1.1 → 0.10.3（主镜像 `20261222.1797915072`，ONLYOFFICE r19-fonts3，先做 r17/r19 双插件并存）：verify 20/20、DB 026 quick_check ok、AllFonts 基线不变、openapi 523 路径、cli.json 0.2.56、登录/文件树/技能状态正常、7 项工具对齐。详见 `audit/platform-upgrade-0.10.3-20261223.md` |
+
+## 2.4.0 同步与发布（2026-12-23，0.10.3 兼容基线 + 跨版插件并存内联）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 版本发布 | PASS | VERSION/manifest/package.json/CHANGELOG/dist 五处同步为 2.4.0；validate 14 PASS / 0 FAIL；commit `64787c43`，tag `skill-v2.4.0` 已推送（远端一致） |
+| Skillshub 私有库重传 | PASS | `deploy/skill_api.py upload` → `replaced:true`；`get` → `content_matches_local:true`；canonical hash `sha256:bd1110cc19cd4b35ef24ac7bb3ca898e2f484f110407a5615d11d741eb9b95d2`（旧 2.3.1 为 `7ba7ec44…`） |
+| 工作区副本 ×2 | PASS | `assistant` 与 `ops-master-src` 经 `update-from-skillhub`（乐观锁）→ `action:updated`，状态 `synced/same`，磁盘副本均含「跨版插件并存」章节 |
+| ops-master agent 同步 | PASS | OPS-GUIDE 版本表 → 2.4.0（`bd1110cc…`）；`PUT /api/agenthub/private/{id}/package` 200（19086B）；描述更新为 2.4.0 / gdmp-master 2.1.0 |
+| studio invoke 复测 | PENDING | 本机 qwen4 推理实例（18389/18390）停机，`INVOCATION_FAILED: 无法连接到目标服务`；本次以私有库/工作区/磁盘四方哈希与内容为准，待推理服务恢复后补做 |
 
 ## 本轮验证（2026-12-17，最终内容 2.2.1 复测）
 技能内容规范哈希（服务端口径 `sha256(relativePath\0content\0)`）：最终版 `603574149af8d720…`；旧版（11 月）`d782394c…`。
