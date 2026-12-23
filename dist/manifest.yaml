@@ -192,6 +192,11 @@ evidence_ledger:
     evidence: ["audit/platform-upgrade-0.10.3-20261223.md §4"]
     captured_at: "2026-12-23"
     confidence: high
+  - id: EV-20261223-03
+    claim: "8060 ops-master 驱动 10 轮在宿主机新建第二套 0.10.3 环境 dev-b-next（8064–8068、独立 sandbox-b 引擎）：license active + qwen4 默认模型 + verify 20/20 + 2 技能/ops-master 迁移 + openat2 文件通道三步 + 安全合规全过 + 预览契约 + 容量 L1/L2/L4 基线 + full-backup 三层锚点；W1–W23 坑点内联 SKILL.md §5"
+    status: VERIFIED
+    evidence: ["install-verification.md（10 轮实测汇总）", "audit/platform-deploy-dev-b-next-20261223.md"]
+    captured_at: "2026-12-23"
 
 risk_classification:
   scale: [HIGH, MEDIUM, LOW]

@@ -51,6 +51,21 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 
 **LLM Capacity Planner**：50/100/500/1000 并发、MoE/Dense、长上下文、FP8/INT8、国产硬件与 vLLM/SGLang/MindIE/TensorRT-LLM 选型 → `runbooks/llm-capacity-assessment.md` + `runbooks/llm-engine-selection.md` + `runbooks/llm-production-acceptance.md` + `runbooks/llm-benchmark-testing.md`。只做可复现估算；实测、价格、实机兼容性缺失时保持 PENDING/UNKNOWN。
 
+### 实测坑点速查（W1–W23；权威全文见各轮报告与 OPS-GUIDE）
+- W1 invoke：新实例（workspace=0）须先建 workspace，body 带 workspaceRuntime:{source:{workspaceId},active:{kind:'self'}}；字段错按报错校正 ≤2 次。
+- W2/W3 事实：catalog=26（20261222.standard.1）；内核 ≥5.6（openat2 条件成立≠功能 PASS）。
+- W4/W16 路由：权威源=实例 openapi；匿名面与 edge 遏制规则按实例登记，跨实例状态码不可互推。
+- W8 license：权威判据 /api/license/status + /api/health；容器内 test -r 仅参考。
+- W9 技能：skills/install 需 {sourceType,sourceSkill}；update-from-skillhub 需乐观锁字段，两条路径不可互套。
+- W10/W15 Agent：download 导出 zip，upload 用 zip body + name query；sizeBytes=清单大小非 zip 字节；跨实例仅 agent.json（agentId 重写）与 environment.delta.tar 允许差异。
+- W11 私有库：content_matches_local=true 即字节级判据。
+- W12 文件：PUT files/content 创建；DELETE files?path= 必须 query + 空 JSON body {} 双给。
+- W13 内部组件（quse-gateway 等）：openapi 路由=[] ≠ 不存在，健康以 verify 为权威。
+- W14/W20 预览双轨：契约级（4xx 校验）与功能级（依赖引擎）分开；fs 负向=400，sql 必填 sql，引擎未启=503 环境性 PENDING。
+- W17/W18 安全/TLS：危险路由逐实例登记；凭据三基线（registration-code 600 / env 键名 / 日志 0 命中）；本地 CA 的 SAN 仅含 IP，回环地址必然 mismatch 属预期。
+- W19/W22 回滚锚点三层：单镜像 + full-backup（backup.json 四服务锚点）+ pre-license；锚点以 image ID 为准，备份≠恢复。
+- W21/W23 容量基线：缩减梯度须登记偏差并限定域；单次实测=INITIAL，静置复测达标才升 STABLE，不作 SLO 承诺。
+
 ## 6. 加载规则
 
 入口只保留判断与路由。一次任务最多加载 2–3 份 reference；具体操作再加载 runbook。发现类任务先跑只读脚本，再读参考。所有产物结构见 `schemas/artifacts.schema.json`，脱敏样例见 `examples/`。

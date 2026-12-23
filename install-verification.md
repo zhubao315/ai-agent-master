@@ -42,6 +42,11 @@
 | 工作区副本 ×2 | PASS | `assistant` 与 `ops-master-src` 经 `update-from-skillhub`（乐观锁）→ `action:updated`，状态 `synced/same`，磁盘副本均含「跨版插件并存」章节 |
 | ops-master agent 同步 | PASS | OPS-GUIDE 版本表 → 2.4.0（`bd1110cc…`）；`PUT /api/agenthub/private/{id}/package` 200（19086B）；描述更新为 2.4.0 / gdmp-master 2.1.0 |
 | studio invoke 复测 | PENDING | 本机 qwen4 推理实例（18389/18390）停机，`INVOCATION_FAILED: 无法连接到目标服务`；本次以私有库/工作区/磁盘四方哈希与内容为准，待推理服务恢复后补做 |
+| 2026-12-23 补闭环 | PASS | qwen4 推理实例恢复后 ops-master 冒烟 invoke `completed` 3/3（含「跨版插件并存 r17→r19」章节确认），PENDING 销案；详见 `audit/platform-deploy-dev-b-next-20261223.md` |
+
+## 0.10.3-r2：10 轮 8065 部署实测与坑点回写（2026-12-23）
+
+以 8060 ops-master 为驱动、operator 在宿主机执行，10 轮（R1–R10）新建并验收第二套 0.10.3 环境 `dev-b-next`（8064–8068、独立 sandbox-b 引擎）：license active、qwen4 默认模型、verify 20/20、2 技能+ops-master 迁移、openat2 文件通道三步、安全合规全过、预览契约级验收、容量 L1/L2/L4 基线、三层回退锚点。W1–W23 实测坑点已内联 `SKILL.md` §5 并回写 ops-master OPS-GUIDE；版本坐标仍为 0.10.3（跟随 Agent 版本），同版本替换发布。完整证据见 `audit/platform-deploy-dev-b-next-20261223.md`。
 
 ## 本轮验证（2026-12-17，最终内容 2.2.1 复测）
 技能内容规范哈希（服务端口径 `sha256(relativePath\0content\0)`）：最终版 `603574149af8d720…`；旧版（11 月）`d782394c…`。
