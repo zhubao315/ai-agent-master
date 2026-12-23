@@ -41,7 +41,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 | Agent Evaluation | `skills/agent-evaluation.md` | `references/agent-evaluation.md`、`evals/metrics.md` | `evals/cases.json`、`evals/runner.py` |
 | Sandbox Extension Packages | `skills/sandbox-packages.md` | `references/shared-software.md` | `runbooks/sandbox-packages.md`；在线文档 `https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/` |
 
-通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`。
+通用操作仍走 `runbooks/install.md`、`deploy.md`、`health-check.md`、`upgrade.md`、`rollback.md`、`fault-scenarios.md`；**跨实例数据迁移**（技能/Agent 包/工作空间文件/模型/License 按单元搬运，整实例 restore 不得并入运行中实例）→ `runbooks/instance-migration.md`。
 
 **沙箱扩展包**：判定以 `catalog.json` 的 `entries` 与对象 `payload/` 为准（不能只 `find packages/python/`）；Profile 勾选只对新建容器生效，老容器需页面保存软件选择 / `refresh-software` / 原地补装；断网环境 wheel 必须匹配 `runtimeAbi`（`cpython-312-x86_64-linux-musl`）。执行前**必须**读在线文档 `.../python-pptx/` 与 `.../custom-packages/`，避免遗漏判定、离线步骤与老容器修复。
 

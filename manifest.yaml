@@ -197,6 +197,11 @@ evidence_ledger:
     status: VERIFIED
     evidence: ["install-verification.md（10 轮实测汇总）", "audit/platform-deploy-dev-b-next-20261223.md"]
     captured_at: "2026-12-23"
+  - id: EV-20261223-04
+    claim: "跨实例迁移能力：8060 盘点（20 工作空间 / 1 私有 Agent / 26 私有技能 / 9 模型）≈迁移单元矩阵；各单元导入导出路径经 8060→8065 实测（agenthub zip、skillshub+install、files 三步、admin models camelCase、license 文件式）；整实例 restore 仅恢复用途，不得并入运行中实例"
+    status: VERIFIED
+    evidence: ["runbooks/instance-migration.md", "audit/platform-deploy-dev-b-next-20261223.md §3"]
+    captured_at: "2026-12-23"
 
 risk_classification:
   scale: [HIGH, MEDIUM, LOW]
