@@ -1,4 +1,4 @@
-# 安装与验证报告（2026-12-23 更新，技能 2.4.0）
+# 安装与验证报告（2026-12-23 更新，技能 0.10.3 — 跟随 Agent 版本）
 
 ## 环境
 - 目标：产品实例 `https://192.168.1.3:8060`（公网 38060）；**不是** 9090 文档站。
@@ -31,7 +31,9 @@
 | 2026-12-20 0.10.1.1 运行时复测 | PASS | 平台升级 0.10.1.1（镜像 `20261220.1797744166`，verify 20/20）后，ops-master 冒烟 invoke（`qwen4-35b-a3b` 覆盖）completed：agent 按新 AGENTS.md 输出指引、可见两技能、并自行 VERIFIED 确认 SKILL.md「内核门槛（Product 0.10.x）」节（≥5.6/openat2/check.py 阻断）在位——2.3.1 内容在新平台运行时生效。详见 `audit/platform-upgrade-0.10.1.1-20261220.md` §5.4 |
 | 2026-12-23 0.10.3 平台升级 | PASS | 0.10.1.1 → 0.10.3（主镜像 `20261222.1797915072`，ONLYOFFICE r19-fonts3，先做 r17/r19 双插件并存）：verify 20/20、DB 026 quick_check ok、AllFonts 基线不变、openapi 523 路径、cli.json 0.2.56、登录/文件树/技能状态正常、7 项工具对齐。详见 `audit/platform-upgrade-0.10.3-20261223.md` |
 
-## 2.4.0 同步与发布（2026-12-23，0.10.3 兼容基线 + 跨版插件并存内联）
+## 2.4.0 → 0.10.3 版本对齐与发布（2026-12-23，跟随 Agent 版本）
+
+版本策略变更：自 0.10.3 起技能版本号与 AI-Agent 平台同号（`manifest.yaml#version_policy: follow-agent-version`），后续平台发版时同步升号并发布 `skill-v<platform-version>`。SKILL.md 内容承接 2.4.0 未变，规范哈希仍为 `bd1110cc…`；版本坐标五处对齐为 `0.10.3`，tag `skill-v0.10.3`（commit `9f4f7df`），validate 14 PASS / 0 FAIL，ops-master OPS-GUIDE/描述同步为 0.10.3 并重打包（19090B）。
 
 | 项 | 结果 | 证据 |
 |---|---|---|
