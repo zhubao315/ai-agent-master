@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4.0 (2026-12-23) — 0.10.3 兼容基线与跨版插件并存门禁
+
+- 背景：本地实例从 0.10.1.1（r17 插件）跨版升级到 0.10.3（r19 插件），Deploy 0.6.27 前置门禁要求运行中 ONLYOFFICE 具备 `officecli-1.0.156-session.16-r19`；先做 r17/r19 双插件并存再切主服务，全量验收 20/20 通过。
+- `SKILL.md` §5：新增「跨版插件并存（Product 0.10.1 r17 → 0.10.2/0.10.3 r19）」段——r19 探测口径、并存顺序、DB 026 不变、`--force` 不绕过插件门禁；延续 2.3.1 分发单元内联先例（router leanness 保持）。
+- `manifest.yaml`：`skill_version: 2.4.0`，compatibility 基线升至 0.10.3 / build `20261222.1797915072` / r19-fonts3 / DB 026；新增 2.4.0 × 0.10.3 VERIFIED 矩阵行与 EV-20261223-01/02；审计见 `audit/platform-upgrade-0.10.3-20261223.md`。
+- 版本正式落为 2.4.0（tag `skill-v2.4.0`）；VERSION/manifest/package.json/CHANGELOG/dist 五处同步；Skillshub 私有库重传、工作区副本同步与 ops-master 重打包见 `install-verification.md`。
+
 ## 2.3.1 (2026-12-18) — 分发侧补齐（内核门槛内联 SKILL.md）
 
 - 背景：Skillshub 分发单元为单文件 SKILL.md，2.3.0 的内核门槛只落在完整包侧（scripts/runbooks/references/模块卡），studio 沙箱 agent 读不到——本版把规则内联进分发单元，补齐 2.3.0 主题在 Skillshub 侧的生效路径。

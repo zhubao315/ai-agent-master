@@ -47,6 +47,8 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 
 **内核门槛（Product 0.10.x）**：宿主内核必须 **≥ 5.6**——Sandbox 文件通道（`system-workspace-files` / `system-project-files` 常驻容器内 `sandbox-execd`）以 openat2(2) 受限读写 `/workspaces`、`/projects`，低于 5.6 返回 ENOSYS：文件面板全部失效且被包成 400 通用文案（「请求参数或配置不正确」，后端不记 4xx），命令执行不受影响；**≤ 0.9.x 无此依赖**。安装/升级前必须 `uname -r` 核对并跑 `scripts/check-dependencies/check.py`（`kernel.level=fail` 退出码 1，**阻断**；≤0.9.x 目标仅 warn）。已出现文件面板 400 时先查内核（`uname -r` < 5.6 即命中），再按工作区记录 schema 校验区分「升级残留旧字段」这一独立故障模式——不要先动数据层。
 
+**跨版插件并存（Product 0.10.1 r17 → 0.10.2/0.10.3 r19）**：0.10.2/0.10.3 主程序要求 ONLYOFFICE 插件 `officecli-1.0.156-session.16-r19`；Deploy 前置门禁在运行中 ONLYOFFICE 容器内探测该插件的 `config.json` 与 `adapter.js`，缺失即阻断主服务升级。从 0.10.1（r17）跨版升级须先把 r19 插件目录拷入运行中容器与 r17 并存、确认两版 `config.json` 均返回 200，再切主服务，主服务验收后再切 ONLYOFFICE 至 r19-fonts3；SQLite 保持 026 无需跨库迁移；**`--force` 只跳过 Office 活动编辑连接守卫，不跳过插件门禁，不得用来强推**。
+
 **LLM Capacity Planner**：50/100/500/1000 并发、MoE/Dense、长上下文、FP8/INT8、国产硬件与 vLLM/SGLang/MindIE/TensorRT-LLM 选型 → `runbooks/llm-capacity-assessment.md` + `runbooks/llm-engine-selection.md` + `runbooks/llm-production-acceptance.md` + `runbooks/llm-benchmark-testing.md`。只做可复现估算；实测、价格、实机兼容性缺失时保持 PENDING/UNKNOWN。
 
 ## 6. 加载规则
