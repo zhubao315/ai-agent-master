@@ -29,6 +29,7 @@
 | 测试痕迹 | NOTE | 同步与复测会话/交付物保留在 `me/assistant`（studio 可见，沿用 2.2.1 先例）；私有库内容为正式版本，无回滚项 |
 | 2026-12-20 补记 | PASS | 第二个工作区副本 `me/ops-master-src` 经同一 `update-from-skillhub` 链路 60357414(2.2.1)→7ba7ec44(2.3.1)，MATCH:true；ops-master agent 包同步重打包（描述/OPS-GUIDE 版本表更新） |
 | 2026-12-20 0.10.1.1 运行时复测 | PASS | 平台升级 0.10.1.1（镜像 `20261220.1797744166`，verify 20/20）后，ops-master 冒烟 invoke（`qwen4-35b-a3b` 覆盖）completed：agent 按新 AGENTS.md 输出指引、可见两技能、并自行 VERIFIED 确认 SKILL.md「内核门槛（Product 0.10.x）」节（≥5.6/openat2/check.py 阻断）在位——2.3.1 内容在新平台运行时生效。详见 `audit/platform-upgrade-0.10.1.1-20261220.md` §5.4 |
+| 2026-12-23 0.10.3 平台升级 | PASS | 0.10.1.1 → 0.10.3（主镜像 `20261222.1797915072`，ONLYOFFICE r19-fonts3，先做 r17/r19 双插件并存）：verify 20/20、DB 026 quick_check ok、AllFonts 基线不变、openapi 523 路径、cli.json 0.2.56、登录/文件树/技能状态正常、7 项工具对齐。详见 `audit/platform-upgrade-0.10.3-20261223.md` |
 
 ## 本轮验证（2026-12-17，最终内容 2.2.1 复测）
 技能内容规范哈希（服务端口径 `sha256(relativePath\0content\0)`）：最终版 `603574149af8d720…`；旧版（11 月）`d782394c…`。

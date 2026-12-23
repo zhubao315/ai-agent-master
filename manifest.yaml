@@ -50,11 +50,11 @@ target:
     - https://192.168.1.3:8060/
 
 compatibility:
-  supported_versions: "0.10.x（0.10.1 / 0.10.1.1 主镜像补丁已验证；0.10.0 含 0.10.0.3 为历史基线；其它版本待验证）"
-  verified_version: "0.10.1.1"
-  verified_build: "20261220.1797744166"
-  verified_onlyoffice: "9.4.0-session.16-r17-fonts3"
-  verified_patch: "0.10.1.1"
+  supported_versions: "0.10.x（0.10.3 已验证；0.10.1 / 0.10.1.1 / 0.10.0 含 0.10.0.3 为历史基线；其它版本待验证）"
+  verified_version: "0.10.3"
+  verified_build: "20261222.1797915072"
+  verified_onlyoffice: "9.4.0-session.16-r19-fonts3"
+  verified_patch: "0.10.3"
   verified_database: "026_retire_image_inspection"
   verified_platform_base: "20261210.standard.1"
   verified_cli: "Deploy 0.6.27 / Image 0.5.64 / Software 0.8.2"
@@ -180,6 +180,16 @@ evidence_ledger:
     status: VERIFIED
     evidence: ["audit/platform-upgrade-0.10.1.1-20261220.md §5.4", "install-verification.md"]
     captured_at: "2026-12-20"
+  - id: EV-20261223-01
+    claim: "0.10.1.1 → 0.10.3 跨版升级完成：按 0.10.2 指南先做 r17/r19 双插件并存，再切主镜像 20261222.1797915072 与 ONLYOFFICE r19-fonts3；verify --scope all 20/20 PASS，DB 026 quick_check ok，AllFonts 基线不变，openapi 523 路径，cli.json 0.2.56"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.3-20261223.md"]
+    captured_at: "2026-12-23"
+  - id: EV-20261223-02
+    claim: "0.10.3 bootstrap 工具 ZIP（browser ab4ecaaf…、publishUrl bc7b5b5f…）与已装 7 项工具一致，无工具维护待办；docx-rewriter 侧车在升级前基线中已不存在"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.3-20261223.md §4"]
+    captured_at: "2026-12-23"
     confidence: high
 
 risk_classification:
