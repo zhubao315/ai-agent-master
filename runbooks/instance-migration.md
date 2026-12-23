@@ -32,7 +32,7 @@
 | 单元 | 源侧导出 | 目标侧导入 | 不变量 / 判据 |
 |---|---|---|---|
 | Agent 环境包 | `GET /api/agenthub/me/{agentId}/download`（zip） | `POST /api/agenthub/upload`（body=zip，`?name=` query） | 目标 201 返回新 `agentId`；跨实例导出仅 `agent.json`（agentId 重写）与 `environment.delta.tar` 允许差异；`sizeBytes`=清单大小非 zip 字节 |
-| 技能 | `POST /api/skillshub/private/upload`（单文件 SKILL.md） | `POST /api/v2/workspaces/{ws}/skills/install` body `{sourceType:'private',sourceSkill}` | 私有库读回 `content_matches_local=true`；工作区 `update-from-skillhub` 用乐观锁字段（两条路径 body 不可互套）；状态 `same` |
+| 技能 | `GET /api/skillshub/private/{name}/download`（完整包 zip） | `POST /api/skillshub/private/upload` **multipart（file 字段=zip）** → `POST /api/v2/workspaces/{ws}/skills/install` body `{sourceType:'private',sourceSkill}`（公开来源技能用 `sourceType:'public'`） | 规范哈希一致；`content_matches_local=true`；`update-from-skillhub` 用乐观锁字段（两条路径 body 不可互套）；状态 `same`；**JSON `{content}` 单文件上传会把多文件技能降级成单文件——必须 multipart ZIP** |
 | 工作空间文件 | `GET .../files/tree`、`GET .../files/content?path=`、`GET .../files/download`（归档） | `PUT .../files/content` `{path,content}`、`PUT .../files/archive`（解包） | 逐字节一致；删除 `DELETE .../files?path=` 必须 query + 空 JSON body `{}` 双给 |
 | 模型配置 | `GET /api/admin/models`（token 不打印） | `POST /api/admin/models`（camelCase：`id`、`apiStyle` 必填）→ `PUT /api/admin/models/default` `{modelId}` | `/api/health`.model 回显 `aiModel` 而非 `id`；token 由操作者重新输入 |
 | License | 源 `runtime/license/registration-code`（600） | 目标同路径 `install -m 600` + 重启 | machineCode 宿主级绑定；`/api/license/status` active；商务条款单独确认 |
@@ -95,6 +95,19 @@ AI_AGENT_BASE_URL=https://<A> AI_AGENT_USER=me AI_AGENT_PASSWORD="$(cat)" \
 - 哈希不一致：不覆盖，回贴差异明细（文件/条目级）。
 - 目标健康异常：停迁移，按回滚步骤恢复目标，源不受影响。
 - 事件线（任一触发即停并升级）：管理路由匿名可达、明文凭据出现、目标数据损坏。
+
+### 实测坑点（2026-12-23 8060→8065 全量迁移）
+
+| 坑 | 现象 | 正确处理 |
+|---|---|---|
+| 技能 JSON 单文件上传 | 上传 200 但多文件技能降级（download 包变小，规范哈希不同） | 用 multipart ZIP（`file` 字段）上传完整包 |
+| `files/extract` 带 `renameOnConflict` | 400 通用文案 | 该字段不支持；默认即自动改名，省略 |
+| `files/upload` 的 filename 带子目录 | 200 但只落根目录 basename | 先 `POST files/directory` 建目录，再 `PATCH files/move {oldPath,newPath}` |
+| 同名文件（如多个 index.html） | 根文件被最后一次 move 带走 | 迁移顺序：先子目录文件、后根文件 |
+| 单文件 base64 超大（约 30–50MB 起） | 连接被重置（body 超限） | 大文件直接拷入目标 `filesRoot`（文件面即文件系统，终态等价），完成后全树核对 |
+| `/api/v2/workspaces` 响应键 | 不是 `workspaces` | 键为 `items` |
+| 公开库已下架的技能 | `install` public 404 | 从源工作区已装文件 `profile/skills/<name>/SKILL.md` 取内容 → 上传目标私有库 → 按 private 安装 |
+| 工作区技能镜像 | 只迁私有库不够 | 逐工作区查 `skills/status`，按来源类型（private/public）分别 install |
 
 ## 11 回滚步骤
 

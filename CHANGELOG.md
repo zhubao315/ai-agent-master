@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.3-r4 (2026-12-23) — 跨实例迁移实测回写：全量 8060→8065 执行（同版本迭代，替换 0.10.3 标签）
+
+- 按 `runbooks/instance-migration.md` 在 8060→8065 执行全量迁移：技能 26/26（multipart 完整包）、工作空间 20/20、文件 2566/2566、模型 9/9（token 静默）、Agent 1/1；两端 verify 20/20、目标 invoke completed。
+- runbook 增补 8 条实测坑点：JSON 单文件上传降级多文件技能（必须 multipart ZIP）、extract 不支持 renameOnConflict、upload 只落根目录需 directory+move、同名文件先子目录后根、超大文件 base64 重置需直拷回退并全树核对、workspaces 响应键为 items、公开库下架技能从已装文件恢复、工作区技能需逐区按来源类型镜像。
+
 ## 0.10.3-r3 (2026-12-23) — 新增跨实例数据迁移能力（同版本迭代，替换 0.10.3 标签）
 
 - 新增 `runbooks/instance-migration.md`（12 节标准结构）：迁移单元矩阵（Agent 包 / 技能 / 工作空间文件 / 模型配置 / License / 不迁移项）、双契约、哈希验收、凭据边界、分批顺序与回退。
