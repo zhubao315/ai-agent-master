@@ -8,31 +8,33 @@
 **文档站（GitHub Pages）**：<https://zhubao315.github.io/ai-agent-master/>（Hugo + oink，由文档站仓库 `zhubao315/ai-agent` 构建；本仓库为独立技能仓库）。扩展包任务的权威文档见 [python-pptx](https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/) 与 [custom-packages](https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/custom-packages/)。
 
 <p align="center">
-  <img alt="Skill" src="https://img.shields.io/badge/skill-ai--agent--master%20v2.2.0-7c3aed?style=flat-square">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-AI--Agent%200.10.0-2563eb?style=flat-square">
+  <img alt="Skill" src="https://img.shields.io/badge/skill-ai--agent--master%200.10.3-7c3aed?style=flat-square">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-AI--Agent%200.10.3-2563eb?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-6b7280?style=flat-square">
-  <a href="https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v2.2.0"><img alt="Release" src="https://img.shields.io/badge/release-skill--v2.2.0-2ea44f?style=flat-square"></a>
+  <a href="https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v0.10.3"><img alt="Release" src="https://img.shields.io/badge/release-skill--v0.10.3-2ea44f?style=flat-square"></a>
 </p>
 
 ## 一条命令安装
 
 ```bash
-npm install -g github:zhubao315/ai-agent-master#skill-v2.2.0
+npm install -g github:zhubao315/ai-agent-master#skill-v0.10.3
 ai-agent-master                      # 安装/升级到 ~/.config/opencode/skills
 ai-agent-master --check-only         # 只校验
 ai-agent-master --dry-run            # 预演安装目标，不写入
 ai-agent-master --uninstall          # 卸载
 ```
 
-免安装运行：`npx github:zhubao315/ai-agent-master#skill-v2.2.0`
-历史标签 `skill-v1.0.0`、`skill-v1.1.0`、`skill-v2.0.0`、`skill-v2.1.0` 保留；资产归档于 `releases/`，tag 不改写。
-当前版本发布说明：[RELEASE-NOTES-V2.2.0.md](RELEASE-NOTES-V2.2.0.md) · [GitHub Release skill-v2.2.0](https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v2.2.0)。
+免安装运行：`npx github:zhubao315/ai-agent-master#skill-v0.10.3`
+**版本策略**：自 0.10.3 起技能版本跟随 AI-Agent 平台版本同号（`manifest.yaml#version_policy: follow-agent-version`），后续平台发版时同步升号并发布 `skill-v<platform-version>`。
+历史标签 `skill-v1.0.0`、`skill-v1.1.0`、`skill-v2.0.0`、`skill-v2.1.0`、`skill-v2.2.1`、`skill-v2.3.0`、`skill-v2.3.1` 保留；资产归档于 `releases/`，tag 不改写（2.4.0 中间标签已由 0.10.3 替换）。
+当前版本发布说明：[CHANGELOG.md](CHANGELOG.md) · [GitHub Release skill-v0.10.3](https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v0.10.3)。
 
 ## 当前兼容版本
 
 | 技能版本 | 平台版本 | 状态 | 依据 |
 |---|---|---|---|
-| **2.2.0** | **0.10.0 / 0.10.0.3** | `DOCUMENTED` | 平台升级 VERIFIED：`audit/platform-upgrade-0.10.0-20261214.md`；技能运行时在该平台版本上未复测 → PENDING |
+| **0.10.3** | **0.10.3**（DB 026 / ONLYOFFICE r19-fonts3 / Deploy 0.6.27） | `VERIFIED` | `audit/platform-upgrade-0.10.3-20261223.md`（verify 20/20、r17/r19 双插件并存、AllFonts 不变、openapi 523 路径、cli.json 0.2.56）；`install-verification.md` |
+| 2.4.0 / 2.3.1 / 2.3.0 / 2.2.1 | 0.10.0 / 0.10.1 / 0.10.1.1 | VERIFIED / DOCUMENTED（历史基线） | `install-verification.md`、`audit/platform-upgrade-0.10.1.1-20261220.md` |
 | 1.x / 2.0 / 2.1 | 0.9.3 | VERIFIED（历史基线） | `audit/platform-audit.md`、`install-verification.md` |
 | 任一 | 其它版本 | PENDING | 禁止高风险操作 |
 
@@ -87,10 +89,10 @@ python3 scripts/llm_capacity_planner.py domestic-comparison --model llama-3.1-70
 
 ## 真实验证状态
 
-- ✅ 原生 Skillshub 上传、逐字节读回、可发现、临时工作空间加载通过（0.9.3 历史证据，见 `install-verification.md`）。
-- ✅ 平台 0.9.3 → 0.10.0 + 0.10.0.3 升级实机验证：数据库 021 → 022、`sandbox-execd` v2、ONLYOFFICE r8-fonts3 + r14、四服务健康，见 `audit/platform-upgrade-0.10.0-20261214.md`。
-- ⚠️ 技能在 0.10.0 上的上传 / 发现 / 工作空间加载尚未复测 → `PENDING`，需授权后重跑 `install-verification.md`。
-- ⚠️ Agent 实际调用仍 BLOCKED（模型上游不可达，非 Skill 缺陷）；恢复后需复验。
+- ✅ 平台 0.10.1.1 → **0.10.3** 跨版升级实机验证：r17/r19 双插件并存、主镜像 `20261222.1797915072`、ONLYOFFICE r19-fonts3、DB 026 不变、`verify --scope all` **20/20**、AllFonts 基线不变、openapi 523 路径、cli.json 0.2.56，见 `audit/platform-upgrade-0.10.3-20261223.md`。
+- ✅ 0.10.3 版 Skillshub 私有库上传与逐字节读回（`bd1110cc…`）、`assistant` 与 `ops-master-src` 工作区副本 `synced/same`、ops-master Agent 包同步重打包（19090B），见 `install-verification.md`。
+- ✅ 历史证据：0.9.3 原生 Skillshub 上传/读回/发现/加载；0.9.3 → 0.10.0 + 0.10.0.3 升级（`audit/platform-upgrade-0.10.0-20261214.md`）；0.10.1.1 升级与 crt-policy 对齐（`audit/platform-upgrade-0.10.1.1-20261220.md`）。
+- ⚠️ 0.10.3 版 studio invoke 复测 **PENDING**：本机 qwen4 推理实例（18389/18390）停机导致 `INVOCATION_FAILED`（模型上游不可达，非 Skill 缺陷）；内容落地已由私有库/工作区/磁盘四方哈希确认，恢复后需按下方规程补验。
 
 **真实调用复验规程（BLOCKED 解除条件，2026-12-15 立）**：
 
@@ -104,9 +106,9 @@ python3 scripts/llm_capacity_planner.py domestic-comparison --model llama-3.1-70
 
 ```
 SKILL.md（路由入口）/ manifest.yaml / VERSION / CHANGELOG.md
-ENGINEERING_STANDARDS.md / CAPABILITY_MATRIX.md / RELEASE_NOTES.md / RELEASE-NOTES-V2.1.0.md / RELEASE-NOTES-V2.2.0.md / RELEASE_PLAN_v2.md
+ENGINEERING_STANDARDS.md / CAPABILITY_MATRIX.md / CHANGELOG.md / install-verification.md / RELEASE_NOTES.md / RELEASE-NOTES-V2.x.md / RELEASE_PLAN_v2.md
 skills/      7 张模块路由卡
-audit/       审计 + 容量升级审计 + v2 差距分析 + 0.10.0 升级审计
+audit/       审计 + 容量升级审计 + v2 差距分析 + 0.10.0 / 0.10.1.1 / 0.10.3 升级审计
 references/  专业参考 + references/llm-capacity/
 runbooks/    标准操作流程（12 节结构）+ LLM Capacity runbooks
 scripts/     采集器 + 21 项统一验证框架 + schema 校验 + llm_capacity/
