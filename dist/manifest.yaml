@@ -1,5 +1,5 @@
 name: ai-agent-master
-skill_version: 0.10.3
+skill_version: 0.10.4.1
 version_policy: "follow-agent-version（自 0.10.3 起技能版本号与 AI-Agent 平台版本同号；平台发版时同步升号并发布 skill-v<platform-version>）"
 standards: ENGINEERING_STANDARDS.md
 skills_index: skills/
@@ -51,14 +51,14 @@ target:
     - https://192.168.1.3:8060/
 
 compatibility:
-  supported_versions: "0.10.x（0.10.3 已验证；0.10.1 / 0.10.1.1 / 0.10.0 含 0.10.0.3 为历史基线；其它版本待验证）"
-  verified_version: "0.10.3"
-  verified_build: "20261222.1797915072"
-  verified_onlyoffice: "9.4.0-session.16-r19-fonts3"
-  verified_patch: "0.10.3"
+  supported_versions: "0.10.x（0.10.4 / 0.10.4.1 已验证；0.10.3 / 0.10.1 / 0.10.1.1 / 0.10.0 含 0.10.0.3 为历史基线；其它版本待验证）"
+  verified_version: "0.10.4.1"
+  verified_build: "20261230.1798598706"
+  verified_onlyoffice: "10.0.0-session.16-r19-fonts3"
+  verified_patch: "0.10.4.1"
   verified_database: "026_retire_image_inspection"
-  verified_platform_base: "20261210.standard.1"
-  verified_cli: "Deploy 0.6.27 / Image 0.5.64 / Software 0.8.2"
+  verified_platform_base: "20261222.standard.1"
+  verified_cli: "Deploy 0.6.28 / Image 0.5.65 / Software 0.8.2"
 
 source:
   repository: https://github.com/zhubao315/ai-agent-master.git
@@ -202,6 +202,11 @@ evidence_ledger:
     status: VERIFIED
     evidence: ["runbooks/instance-migration.md", "audit/platform-deploy-dev-b-next-20261223.md §3"]
     captured_at: "2026-12-23"
+  - id: EV-20261230-01
+    claim: "0.10.3 → 0.10.4 → 0.10.4.1 安全大版本升级完成：ONLYOFFICE 9.4.0（公网暴露、JWT 关闭、OOM 退出）→ 10.0.0 + 强制 HS256 JWT + 8443 严格白名单 + ai-agent-office-net 隔离网络 + 干净重建持久化卷；verify --scope all 22/22（含 onlyoffice.jwt 与 7 条安全边界），DB 026 不变，AllFonts 基线一致，cli.json 0.2.57"
+    status: VERIFIED
+    evidence: ["audit/platform-upgrade-0.10.4.1-20261230.md"]
+    captured_at: "2026-12-30"
 
 risk_classification:
   scale: [HIGH, MEDIUM, LOW]
@@ -263,6 +268,11 @@ compatibility_matrix:
     status: VERIFIED
     evidence: "audit/platform-upgrade-0.10.3-20261223.md（verify 20/20、r17/r19 双插件并存、DB 026、AllFonts 不变、openapi 523 路径、cli.json 0.2.56）；install-verification.md"
     notes: "分发单元内联跨版插件并存规则（r17→r19）；兼容基线 0.10.3 / r19-fonts3 / Deploy 0.6.27；自本版起技能版本跟随 Agent 平台版本同号；Skillshub 同步与 ops-master 重打包见 install-verification.md"
+  - skill_version: "0.10.4.1"
+    platform_version: "0.10.4.1"
+    status: VERIFIED
+    evidence: "audit/platform-upgrade-0.10.4.1-20261230.md（verify 22/22、ONLYOFFICE 10.0.0 强制 HS256 JWT、8443 白名单、office-net 隔离、干净重建卷、DB 026）"
+    notes: "高优先级安全升级：0.10.4 移除不安全无 JWT 路径，公网暴露过 9.4.0 的实例须干净重建持久化数据卷并轮换凭据；0.10.4.1 为独立主镜像补丁"
   - skill_version: "any"
     platform_version: "other"
     status: PENDING

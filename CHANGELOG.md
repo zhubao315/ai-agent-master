@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.4.1 (2026-12-30) — 跟随 Agent 0.10.4.1 安全大版本
+
+- 兼容基线升至 **0.10.4 / 0.10.4.1**：ONLYOFFICE 10.0.0（r19 插件）、强制 HS256 JWT、Caddy 8443 严格白名单、`ai-agent-office-net` internal 隔离、Deploy 0.6.28 / Image 0.5.65 / cli.json 0.2.57；DB 026 不变。
+- 新增 `audit/platform-upgrade-0.10.4.1-20261230.md` 与 EV-20261230-01（verify 22/22，新增 `onlyoffice.jwt` 与 `onlyoffice.endpoint.security-boundary`）。
+- 安全口径：曾将 9.4.0 ONLYOFFICE 入口暴露公网/不受控网段的实例禁止复用旧持久化卷，须干净重建并轮换凭据；官方不建议回退至 9.4.0。
+
 ## 0.10.3-r4 (2026-12-23) — 跨实例迁移实测回写：全量 8060→8065 执行（同版本迭代，替换 0.10.3 标签）
 
 - 按 `runbooks/instance-migration.md` 在 8060→8065 执行全量迁移：技能 26/26（multipart 完整包）、工作空间 20/20、文件 2566/2566、模型 9/9（token 静默）、Agent 1/1；两端 verify 20/20、目标 invoke completed。
