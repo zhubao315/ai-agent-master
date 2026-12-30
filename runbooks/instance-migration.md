@@ -108,6 +108,7 @@ AI_AGENT_BASE_URL=https://<A> AI_AGENT_USER=me AI_AGENT_PASSWORD="$(cat)" \
 | `/api/v2/workspaces` 响应键 | 不是 `workspaces` | 键为 `items` |
 | 公开库已下架的技能 | `install` public 404 | 从源工作区已装文件 `profile/skills/<name>/SKILL.md` 取内容 → 上传目标私有库 → 按 private 安装 |
 | 工作区技能镜像 | 只迁私有库不够 | 逐工作区查 `skills/status`，按来源类型（private/public）分别 install |
+| 跨版本 Agent 包导入 | 0.10.4.1 导出的 `agent.json` 含 `maintainerUserId`/`activeVersionId`/`activeAuthorUserId`，0.10.1 目标 `POST /api/agenthub/upload` 报「不支持的字段」 | 向低版本迁移时从 zip 的 `agent.json` 剥除这三个新增字段（保留 `image`、`environment` 等必填项）后再导入；同名 Agent 冲突需先 `DELETE /api/agenthub/private/{agentId}`（空 JSON body `{}`） |
 
 ## 11 回滚步骤
 
