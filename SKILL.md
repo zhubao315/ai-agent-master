@@ -51,7 +51,7 @@ description: AI Agent Platform Engineering & Operations Expert。用于 AI-Agent
 
 **0.10.4 安全部署门禁（0.10.4 系列（含最新补丁），高优先级）**：ONLYOFFICE 10.0.0（r19 插件）、强制 HS256 JWT（256-bit `config/onlyoffice-jwt.secret` 600 + `onlyoffice.env` `JWT_ENABLED=true/JWT_HEADER=Authorization/JWT_IN_BODY=true`）、`ai-agent-office-net` internal 隔离（onlyoffice 仅接 office-net）、Caddy 8443 `path_regexp` 严格白名单（未命中 403）、Deploy 0.6.28 / Image 0.5.65；DB 026 不变，verify **22/22**（含 `onlyoffice.jwt` 与 7 条安全边界）。
 - 旧 9.4.0 入口曾暴露公网/不受控网段：**禁止复用旧持久化卷**，归档后干净重建并轮换泄漏凭据；官方不建议回退至 9.4.0。
-- 从 0.10.1（r17）跨版：先 r17/r19 并存；顺序 ONLYOFFICE→edge→ai-agent→ 0.10.4 补丁；edge 须先接 office-net 解 502 待办，主服务按新 topology 重建后再打补丁。详见 `runbooks/office-jwt-hardening.md`。
+- 从 0.10.1（r17）跨版：先 r17/r19 并存；顺序 ONLYOFFICE→edge→ai-agent→ 0.10.4 补丁；edge 须先接 office-net 解 502 待办，主服务按新 topology 重建后再打补丁。反向降到 0.10.1 报 r17 门禁时，优先从旧 r17 容器直拷插件目录并入运行中 r19 容器。详见 `runbooks/office-jwt-hardening.md`。
 
 **LLM Capacity Planner**：50/100/500/1000 并发、MoE/Dense、长上下文、FP8/INT8、国产硬件与 vLLM/SGLang/MindIE/TensorRT-LLM 选型 → `runbooks/llm-capacity-assessment.md` + `runbooks/llm-engine-selection.md` + `runbooks/llm-production-acceptance.md` + `runbooks/llm-benchmark-testing.md`。只做可复现估算；实测、价格、实机兼容性缺失时保持 PENDING/UNKNOWN。
 

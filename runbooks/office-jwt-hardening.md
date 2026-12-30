@@ -93,6 +93,7 @@ DOCKER_CONTEXT=default ai-agent-deploy verify --config "$CFG" --scope all --json
 
 - 官方**不建议回退至 9.4.0**（移除不安全无 JWT 路径）；确需紧急回退：按 `runbooks/rollback.md` 用备份恢复原 `config/`、`generated/Caddyfile`、数据库快照与旧镜像，并**立即通过防火墙阻断 ONLYOFFICE 端口的公网访问**。
 - 仅 0.10.4.1 补丁失败时：用单镜像 `update-service ai-agent --rollback --image ai-agent:20261224.1798111365-amd64` 回退至 0.10.4 基准（安全迁移保留）。
+- **降到 0.10.1 / 0.10.1.1 的反向插件并存**：若报 `AI Agent requires ONLYOFFICE plugin officecli-1.0.156-session.16-r17`，目标主镜像要求 r17、当前 Office 只有 r19。**优先从旧 9.4.0/r17 容器（含 Exited）直接 `docker cp` 拷出 `officecli-1.0.156-session.16-r17` 目录**（旧容器已删才用 `docker create <r17 镜像>` 提取），拷入运行中的 r19 容器并存，确认两版 `config.json` 均 200 后按「主服务→ONLYOFFICE」顺序降级；禁止 `--force`；若源为 0.10.4，须先按备份恢复 0.10.1 兼容的 `config/`、`generated/Caddyfile`、compose 与数据库快照。
 
 ## 12 操作记录
 
