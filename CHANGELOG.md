@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.4.1-r2 (2026-12-30) — 补齐 0.10.4 安全部署能力与 ops-master 同步（同版本迭代）
+
+- `SKILL.md` §5 新增「0.10.4 安全部署门禁」内联段：ONLYOFFICE 10.0.0 强制 HS256 JWT、`ai-agent-office-net` 隔离、Caddy 8443 白名单、旧 9.4.0 暴露公网时禁止复用卷、0.10.1(r17) 跨版并存与切换顺序；85 行、无地址字面量。
+- 新增 `runbooks/office-jwt-hardening.md`（12 节）：从 0.10.1→0.10.4.1 的安全部署全流程、实测坑点（edge/office-net 交叉依赖、主服务 topology 重建）、22/22 验收与回退边界。
+- `ops-master` OPS-GUIDE 与 Agent 包同步 0.10.4.1 与最新规范哈希。
+
 ## 0.10.4.1 (2026-12-30) — 跟随 Agent 0.10.4.1 安全大版本
 
 - 兼容基线升至 **0.10.4 / 0.10.4.1**：ONLYOFFICE 10.0.0（r19 插件）、强制 HS256 JWT、Caddy 8443 严格白名单、`ai-agent-office-net` internal 隔离、Deploy 0.6.28 / Image 0.5.65 / cli.json 0.2.57；DB 026 不变。
