@@ -139,7 +139,7 @@ FDE = **Facts / Decisions / Evidence**。上下文必须包含：
 
 - 版本：Semantic Versioning `MAJOR.MINOR.PATCH`；`VERSION`、`manifest.yaml`、`package.json`、`dist/VERSION`、`dist/manifest.yaml` 五处必须一致。
 - 变更记录：`CHANGELOG.md` 按版本倒序，记录新增/修复/破坏性变更与证据。
-- 发布说明：`RELEASE_NOTES.md` 列出变更、兼容性、已知限制、安全审计结论、升级与回滚步骤。
+- 发布说明：`releases/docs/RELEASE_NOTES.md` 列出变更、兼容性、已知限制、安全审计结论、升级与回滚步骤。
 - 完整性：`dist/SHA256SUMS` 覆盖全部发布文件；发布前校验并留存输出。
 - 历史资产：tag `skill-v1.0.0` 保留 v1.0.0 全部资产，不覆盖、不改写；新版本新建 tag。
 - CI：`.github/workflows/test.yml` 执行验证框架；失败不得合并。

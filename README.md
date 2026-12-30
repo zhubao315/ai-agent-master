@@ -108,7 +108,8 @@ python3 scripts/llm_capacity_planner.py domestic-comparison --model llama-3.1-70
 
 ```
 SKILL.md（路由入口）/ manifest.yaml / VERSION / CHANGELOG.md
-ENGINEERING_STANDARDS.md / CAPABILITY_MATRIX.md / CHANGELOG.md / install-verification.md / RELEASE_NOTES.md / RELEASE-NOTES-V2.x.md / RELEASE_PLAN_v2.md
+ENGINEERING_STANDARDS.md / CAPABILITY_MATRIX.md / CHANGELOG.md / install-verification.md
+releases/docs/   历史发布说明与审计归档（RELEASE_NOTES / RELEASE-NOTES-V2.x / RELEASE-REPORT / RELEASE-AUDIT / RELEASE_PLAN_v2）
 skills/      7 张模块路由卡
 audit/       审计 + 容量升级审计 + v2 差距分析 + 0.10.0 / 0.10.1.1 / 0.10.3 / 0.10.4.1 升级与 dev-b-next 部署审计
 references/  专业参考 + references/llm-capacity/

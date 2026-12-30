@@ -78,7 +78,7 @@
 ### Added
 
 - `audit/platform-upgrade-0.10.0-20261214.md`：0.9.3 → 0.10.0/0.10.0.3 的实测证据（备份、DB 迁移、健康检查、ONLYOFFICE 验收、已知 `edge.endpoint.crt-policy` 差异、回退点）。
-- `RELEASE-NOTES-V2.2.0.md`：本版本发布说明。
+- `releases/docs/RELEASE-NOTES-V2.2.0.md`：本版本发布说明。
 - 维护 CLI 依赖离线解析步骤（包内 `host-tools/npm-cache`，解决 `ajv` 等缺失）。
 
 ### Known Limitations
