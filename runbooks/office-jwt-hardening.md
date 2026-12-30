@@ -94,6 +94,7 @@ DOCKER_CONTEXT=default ai-agent-deploy verify --config "$CFG" --scope all --json
 - 官方**不建议回退至 9.4.0**（移除不安全无 JWT 路径）；确需紧急回退：按 `runbooks/rollback.md` 用备份恢复原 `config/`、`generated/Caddyfile`、数据库快照与旧镜像，并**立即通过防火墙阻断 ONLYOFFICE 端口的公网访问**。
 - 仅 0.10.4.1 补丁失败时：用单镜像 `update-service ai-agent --rollback --image ai-agent:20261224.1798111365-amd64` 回退至 0.10.4 基准（安全迁移保留）。
 - **降到 0.10.1 / 0.10.1.1 的反向插件并存**：若报 `AI Agent requires ONLYOFFICE plugin officecli-1.0.156-session.16-r17`，目标主镜像要求 r17、当前 Office 只有 r19。**优先从旧 9.4.0/r17 容器（含 Exited）直接 `docker cp` 拷出 `officecli-1.0.156-session.16-r17` 目录**（旧容器已删才用 `docker create <r17 镜像>` 提取），拷入运行中的 r19 容器并存，确认两版 `config.json` 均 200 后按「主服务→ONLYOFFICE」顺序降级；禁止 `--force`；若源为 0.10.4，须先按备份恢复 0.10.1 兼容的 `config/`、`generated/Caddyfile`、compose 与数据库快照。
+- **容器与卷已全部删除时**：`update-service` 门禁会在运行中 Office 容器内 HTTP 探测插件，容器已删必然报同样的 r17 错误（根因是**无运行中的 Office 容器**，不是缺插件）；`install` 在 `installed-state#phase=installed` 时直接返回 `changed:false` 且要求 `verify` 通过，也不能重装。正确做法是用 **`ai-agent-deploy apply --release <目标版本 release.json> --config <CFG> --dry-run` → 去掉 `--dry-run` 执行**，一次恢复四服务：`apply` 的 preflight 直接检查候选 ONLYOFFICE 镜像内插件目录（离线容器），不依赖运行中的 Office。若 SQLite 卷也删了，先恢复数据库快照再 apply（否则空库迁移到 026、原数据丢失）；ARM64 0.10.1 目标为 `ai-agent:20261219.1797722934-arm64` + `onlyoffice-agent:9.4.0-session.16-r17-fonts3-20261219.1797723106-arm64`（`handoffs/0.10.1-linux-arm64/deployment-docs/release.json`）。备选：`docker compose up -d --no-deps onlyoffice` 先拉起 r17 Office，再通过插件门禁后跑 `update-service ai-agent`。
 
 ## 12 操作记录
 
