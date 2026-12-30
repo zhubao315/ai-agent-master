@@ -21,15 +21,15 @@
     </nav>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">0.10.3 · Skill Release（跟随 Agent 平台版本）</p>
+        <p class="eyebrow">0.10.4.1 · Skill Release（跟随 Agent 平台版本）</p>
         <h1>Build, Deploy, Operate and Scale AI Agents.</h1>
         <p class="lead">面向 AI Agent 全生命周期的工程化技能体系。从环境发现、AgentOps、ModelOps、可观测性和 SRE，到本地大模型容量规划、国产异构算力、推理引擎选型、成本与 Benchmark。自 0.10.3 起技能版本与 AI-Agent 平台同号，后续随 Agent 发版同步升级。</p>
         <div class="actions">
           <a class="button primary" href="#quickstart">一条命令安装</a>
-          <a class="button" href="https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v0.10.3">GitHub Release</a>
+          <a class="button" href="https://github.com/zhubao315/ai-agent-master/releases/tag/skill-v0.10.4.1">GitHub Release</a>
         </div>
         <div class="badges" aria-label="版本和许可证">
-          <span>Apache-2.0</span><span>AI-Agent 0.10.3 · DB 026 · ONLYOFFICE r19-fonts3</span><span>validate 14 PASS / FAIL=0</span>
+          <span>Apache-2.0</span><span>AI-Agent 0.10.4.1 · DB 026 · ONLYOFFICE 10.0.0 + HS256 JWT</span><span>validate 14 PASS / FAIL=0</span>
         </div>
       </div>
       <div class="terminal" aria-label="示例终端">
@@ -59,6 +59,7 @@
         <article><h3>SRE & Reliability</h3><p>SLI/SLO、错误预算、故障演练、恢复、复盘和事件处置。</p></article>
         <article><h3>Agent Evaluation</h3><p>任务成功率、工具成功率、幻觉、延迟、成本、接管率和回归。</p></article>
         <article><h3>Sandbox Extension Packages</h3><p>共享软件目录、Python/Node 包启用、离线 wheel、老容器原地补装；判定以 catalog 为准，强制链接权威文档避免遗漏。</p><p><a href="https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/">python-pptx 文档（文档站）</a></p></article>
+        <article><h3>Security Deployment &amp; Migration</h3><p>0.10.4 安全部署（ONLYOFFICE 10.0.0、HS256 JWT、office-net 隔离、8443 白名单、旧 9.4.0 干净重建）与跨实例按单元迁移（技能/Agent/文件/模型/License）。</p></article>
       </div>
     </section>
 
@@ -103,12 +104,12 @@
     <section id="quickstart" class="section">
       <p class="eyebrow">Quick Start</p>
       <h2>安装、验证、调用、升级、卸载</h2>
-      <div class="code-block"><pre><code>npm install -g github:zhubao315/ai-agent-master#skill-v0.10.3
+      <div class="code-block"><pre><code>npm install -g github:zhubao315/ai-agent-master#skill-v0.10.4.1
 ai-agent-master                 # install / upgrade
 ai-agent-master --check-only    # verify
 ai-agent-master --dry-run       # preview
 
-npx github:zhubao315/ai-agent-master#skill-v0.10.3</code></pre></div>
+npx github:zhubao315/ai-agent-master#skill-v0.10.4.1</code></pre></div>
       <div class="code-block"><pre><code>python3 scripts/llm_capacity_planner.py validate-data --format json
 python3 scripts/llm_capacity_planner.py validate-ecosystem --format json
 python3 scripts/llm_capacity_planner.py select-engine \
@@ -119,10 +120,10 @@ python3 scripts/llm_capacity_planner.py select-engine \
 npm install -g github:zhubao315/ai-agent-master#skill-v2.3.1</code></pre></div>
       <div class="docs-links">
         <a href="https://github.com/zhubao315/ai-agent-master#readme">README</a>
-        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.3/CHANGELOG.md">Release Notes</a>
-        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.3/audit/platform-upgrade-0.10.3-20261223.md">0.10.3 验收审计</a>
-        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.3/runbooks/llm-capacity-assessment.md">容量 Runbook</a>
-        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.3/tests/capacity-evaluation/reports/FINAL-ACCEPTANCE-REPORT.md">测试证据</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.4.1/CHANGELOG.md">Release Notes</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.4.1/audit/platform-upgrade-0.10.4.1-20261230.md">0.10.4.1 安全升级审计</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.4.1/runbooks/llm-capacity-assessment.md">容量 Runbook</a>
+        <a href="https://github.com/zhubao315/ai-agent-master/blob/skill-v0.10.4.1/tests/capacity-evaluation/reports/FINAL-ACCEPTANCE-REPORT.md">测试证据</a>
         <a href="https://zhubao315.github.io/ai-agent-master/deploy-ops/config/sandbox/python-pptx/">扩展包文档（python-pptx）</a>
       </div>
     </section>
@@ -142,7 +143,7 @@ npm install -g github:zhubao315/ai-agent-master#skill-v2.3.1</code></pre></div>
 
   <footer>
     <a href="https://github.com/zhubao315/ai-agent-master">zhubao315/ai-agent-master</a>
-    <span>AI Agent Master 0.10.3 · Apache-2.0</span>
+    <span>AI Agent Master 0.10.4.1 · Apache-2.0</span>
   </footer>
 </body>
 </html>
