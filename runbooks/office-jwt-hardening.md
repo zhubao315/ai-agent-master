@@ -26,7 +26,7 @@
 
 | 项 | 口径 |
 |---|---|
-| 旧 9.4.0 暴露面 | 检查 `generated/Caddyfile` 8443 站点块（`https://<部署IP>:8443` 之外是否含公网 IP）、`config/onlyoffice.env` 是否 `JWT_ENABLED=false`；暴露过则必须干净重建数据卷 |
+| 旧 9.4.0 暴露面 | 检查 `generated/Caddyfile` 8443 站点块（是否含公网 IP / 多地址 / `0.0.0.0`）、`docker port edge`、宿主机公网 IP 与防火墙/安全组（8061/8443 是否对 `0.0.0.0/0` 放行）、有无 NAT/反代与不受控网段可达、`config/onlyoffice.env` 是否 `JWT_ENABLED=false`、旧日志有无 `checkPathTraversal`/`ExitCode 88`/异常来源；任一命中必须干净重建，纯内网可证明未暴露则保留卷 |
 | 插件门禁 | 当前运行中的 ONLYOFFICE 是否具备 `officecli-1.0.156-session.16-r19`；0.10.1（r17）须先做 r17/r19 并存 |
 | 容器与卷 | 容器健康状态（如已 Exited 137/OOM 按干净重建处理）、`onlyoffice_postgresql` / `onlyoffice_rabbitmq` / `onlyoffice_redis` 卷与 `onlyoffice/{data,logs,lib}` bind 目录 |
 | 配置基线 | `config/deployment.env`、`generated/compose.product.yaml`、`generated/Caddyfile`、`generated/ai-agent-topology.env` |
@@ -40,7 +40,7 @@
    - `generated/ai-agent-topology.env` 补 `ONLYOFFICE_JWT_SECRET_FILE=/run/ai-agent/onlyoffice-jwt.secret` 与 `ONLYOFFICE_JWT_HEADER=Authorization`。
    - `generated/compose.product.yaml` 按 Deploy 0.6.28 模板：新增 `ai-agent-<id>-office-net`（`internal: true`）；edge 与 ai-agent 双网（`ai-agent-net` + `ai-agent-office-net`），onlyoffice **仅 office-net**，加 `cpus` / `mem_limit` / `pids_limit` / `cap_drop:[ALL]` / 最小 `cap_add` / `tmpfs:/tmp:rw,noexec,nosuid,nodev`；ai-agent 只读挂载 JWT secret。
    - `generated/Caddyfile` 8443 块按 0.6.28 模板：JSON 访问日志 + `path_regexp` 严格白名单（未命中 403），移除公网地址监听。
-4. **干净重建（暴露过公网时必做）**：停服、移除旧 9.4.0 容器与 postgresql/rabbitmq/redis 卷、清空 `onlyoffice/{data,logs,lib}`；字体卷随 10.0.0-fonts3 重建索引。
+4. **判定并处理旧 9.4.0 数据卷（二选一，不可跳过）**：判断对象是 ONLYOFFICE 的 HTTPS 入口（Caddy 8443 / 对外 8061 等），不限于「互联网映射」——公网 IP 直连、端口映射/NAT、公网反代/负载均衡、绑定全部网卡且存在公网/DMZ 路径、防火墙对 `0.0.0.0/0` 放行、暴露至办公网/共享 VPC 等不受控网段，或旧日志出现 `checkPathTraversal`/`ExitCode 88`/异常来源，任一命中即**必须干净重建**；能同时证明纯内网、无 NAT/反代、仅监听内网部署 IP、仅放行可信网段且日志无异常时，可保留原卷直接切镜像。**`docker rm` 只删容器不删卷**，随后 `compose up` 会按同名重挂旧卷（等于复用，违反官方禁令）；暴露路径须先保存日志与归档旧卷留证（0700，实例目录外），再显式 `docker rm` + `docker volume rm` 三个卷（postgresql/rabbitmq/redis）+ 清空 `onlyoffice/{data,logs,lib}`；字体卷随 10.0.0-fonts3 重建索引。该步只影响 ONLYOFFICE 自身持久化，不动 AI-Agent 主库/工作空间/技能/Agent/模型；拿不准按「暴露过」处理。
 5. **逐服务切换**：ONLYOFFICE 10.0.0 → edge `caddy:2.11.4-alpine` → ai-agent 0.10.4 → ai-agent **0.10.4.1** 补丁。
 6. **凭据轮换与清理**：轮换可能暴露的 API Token、管理员密码与外部模型凭据；删除临时测试 Workspace、无引用旧镜像与被替代旧快照，保留本轮停服快照。
 
